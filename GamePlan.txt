@@ -1,0 +1,34 @@
+2,4,8,30:
+  - Prove idea right: 2 people
+  - Run campaign: 4 people
+  - Get to launch: 8 people
+  - Running buisnesses: 30 people
+
+Marketing / Supply & Demand steps:
+
+  1. Waitlist website with a page for questions to test for a the current demand 
+  for a application such as this.
+    Landing page content:
+      - Who are we: 
+          A father-son start up with past experience around events, vendors, nightlife, carnivals,
+          software and law. The inspiration for this project comes from __.
+      - What is the problem:
+          20% of new buisnesses fail within the first two years. 45% fail within the first five years.
+      - What do we want to create:
+          A bridge between small and new buisnesses to opprotunities other established buisnesses
+          could offer in a mutually benificial way. 
+          Create a solution that allows buisnesses of all sizes to help support and help each other
+          create new opprotunities.
+      - Where we want this to go: 
+          ???
+    Questions like:
+      - What are you willing to pay for this service?
+      - What are you trying to achieve?
+      - What would you try if this didnt exist?
+      - Whats your biggest fear of what could go wrong?
+      
+  2. Add the ability to become a first investor to the website or send a text 100-150 people
+
+Future thinking questions:
+
+1. What would this look like in the future, 10 years from now

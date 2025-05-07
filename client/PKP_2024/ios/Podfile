@@ -1,0 +1,119 @@
+# Resolve react_native_pods.rb with node to allow for hoisting
+require Pod::Executable.execute_command('node', ['-p',
+  'require.resolve(
+    "react-native/scripts/react_native_pods.rb",
+    {paths: [process.argv[1]]},
+  )', __dir__]).strip
+
+platform :ios, min_ios_version_supported
+prepare_react_native_project!
+
+# Added for permissions library
+def node_require(script)
+  # Resolve script with node to allow for hoisting
+  require Pod::Executable.execute_command('node', ['-p',
+    "require.resolve(
+      '#{script}',
+      {paths: [process.argv[1]]},
+    )", __dir__]).strip
+end
+
+node_require('react-native/scripts/react_native_pods.rb')
+node_require('react-native-permissions/scripts/setup.rb')  
+
+setup_permissions([
+  'Camera',
+  'LocationAlways',
+  'LocationWhenInUse',
+  'MediaLibrary',
+  'Notifications',
+  'PhotoLibrary',
+  # 'AppTrackingTransparency',
+  # 'Bluetooth',
+  # 'Calendars',
+  # 'CalendarsWriteOnly',
+  # 'Contacts',
+  # 'FaceID',
+  # 'LocationAccuracy',
+  # 'Microphone',
+  # 'Motion',
+  # 'PhotoLibraryAddOnly',
+  # 'Reminders',
+  # 'Siri',
+  # 'SpeechRecognition',
+  # 'StoreKit',
+])
+# End added for permissions library
+
+
+linkage = ENV['USE_FRAMEWORKS']
+if linkage != nil
+  Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
+  # use_frameworks! :linkage => linkage.to_sym
+end
+
+target 'PKP_2024' do
+  config = use_native_modules!
+
+  # react-native-image-crop-tools
+  pod 'react-native-image-crop-tools', :path => '../node_modules/react-native-image-crop-tools'
+
+
+
+  use_react_native!(
+    :path => config[:reactNativePath],
+    
+    # An absolute path to your application root.
+    :app_path => "#{Pod::Config.instance.installation_root}/.."
+  )
+
+  project 'PKP_2024',
+    'Debug' => :debug,
+    'Dev Debug' => :debug,
+    'Alpha Debug' => :debug,
+    'QA Debug' => :debug,
+    'Release' => :release,
+    'Dev Release' => :release,
+    'Alpha Release' => :release,
+    'QA Release' => :release
+
+  target 'PKP_2024Tests' do
+    inherit! :complete
+    # Pods for testing
+  end
+
+  post_install do |installer|
+    #  Added to attempt fix for build on ios -- did not work
+    #  attempting different workaround by ugrading react-native versioning
+    # 
+    # installer.pods_project.targets.each do |target|
+    #   target.build_configurations.each do |config|
+    #     config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '12.4'
+    #   end
+    # end
+
+    # https://github.com/facebook/react-native/blob/main/packages/react-native/scripts/react_native_pods.rb#L197-L202
+
+    react_native_post_install(
+      installer,
+      config[:reactNativePath],
+      :mac_catalyst_enabled => false,
+      # :ccache_enabled => true
+    )
+    __apply_Xcode_12_5_M1_post_install_workaround(installer)
+
+    installer.pods_project.targets.each do |target|
+      if target.name == 'Flipper'
+        file_path = 'Pods/Flipper/xplat/Flipper/FlipperTransportTypes.h'
+        contents = File.read(file_path)
+        unless contents.include?('#include <functional>')
+          File.chmod(0755, file_path)
+          File.open(file_path, 'w') do |file|
+            file.puts('#include <functional>')
+            file.puts(contents)
+          end
+        end
+      end
+    end
+  end
+end

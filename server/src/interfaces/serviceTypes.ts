@@ -1,0 +1,42 @@
+export enum ServiceTypes {
+  FB = "Food & Beverages",
+  Food = "Food",
+  Beverages = "Beverages",
+  ABeverages = "Alcholic Beverages",
+  Clothes = "Clothes",
+  Accessories = "Wearable Accessories",
+  Electronics = "Electronics",
+  Gadgets = "Gadgets",
+  Health = "Health",
+  Beauty = "Beauty Products",
+  Home = "Home Goods",
+  HomeD = "Home Decor",
+  Jewelry = "Jewelry",
+  Books = "Books",
+  Writing = "Writing Supplies",
+  Games = "Games",
+  Toys = "Toys",
+  Sports = "Sports",
+  Outdoors = "Outdoor Gear",
+  PS = "Pet Supplies",
+  CP = "Car Parts",
+  CA = "Car Accessories",
+  Art = "Arts and Crafts",
+  Music = "Musical Instruments",
+  MusicA = "Music Accessories",
+  Garden = "Gardening",
+  Vintage = "Vintage",
+  Collectibles = "Collectibles",
+  Office = "Office Supplies",
+  Travel = "Travel Accessories",
+  Luggage = "Luggage",
+  Footwear = "Shoes",
+}
+
+export const AllServiceTypes = Object.values(ServiceTypes);
+
+export enum ServiceApplicationAction {
+  Accept = "Accept",
+  Wait = "Wait",
+  Reject = "Reject",
+}

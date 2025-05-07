@@ -1,0 +1,64 @@
+import {KeyboardAvoidingView, RefreshControl} from 'react-native';
+import React, {ReactNode, Ref, RefObject} from 'react';
+import {useTheme} from 'react-native-paper';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {ScrollView} from 'react-native-gesture-handler';
+import STYLES from '../styles';
+import SnackBar from './SnackBar';
+
+type PageScrollProps = {
+  scrollRef?: RefObject<ScrollView>;
+  padding?: boolean;
+  children?: ReactNode;
+  outside?: ReactNode;
+  topComponent?: ReactNode;
+  onRefresh?: () => void;
+};
+
+const PageScroll = ({
+  scrollRef,
+  padding = true,
+  children,
+  outside,
+  topComponent,
+  onRefresh,
+}: PageScrollProps) => {
+  const theme = useTheme();
+  const insets = useSafeAreaInsets();
+
+  return (
+    <KeyboardAvoidingView
+      behavior="padding"
+      enabled
+      keyboardVerticalOffset={50}
+      style={{
+        flex: 1,
+        backgroundColor: theme.colors.background,
+        position: 'relative',
+      }}>
+      <SnackBar />
+      {topComponent}
+      <ScrollView
+        ref={scrollRef}
+        refreshControl={
+          onRefresh ? (
+            <RefreshControl refreshing={false} onRefresh={onRefresh} />
+          ) : undefined
+        }
+        scrollIndicatorInsets={{right: 1}}
+        style={[
+          STYLES.relative,
+          {
+            flex: 1,
+            padding: padding ? 20 : undefined,
+            paddingBottom: padding ? insets.bottom + 20 : insets.bottom,
+          },
+        ]}>
+        {children}
+      </ScrollView>
+      {outside}
+    </KeyboardAvoidingView>
+  );
+};
+
+export default PageScroll;

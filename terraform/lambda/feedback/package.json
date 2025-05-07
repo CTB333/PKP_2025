@@ -1,0 +1,17 @@
+{
+  "scripts": {
+    "build": "npx tsc",
+    "postbuild": "cp package*.json dist && cd dist && npm i --omit=dev"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.149",
+    "@types/node": "^22.14.1",
+    "@types/validatorjs": "^3.15.5",
+    "typescript": "^5.8.3"
+  },
+  "dependencies": {
+    "@typegoose/typegoose": "^12.14.0",
+    "mongoose": "^8.13.2",
+    "validatorjs": "^3.22.1"
+  }
+}
