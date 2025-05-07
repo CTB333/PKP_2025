@@ -52,6 +52,7 @@ resource "aws_amplify_app" "amplify_app" {
     # REACT_APP_EMAIL_TEMPLATE="template_r0oy6bh"
     REACT_APP_API_CLIENT_TOKEN = var.api_client_token
     REACT_APP_API_ENDPOINT     = "${aws_api_gateway_deployment.api_deployment.invoke_url}"
+    REACT_APP_ENV              = "PRODUCTION"
   }
 
   custom_rule {

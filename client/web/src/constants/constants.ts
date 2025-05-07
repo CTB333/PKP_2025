@@ -9,4 +9,5 @@ export const CONSTANTS = {
   },
   spacingDefault: SPACING_DEFAULT,
   containerMinHeight: CARD_WIDTH + SPACING_DEFAULT * 4,
+  env: process.env.REACT_APP_ENV,
 };

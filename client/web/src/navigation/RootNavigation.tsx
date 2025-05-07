@@ -19,6 +19,7 @@ import {
   PayoutPage,
 } from "../pages";
 import { DataProvider } from "../providers";
+import { CONSTANTS } from "../constants";
 
 const RootNavigation = () => {
   return (
@@ -28,36 +29,38 @@ const RootNavigation = () => {
           <Route index path="/" element={<Navigate to={"/home"} />} />
           <Route path="/home" element={<HomePage />} />
 
-          <Route
-            path="/admin"
-            element={
-              <DataProvider>
-                <AdminRoutePage />
-              </DataProvider>
-            }
-          >
-            <Route element={<DashboardLayout />}>
-              <Route index element={<Navigate to={"events"} />} />
-              <Route path="events" element={<EventsPage />} />
-              <Route path="events/:eventId" element={<EventPage />} />
+          {CONSTANTS.env !== "PRODUCTION" && (
+            <Route
+              path="/admin"
+              element={
+                <DataProvider>
+                  <AdminRoutePage />
+                </DataProvider>
+              }
+            >
+              <Route element={<DashboardLayout />}>
+                <Route index element={<Navigate to={"events"} />} />
+                <Route path="events" element={<EventsPage />} />
+                <Route path="events/:eventId" element={<EventPage />} />
 
-              <Route path="services" element={<ServicesPage />} />
-              <Route path="services/:serviceId" element={<ServicePage />} />
+                <Route path="services" element={<ServicesPage />} />
+                <Route path="services/:serviceId" element={<ServicePage />} />
 
-              <Route path="users" element={<UsersPage />} />
-              <Route path="users/:userId" element={<UserPage />} />
+                <Route path="users" element={<UsersPage />} />
+                <Route path="users/:userId" element={<UserPage />} />
 
-              <Route path="admins" element={<AdminsPage />}></Route>
+                <Route path="admins" element={<AdminsPage />}></Route>
 
-              <Route path="payouts" element={<PayoutsPage />} />
-              <Route path="payouts/:payoutId" element={<PayoutPage />} />
+                <Route path="payouts" element={<PayoutsPage />} />
+                <Route path="payouts/:payoutId" element={<PayoutPage />} />
 
-              <Route path="payments" element={<PaymentsPage />} />
-              <Route path="payments/:paymentId" element={<PaymentPage />} />
+                <Route path="payments" element={<PaymentsPage />} />
+                <Route path="payments/:paymentId" element={<PaymentPage />} />
+              </Route>
+
+              <Route path="login" element={<AuthPage />} />
             </Route>
-
-            <Route path="login" element={<AuthPage />} />
-          </Route>
+          )}
         </Route>
 
         <Route path="*" element={<Navigate to={"/"} />} />

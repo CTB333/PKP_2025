@@ -14,7 +14,7 @@ variable "token" {
 variable "repository" {
   type        = string
   description = "github repo url"
-  default     = "https://github.com/CTB333/PKP_2024" # "YOUR SOURCE-CODE REPO URL"
+  default     = "https://github.com/CTB333/PKP_2025" # "YOUR SOURCE-CODE REPO URL"
 }
 
 variable "app_name" {
