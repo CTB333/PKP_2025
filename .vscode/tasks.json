@@ -14,7 +14,7 @@
     {
       "type": "shell",
       "label": "Start Mobile UI Server",
-      "command": "cd /Users/ctb/Programming/PKP_2024/client/PKP_2024 && npm i && npm run start",
+      "command": "cd /Users/ctb/Programming/PKP_2024/client/mobile_pkp && npm i && npm run start",
       "presentation": {
         "reveal": "always",
         "focus": true,
@@ -24,7 +24,7 @@
     {
       "type": "shell",
       "label": "Start Iphone UI",
-      "command": "cd /Users/ctb/Programming/PKP_2024/client/PKP_2024 && npm i && npm run ios1",
+      "command": "cd /Users/ctb/Programming/PKP_2024/client/mobile_pkp && npm run ios",
       "presentation": {
         "reveal": "always",
         "focus": true,
