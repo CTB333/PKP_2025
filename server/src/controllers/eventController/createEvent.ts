@@ -2,6 +2,7 @@ import EventDB from "../../db/eventDb";
 import UserDB from "../../db/userDb";
 import { IEvent } from "../../interfaces/event";
 import { IUser } from "../../interfaces/user";
+import BuisnessLogic from "../../logic";
 import TryCatch from "../../utils/TryCatch";
 import UniqueId from "../../utils/UniqueId";
 import EventValidation from "../../validation/eventValidation";
@@ -16,23 +17,16 @@ const createEvent = (rawData: any, onSuccess: OnSuccess, onError: OnError) =>
     async ({ session, abort }) =>
       await TryCatch(
         async () => {
-          const {
-            title,
-            desc,
-            dates,
-            image,
-            imageCrop,
-            address,
-            vendorDesc,
-            vendorCategories,
-            vendorAppOpenUntil,
-            vendorCharge,
-            vendorDepositCharge,
-            vendorsMustPay,
-            vendorsMustPayDeposit,
-          } = EventValidation.createEventValidation(rawData);
+          const eventData = EventValidation.createEventValidation(rawData);
           const { userId } = await UserValidation.mustBeAuth(rawData, session);
 
+          const { event, user } = await BuisnessLogic.Events.createEvent(
+            { ...eventData, userId },
+            session
+          );
+
+          // DEPRECIATED
+          /**
           const eventModel: IEvent = {
             eventId: UniqueId(),
             dates: dates.map((d) => ({
@@ -67,6 +61,7 @@ const createEvent = (rawData: any, onSuccess: OnSuccess, onError: OnError) =>
           const user = (
             await UserDB.organizeEvent(event.eventId, userId, session)
           ).toUser();
+          */
 
           onSuccess({ event, user });
         },

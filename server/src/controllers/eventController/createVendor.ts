@@ -5,6 +5,7 @@ import {
   NotificationAction,
   NotificationType,
 } from "../../interfaces/notifications";
+import BuisnessLogic from "../../logic";
 import ServerEmitter from "../../services/serverEmitter";
 import StripeService from "../../services/stripeService";
 import Log from "../../utils/Log";
@@ -18,16 +19,21 @@ type OnSuccess = (params: {}) => void;
 
 const createVendor = (rawData: any, onSuccess: OnSuccess, onError: OnError) =>
   SessionController(
-    async ({ session, commit, abort }) =>
+    async (sessionMethods) =>
       await TryCatch(
         async () => {
-          const {
-            eventId,
-            paymentId,
-            services: incomingServices,
-            event: oldEvent,
-          } = await EventValidation.createVendor(rawData, session);
-          const { userId, user } = await UserValidation.mustBeAuth(rawData);
+          const vendorData = await EventValidation.createVendor(
+            rawData,
+            sessionMethods.session
+          );
+          const userData = await UserValidation.mustBeAuth(rawData);
+
+          const { event } = await BuisnessLogic.Events.createVendor(
+            { ...vendorData, ...userData },
+            sessionMethods
+          );
+          // DEPRECIATED
+          /**
           const incomingServiceIds = incomingServices.map(
             (service) => service.serviceId
           );
@@ -145,11 +151,13 @@ const createVendor = (rawData: any, onSuccess: OnSuccess, onError: OnError) =>
               });
           }, 250);
 
+          */
+
           onSuccess({ event });
         },
         async (err) => {
           onError(err);
-          await abort();
+          await sessionMethods.abort();
         }
       )
   );

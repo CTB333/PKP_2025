@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-type SessionFunctionParams = {
+export type SessionFunctionParams = {
   session: mongoose.mongo.ClientSession;
   commit: () => Promise<void>;
   abort: () => Promise<void>;
