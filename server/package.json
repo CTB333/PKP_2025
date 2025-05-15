@@ -11,7 +11,8 @@
     "stripe": "stripe listen --forward-to localhost:3051/webhooks/stripe --skip-verify",
     "test": "echo \"Error: no test specified\" && exit 1",
     "fake-data": "curl http://localhost:3051/test/data -o src/test/data/fake-data.json",
-    "fake-file": "npx ts-node src/test/src/fakeFileDB.ts"
+    "fake-file": "npx ts-node src/test/src/fakeFileDB.ts",
+    "validation": "npx ts-node src/validation/interfaceValidation.ts"
   },
   "keywords": [],
   "author": "",
