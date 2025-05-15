@@ -1,0 +1,1848 @@
+{
+  "users": [
+    {
+      "userId": "681d30130fef24cc771b8f1e",
+      "userName": "Reta80",
+      "firstName": "Kim",
+      "lastName": "Quigley",
+      "email": "Arthur_Abshire@gmail.com",
+      "phone": "+13044467768",
+      "dob": 1100711159775,
+      "password": "$2a$10$yvg0fToc8OIW.XfQmzn8wu6DdymcPbWJqQqLzo5BsDiwQ1RhR3z9K",
+      "events": [
+        "681d303a0fef24cc771b8f4e",
+        "681d303c0fef24cc771b8f63"
+      ],
+      "services": [],
+      "paymentInfo": {
+        "customerId": "cus_SHBIU3CsqvKx4v",
+        "paymentMethods": [
+          {
+            "paymentMethodId": "pm_1RMcvjFAUzQRPr99HfDhX07R",
+            "cardName": "Bypass Pending",
+            "cardHolderName": "Test Card",
+            "last4": "0077",
+            "expirationMonth": 5,
+            "expirationYear": 2026,
+            "brand": "visa",
+            "default": true
+          },
+          {
+            "paymentMethodId": "pm_1RMcvjFAUzQRPr997zU2P3yl",
+            "cardName": "Will Decline",
+            "cardHolderName": "Test Card",
+            "last4": "0341",
+            "expirationMonth": 5,
+            "expirationYear": 2026,
+            "brand": "visa",
+            "default": false
+          }
+        ],
+        "refundIds": []
+      },
+      "payoutInfo": {
+        "connectId": "acct_1RMcvgFQq1Wy5mHr",
+        "taxId": "0000",
+        "buisnessType": "individual",
+        "structure": "",
+        "companyName": "Kirlin, Harvey and Borer",
+        "companyUrl": "",
+        "payouts": [
+          {
+            "payoutId": "po_1RMcxVFQq1Wy5mHreIml6TgC",
+            "amount": 142,
+            "bankAccount": {
+              "bankAccountId": "ba_1RMcvkFQq1Wy5mHrEtN3eDwQ",
+              "name": "STRIPE TEST BANK",
+              "currency": "usd",
+              "last4": "6789",
+              "routingNumber": "110000000",
+              "country": "US",
+              "isValid": true
+            },
+            "createdOn": 1746743430334,
+            "userId": "681d30130fef24cc771b8f1e",
+            "paymentIds": [
+              "681d307d0fef24cc771b9097",
+              "681d307f0fef24cc771b90a2",
+              "681d30800fef24cc771b90a7"
+            ]
+          }
+        ],
+        "hasUrl": false,
+        "isValid": true
+      },
+      "bankAccount": {
+        "bankAccountId": "ba_1RMcvkFQq1Wy5mHrEtN3eDwQ",
+        "name": "STRIPE TEST BANK",
+        "currency": "usd",
+        "last4": "6789",
+        "routingNumber": "110000000",
+        "country": "US",
+        "isValid": true
+      },
+      "notifications": []
+    },
+    {
+      "userId": "681d30190fef24cc771b8f21",
+      "userName": "Marilou.Carter",
+      "firstName": "Raphael",
+      "lastName": "Hoeger",
+      "email": "Bianka97@yahoo.com",
+      "phone": "+16328914417",
+      "dob": 963948509260,
+      "password": "$2a$10$yvg0fToc8OIW.XfQmzn8wu6DdymcPbWJqQqLzo5BsDiwQ1RhR3z9K",
+      "events": [
+        "681d30390fef24cc771b8f40"
+      ],
+      "services": [],
+      "paymentInfo": {
+        "customerId": "cus_SHBIDWyT7oLUrS",
+        "paymentMethods": [
+          {
+            "paymentMethodId": "pm_1RMcvpFAUzQRPr99ywcQHH20",
+            "cardName": "Bypass Pending",
+            "cardHolderName": "Test Card",
+            "last4": "0077",
+            "expirationMonth": 5,
+            "expirationYear": 2026,
+            "brand": "visa",
+            "default": true
+          },
+          {
+            "paymentMethodId": "pm_1RMcvpFAUzQRPr992gWE5gZh",
+            "cardName": "Will Decline",
+            "cardHolderName": "Test Card",
+            "last4": "0341",
+            "expirationMonth": 5,
+            "expirationYear": 2026,
+            "brand": "visa",
+            "default": false
+          }
+        ],
+        "refundIds": []
+      },
+      "payoutInfo": {
+        "connectId": "acct_1RMcvmFZxZsAgLg7",
+        "taxId": "0000",
+        "buisnessType": "individual",
+        "structure": "",
+        "companyName": "Bednar Inc",
+        "companyUrl": "",
+        "payouts": [],
+        "hasUrl": false,
+        "isValid": true
+      },
+      "bankAccount": {
+        "bankAccountId": "ba_1RMcvqFZxZsAgLg71MWHs5gZ",
+        "name": "STRIPE TEST BANK",
+        "currency": "usd",
+        "last4": "6789",
+        "routingNumber": "110000000",
+        "country": "US",
+        "isValid": true
+      },
+      "notifications": []
+    },
+    {
+      "userId": "681d301f0fef24cc771b8f24",
+      "userName": "Ella.Hansen",
+      "firstName": "Carson",
+      "lastName": "Howell",
+      "email": "Kailee_Williamson-OConnell33@yahoo.com",
+      "phone": "+13546286487",
+      "dob": -368413481363,
+      "password": "$2a$10$yvg0fToc8OIW.XfQmzn8wu6DdymcPbWJqQqLzo5BsDiwQ1RhR3z9K",
+      "events": [
+        "681d303a0fef24cc771b8f47"
+      ],
+      "services": [],
+      "paymentInfo": {
+        "customerId": "cus_SHBIawMvMhm6pE",
+        "paymentMethods": [
+          {
+            "paymentMethodId": "pm_1RMcvuFAUzQRPr99Mw8jQcrD",
+            "cardName": "Bypass Pending",
+            "cardHolderName": "Test Card",
+            "last4": "0077",
+            "expirationMonth": 5,
+            "expirationYear": 2026,
+            "brand": "visa",
+            "default": true
+          },
+          {
+            "paymentMethodId": "pm_1RMcvvFAUzQRPr99E4uN9M7X",
+            "cardName": "Will Decline",
+            "cardHolderName": "Test Card",
+            "last4": "0341",
+            "expirationMonth": 5,
+            "expirationYear": 2026,
+            "brand": "visa",
+            "default": false
+          }
+        ],
+        "refundIds": []
+      },
+      "payoutInfo": {
+        "connectId": "acct_1RMcvrFa0IXURtHd",
+        "taxId": "0000",
+        "buisnessType": "individual",
+        "structure": "",
+        "companyName": "Dickens - Stoltenberg",
+        "companyUrl": "",
+        "payouts": [],
+        "hasUrl": false,
+        "isValid": true
+      },
+      "bankAccount": {
+        "bankAccountId": "ba_1RMcvwFa0IXURtHd13JGfLwn",
+        "name": "STRIPE TEST BANK",
+        "currency": "usd",
+        "last4": "6789",
+        "routingNumber": "110000000",
+        "country": "US",
+        "isValid": true
+      },
+      "notifications": []
+    },
+    {
+      "userId": "681d30250fef24cc771b8f27",
+      "userName": "Kendall.Fisher24",
+      "firstName": "Christine",
+      "lastName": "Lakin",
+      "email": "Angela_Rosenbaum@gmail.com",
+      "phone": "+12847176362",
+      "dob": 493461923778,
+      "password": "$2a$10$yvg0fToc8OIW.XfQmzn8wu6DdymcPbWJqQqLzo5BsDiwQ1RhR3z9K",
+      "events": [
+        "681d30390fef24cc771b8f39",
+        "681d303c0fef24cc771b8f5c"
+      ],
+      "services": [],
+      "paymentInfo": {
+        "customerId": "cus_SHBIhzwNDwqxKz",
+        "paymentMethods": [
+          {
+            "paymentMethodId": "pm_1RMcw0FAUzQRPr99gUInjAFK",
+            "cardName": "Bypass Pending",
+            "cardHolderName": "Test Card",
+            "last4": "0077",
+            "expirationMonth": 5,
+            "expirationYear": 2026,
+            "brand": "visa",
+            "default": true
+          },
+          {
+            "paymentMethodId": "pm_1RMcw1FAUzQRPr99W9zhozmN",
+            "cardName": "Will Decline",
+            "cardHolderName": "Test Card",
+            "last4": "0341",
+            "expirationMonth": 5,
+            "expirationYear": 2026,
+            "brand": "visa",
+            "default": false
+          }
+        ],
+        "refundIds": []
+      },
+      "payoutInfo": {
+        "connectId": "acct_1RMcvxFLtZzJBySz",
+        "taxId": "0000",
+        "buisnessType": "individual",
+        "structure": "",
+        "companyName": "Ebert - Lockman",
+        "companyUrl": "",
+        "payouts": [
+          {
+            "payoutId": "po_1RMcxTFLtZzJBySz7ZYMw5Vw",
+            "amount": 273,
+            "bankAccount": {
+              "bankAccountId": "ba_1RMcw2FLtZzJBySz12Yp2OvJ",
+              "name": "STRIPE TEST BANK",
+              "currency": "usd",
+              "last4": "6789",
+              "routingNumber": "110000000",
+              "country": "US",
+              "isValid": true
+            },
+            "createdOn": 1746743428716,
+            "userId": "681d30250fef24cc771b8f27",
+            "paymentIds": [
+              "681d30740fef24cc771b906e",
+              "681d30750fef24cc771b9075",
+              "681d30770fef24cc771b907e",
+              "681d30790fef24cc771b9089",
+              "681d307b0fef24cc771b908e"
+            ]
+          }
+        ],
+        "hasUrl": false,
+        "isValid": true
+      },
+      "bankAccount": {
+        "bankAccountId": "ba_1RMcw2FLtZzJBySz12Yp2OvJ",
+        "name": "STRIPE TEST BANK",
+        "currency": "usd",
+        "last4": "6789",
+        "routingNumber": "110000000",
+        "country": "US",
+        "isValid": true
+      },
+      "notifications": []
+    },
+    {
+      "userId": "681d302b0fef24cc771b8f2a",
+      "userName": "Nella_Watsica43",
+      "firstName": "Trevor",
+      "lastName": "Streich",
+      "email": "Aniya.OReilly@yahoo.com",
+      "phone": "+17825607747",
+      "dob": 602265074977,
+      "password": "$2a$10$yvg0fToc8OIW.XfQmzn8wu6DdymcPbWJqQqLzo5BsDiwQ1RhR3z9K",
+      "events": [
+        "681d30380fef24cc771b8f32",
+        "681d303b0fef24cc771b8f55"
+      ],
+      "services": [],
+      "paymentInfo": {
+        "customerId": "cus_SHBINDcKE7e5zx",
+        "paymentMethods": [
+          {
+            "paymentMethodId": "pm_1RMcw6FAUzQRPr99q7utMFr9",
+            "cardName": "Bypass Pending",
+            "cardHolderName": "Test Card",
+            "last4": "0077",
+            "expirationMonth": 5,
+            "expirationYear": 2026,
+            "brand": "visa",
+            "default": true
+          },
+          {
+            "paymentMethodId": "pm_1RMcw7FAUzQRPr991KAPPnPM",
+            "cardName": "Will Decline",
+            "cardHolderName": "Test Card",
+            "last4": "0341",
+            "expirationMonth": 5,
+            "expirationYear": 2026,
+            "brand": "visa",
+            "default": false
+          }
+        ],
+        "refundIds": []
+      },
+      "payoutInfo": {
+        "connectId": "acct_1RMcw3FbgMxejiFK",
+        "taxId": "0000",
+        "buisnessType": "individual",
+        "structure": "",
+        "companyName": "Little, Rogahn and Prosacco",
+        "companyUrl": "",
+        "payouts": [],
+        "hasUrl": false,
+        "isValid": true
+      },
+      "bankAccount": {
+        "bankAccountId": "ba_1RMcw8FbgMxejiFKUvIZIylV",
+        "name": "STRIPE TEST BANK",
+        "currency": "usd",
+        "last4": "6789",
+        "routingNumber": "110000000",
+        "country": "US",
+        "isValid": true
+      },
+      "notifications": []
+    },
+    {
+      "userId": "681d30310fef24cc771b8f2e",
+      "userName": "Judy_Kreiger93",
+      "firstName": "Conor",
+      "lastName": "Wunsch",
+      "email": "Jules_Wiegand@gmail.com",
+      "phone": "+12076935822",
+      "dob": -220892070531,
+      "password": "$2a$10$yvg0fToc8OIW.XfQmzn8wu6DdymcPbWJqQqLzo5BsDiwQ1RhR3z9K",
+      "events": [],
+      "services": [
+        "681d303c0fef24cc771b8f69",
+        "681d303c0fef24cc771b8f6e",
+        "681d303c0fef24cc771b8f73",
+        "681d303c0fef24cc771b8f78"
+      ],
+      "paymentInfo": {
+        "customerId": "cus_SHBI7f5Yh1v1LB",
+        "paymentMethods": [
+          {
+            "paymentMethodId": "pm_1RMcwCFAUzQRPr99JJEo0WWP",
+            "cardName": "Bypass Pending",
+            "cardHolderName": "Test Card",
+            "last4": "0077",
+            "expirationMonth": 5,
+            "expirationYear": 2026,
+            "brand": "visa",
+            "default": true
+          },
+          {
+            "paymentMethodId": "pm_1RMcwDFAUzQRPr99HyCsZSdd",
+            "cardName": "Will Decline",
+            "cardHolderName": "Test Card",
+            "last4": "0341",
+            "expirationMonth": 5,
+            "expirationYear": 2026,
+            "brand": "visa",
+            "default": false
+          }
+        ],
+        "refundIds": []
+      },
+      "payoutInfo": {
+        "connectId": "acct_1RMcw9FMGaFMTX5O",
+        "taxId": "0000",
+        "buisnessType": "individual",
+        "structure": "",
+        "companyName": "Predovic, Wehner and Bosco",
+        "companyUrl": "",
+        "payouts": [],
+        "hasUrl": false,
+        "isValid": true
+      },
+      "bankAccount": {
+        "bankAccountId": "ba_1RMcwEFMGaFMTX5OjkGeTlEo",
+        "name": "STRIPE TEST BANK",
+        "currency": "usd",
+        "last4": "6789",
+        "routingNumber": "110000000",
+        "country": "US",
+        "isValid": true
+      },
+      "notifications": []
+    }
+  ],
+  "events": [
+    {
+      "eventId": "681d30380fef24cc771b8f32",
+      "title": "Good Vibrations",
+      "desc": "Deripio certe bellicus deduco pauci dapifer. Tertius sum patruus porro corona usitas annus cupio. Validus aequus terreo.\nDeleniti vomica teres pauper demens vespillo avarus adiuvo tabgo. Deserunt comedo arbustum porro agnosco thymum terreo dolor comminor. Taceo textor claro acies vobis desino basium cultellus odit tabernus.",
+      "dates": [
+        {
+          "dateId": "681d30380fef24cc771b8f31",
+          "start": 1748586552711,
+          "end": 1748586552711
+        }
+      ],
+      "organizerId": "681d302b0fef24cc771b8f2a",
+      "image": "https://picsum.photos/seed/ySJtV/300/400",
+      "address": {
+        "street": "666 South Ave",
+        "city": "Rochester",
+        "postal": "14620",
+        "state": "NY",
+        "country": "USA",
+        "lat": 43.14252833333333,
+        "lng": -77.60439496296297,
+        "_id": "681d30380fef24cc771b8f34"
+      },
+      "vendors": [
+        {
+          "applicantId": "681d30310fef24cc771b8f2e",
+          "type": "ServiceApplication",
+          "status": "Accepted",
+          "serviceId": "681d303c0fef24cc771b8f73",
+          "dates": [
+            "681d30380fef24cc771b8f31"
+          ],
+          "depositId": "681d303c0fef24cc771b8f7d",
+          "paymentId": "681d303e0fef24cc771b8f80"
+        },
+        {
+          "applicantId": "681d30310fef24cc771b8f2e",
+          "type": "ServiceApplication",
+          "status": "Rejected",
+          "serviceId": "681d303c0fef24cc771b8f6e",
+          "dates": [
+            "681d30380fef24cc771b8f31"
+          ],
+          "depositId": "681d30400fef24cc771b8f89"
+        },
+        {
+          "applicantId": "681d30310fef24cc771b8f2e",
+          "type": "ServiceApplication",
+          "status": "Accepted",
+          "serviceId": "681d303c0fef24cc771b8f69",
+          "dates": [
+            "681d30380fef24cc771b8f31"
+          ],
+          "depositId": "681d30420fef24cc771b8f94",
+          "paymentId": "681d30440fef24cc771b8f99"
+        },
+        {
+          "applicantId": "681d30310fef24cc771b8f2e",
+          "type": "ServiceApplication",
+          "status": "Rejected",
+          "serviceId": "681d303c0fef24cc771b8f78",
+          "dates": [
+            "681d30380fef24cc771b8f31"
+          ],
+          "depositId": "681d30460fef24cc771b8fa2"
+        }
+      ],
+      "vendorDesc": "Acerbitas clam totidem attero appello correptius tergiversatio adulatio aliquam. Comes inflammatio fugit vesco. Vesica sumo curto.\nEligendi vere ait velociter vapulus theca. Usque provident impedit amiculum aliqua similique. Sonitus debilito ago conqueror.",
+      "vendorCategories": [
+        "Luggage",
+        "Car Accessories",
+        "Beauty Products",
+        "Gardening",
+        "Alcholic Beverages",
+        "Office Supplies",
+        "Travel Accessories",
+        "Shoes",
+        "Toys"
+      ],
+      "vendorAppOpenUntil": 1748582952711,
+      "vendorCharge": 125,
+      "vendorDepositCharge": 25,
+      "vendorsMustPay": true,
+      "vendorsMustPayDeposit": true,
+      "lastUpdated": 1746743352714,
+      "_id": "681d30380fef24cc771b8f33",
+      "__v": 0
+    },
+    {
+      "eventId": "681d30390fef24cc771b8f39",
+      "title": "Wake Me Up Before You Go Go",
+      "desc": "Statua labore vorago corpus. Colo admoneo atrox molestiae versus asperiores aliqua sopor. Cohaero vulticulus despecto censura cognomen demonstro depereo vester sponte.\nSubstantia adulescens bellicus error acquiro demens casus clibanus celebrer. Statim caterva audio velut audacia. Sponte cribro tactus capillus clamo eos crinis deleniti virtus vix.",
+      "dates": [
+        {
+          "dateId": "681d30390fef24cc771b8f38",
+          "start": 1748586553351,
+          "end": 1748586553351
+        }
+      ],
+      "organizerId": "681d30250fef24cc771b8f27",
+      "image": "https://picsum.photos/seed/IFi1o/300/400?grayscale",
+      "address": {
+        "street": "791 Meigs St",
+        "city": "Rochester",
+        "postal": "14620",
+        "state": "NY",
+        "country": "USA",
+        "lat": 43.1391794,
+        "lng": -77.599973,
+        "_id": "681d30390fef24cc771b8f3b"
+      },
+      "vendors": [
+        {
+          "applicantId": "681d30310fef24cc771b8f2e",
+          "type": "ServiceApplication",
+          "status": "Waiting",
+          "serviceId": "681d303c0fef24cc771b8f69",
+          "dates": [
+            "681d30390fef24cc771b8f38"
+          ],
+          "depositId": "681d30480fef24cc771b8fad"
+        },
+        {
+          "applicantId": "681d30310fef24cc771b8f2e",
+          "type": "ServiceApplication",
+          "status": "Accepted",
+          "serviceId": "681d303c0fef24cc771b8f78",
+          "dates": [
+            "681d30390fef24cc771b8f38"
+          ],
+          "depositId": "681d304a0fef24cc771b8fb6",
+          "paymentId": "681d304b0fef24cc771b8fbb"
+        },
+        {
+          "applicantId": "681d30310fef24cc771b8f2e",
+          "type": "ServiceApplication",
+          "status": "Accepted",
+          "serviceId": "681d303c0fef24cc771b8f73",
+          "dates": [
+            "681d30390fef24cc771b8f38"
+          ],
+          "depositId": "681d304d0fef24cc771b8fc4",
+          "paymentId": "681d304f0fef24cc771b8fcb"
+        }
+      ],
+      "vendorDesc": "Aeneus delinquo tonsor stultus decerno tabella placeat aetas. Velociter voluptatem pectus umbra illum bibo vox. Aestas commemoro sint.\nOdio dapifer thermae victoria deludo capitulus culpa debeo. Odit curriculum culpo corona tergeo modi suadeo. Cursus denuo varietas ultra annus.",
+      "vendorCategories": [
+        "Sports",
+        "Shoes",
+        "Jewelry",
+        "Outdoor Gear",
+        "Food & Beverages",
+        "Toys",
+        "Arts and Crafts",
+        "Music Accessories",
+        "Health",
+        "Food",
+        "Clothes",
+        "Home Goods",
+        "Collectibles",
+        "Beauty Products"
+      ],
+      "vendorAppOpenUntil": 1748582953351,
+      "vendorCharge": 83,
+      "vendorDepositCharge": 24,
+      "vendorsMustPay": true,
+      "vendorsMustPayDeposit": true,
+      "lastUpdated": 1746743353352,
+      "_id": "681d30390fef24cc771b8f3a",
+      "__v": 0
+    },
+    {
+      "eventId": "681d30390fef24cc771b8f40",
+      "title": "Crazy Little Thing Called Love",
+      "desc": "Sordeo eligendi voveo alienus. Appono deinde tabula textilis volutabrum territo. Maxime error arceo antiquus.\nStips umerus deripio admitto damnatio. Demo summa viriliter capitulus ulterius assentator amissio territo demo deorsum. Tempora cilicium utrum terra thymum.",
+      "dates": [
+        {
+          "dateId": "681d30390fef24cc771b8f3f",
+          "start": 1748586553838,
+          "end": 1748586553838
+        }
+      ],
+      "organizerId": "681d30190fef24cc771b8f21",
+      "image": "https://picsum.photos/seed/936D22s4O/300/400?grayscale",
+      "address": {
+        "street": "791 Meigs St",
+        "city": "Rochester",
+        "postal": "14620",
+        "state": "NY",
+        "country": "USA",
+        "lat": 43.1391794,
+        "lng": -77.599973,
+        "_id": "681d30390fef24cc771b8f42"
+      },
+      "vendors": [
+        {
+          "applicantId": "681d30310fef24cc771b8f2e",
+          "type": "ServiceApplication",
+          "status": "Accepted",
+          "serviceId": "681d303c0fef24cc771b8f73",
+          "dates": [
+            "681d30390fef24cc771b8f3f"
+          ],
+          "depositId": "681d30510fef24cc771b8fd4",
+          "paymentId": "681d30530fef24cc771b8fdb"
+        },
+        {
+          "applicantId": "681d30310fef24cc771b8f2e",
+          "type": "ServiceApplication",
+          "status": "Accepted",
+          "serviceId": "681d303c0fef24cc771b8f6e",
+          "dates": [
+            "681d30390fef24cc771b8f3f"
+          ],
+          "depositId": "681d30550fef24cc771b8fe4",
+          "paymentId": "681d30560fef24cc771b8feb"
+        },
+        {
+          "applicantId": "681d30310fef24cc771b8f2e",
+          "type": "ServiceApplication",
+          "status": "Accepted",
+          "serviceId": "681d303c0fef24cc771b8f69",
+          "dates": [
+            "681d30390fef24cc771b8f3f"
+          ],
+          "depositId": "681d30580fef24cc771b8ff4",
+          "paymentId": "681d305a0fef24cc771b8ffb"
+        },
+        {
+          "applicantId": "681d30310fef24cc771b8f2e",
+          "type": "ServiceApplication",
+          "status": "Accepted",
+          "serviceId": "681d303c0fef24cc771b8f78",
+          "dates": [
+            "681d30390fef24cc771b8f3f"
+          ],
+          "depositId": "681d305c0fef24cc771b9004",
+          "paymentId": "681d305d0fef24cc771b900b"
+        }
+      ],
+      "vendorDesc": "Averto perspiciatis pel vis numquam textus. Tantillus adopto succedo defaeco amplus nam absconditus. Substantia arto summa minima arbitro terror.\nTantum certus demens acceptus minima usque impedit. Tenax calcar vilis decerno testimonium quisquam cuius succurro odit minima. Ventus tardus cohors ater amaritudo contego.",
+      "vendorCategories": [
+        "Jewelry",
+        "Arts and Crafts",
+        "Alcholic Beverages"
+      ],
+      "vendorAppOpenUntil": 1748582953838,
+      "vendorCharge": 100,
+      "vendorDepositCharge": 17,
+      "vendorsMustPay": true,
+      "vendorsMustPayDeposit": true,
+      "lastUpdated": 1746743353839,
+      "_id": "681d30390fef24cc771b8f41",
+      "__v": 0
+    },
+    {
+      "eventId": "681d303a0fef24cc771b8f47",
+      "title": "Call Me Maybe",
+      "desc": "Demitto arma amplexus cilicium. Testimonium sustineo ipsam deporto commodo solus subnecto velit crepusculum. Asper stillicidium valens conqueror dolor super tum amplexus pecco demonstro.\nDecor urbs tepesco pauci auditor ulterius tabella doloribus. Annus validus complectus thymbra. Asporto currus custodia desolo statim arbustum cunae approbo chirographum.",
+      "dates": [
+        {
+          "dateId": "681d303a0fef24cc771b8f46",
+          "start": 1747376954402,
+          "end": 1747376954402
+        }
+      ],
+      "organizerId": "681d301f0fef24cc771b8f24",
+      "image": "https://picsum.photos/seed/CvKf3KXTL/300/400?grayscale",
+      "address": {
+        "street": "666 South Ave",
+        "city": "Rochester",
+        "postal": "14620",
+        "state": "NY",
+        "country": "USA",
+        "lat": 43.14252833333333,
+        "lng": -77.60439496296297,
+        "_id": "681d303a0fef24cc771b8f49"
+      },
+      "vendors": [
+        {
+          "applicantId": "681d30310fef24cc771b8f2e",
+          "type": "ServiceApplication",
+          "status": "Waiting",
+          "serviceId": "681d303c0fef24cc771b8f6e",
+          "dates": [
+            "681d303a0fef24cc771b8f46"
+          ],
+          "depositId": "681d305f0fef24cc771b9014"
+        }
+      ],
+      "vendorDesc": "Cotidie vomito adaugeo deprimo tripudio ago aut. Complectus voluptas corrupti caveo acidus audio ustulo valetudo cicuta. Talis appositus callide sopor excepturi via ager creptio.\nCaterva tot cultellus autem. Concedo adflicto aureus quos laborum titulus. Nisi nam tondeo venia accusamus arca capitulus sed sumptus demitto.",
+      "vendorCategories": [
+        "Games",
+        "Music Accessories",
+        "Home Decor",
+        "Collectibles",
+        "Sports",
+        "Writing Supplies",
+        "Arts and Crafts"
+      ],
+      "vendorAppOpenUntil": 1747373354402,
+      "vendorCharge": 127,
+      "vendorDepositCharge": 42,
+      "vendorsMustPay": true,
+      "vendorsMustPayDeposit": true,
+      "lastUpdated": 1746743354403,
+      "_id": "681d303a0fef24cc771b8f48",
+      "__v": 0
+    },
+    {
+      "eventId": "681d303a0fef24cc771b8f4e",
+      "title": "Want Ads",
+      "desc": "Quod callide undique. Tonsor cuius tametsi auxilium adaugeo comis strues. Sonitus sonitus capitulus eos laudantium.\nTrepide antiquus caelum stipes pecto suadeo comptus adulescens ancilla sordeo. Viduo videlicet virga corona suadeo aranea attonbitus libero illum vulgivagus. Una amitto tepesco desolo blanditiis caelestis.",
+      "dates": [
+        {
+          "dateId": "681d303a0fef24cc771b8f4d",
+          "start": 1747981754917,
+          "end": 1747981754917
+        }
+      ],
+      "organizerId": "681d30130fef24cc771b8f1e",
+      "image": "https://picsum.photos/seed/gItSGeTT/300/400",
+      "address": {
+        "street": "666 South Ave",
+        "city": "Rochester",
+        "postal": "14620",
+        "state": "NY",
+        "country": "USA",
+        "lat": 43.14252833333333,
+        "lng": -77.60439496296297,
+        "_id": "681d303a0fef24cc771b8f50"
+      },
+      "vendors": [
+        {
+          "applicantId": "681d30310fef24cc771b8f2e",
+          "type": "ServiceApplication",
+          "status": "Accepted",
+          "serviceId": "681d303c0fef24cc771b8f69",
+          "dates": [
+            "681d303a0fef24cc771b8f4d"
+          ],
+          "depositId": "681d30610fef24cc771b901f",
+          "paymentId": "681d30630fef24cc771b9024"
+        }
+      ],
+      "vendorDesc": "Venustas dignissimos sodalitas. Cervus solutio arceo trepide tumultus deserunt chirographum demoror defessus trado. Canis tabella animadverto.\nInfit studio volutabrum. Thema urbs amor alii subito. Numquam vester quam audax vorax ipsam varietas delego corrigo.",
+      "vendorCategories": [
+        "Luggage",
+        "Writing Supplies",
+        "Beauty Products",
+        "Clothes",
+        "Car Parts",
+        "Collectibles",
+        "Arts and Crafts",
+        "Musical Instruments",
+        "Alcholic Beverages",
+        "Health"
+      ],
+      "vendorAppOpenUntil": 1747978154917,
+      "vendorCharge": 51,
+      "vendorDepositCharge": 22,
+      "vendorsMustPay": true,
+      "vendorsMustPayDeposit": true,
+      "lastUpdated": 1746743354918,
+      "_id": "681d303a0fef24cc771b8f4f",
+      "__v": 0
+    },
+    {
+      "eventId": "681d303b0fef24cc771b8f55",
+      "title": "Ben",
+      "desc": "Totidem arx pecco laudantium suadeo cedo benigne ancilla. Eius perferendis strues adipiscor tripudio agnosco theca cras commodi. Damnatio debeo amissio demens solutio.\nXiphias clibanus certe. Solus cattus nesciunt ut basium surculus. Tamen sopor carus eius vespillo valeo.",
+      "dates": [
+        {
+          "dateId": "681d303b0fef24cc771b8f54",
+          "start": 1747981755474,
+          "end": 1747981755474
+        }
+      ],
+      "organizerId": "681d302b0fef24cc771b8f2a",
+      "image": "https://picsum.photos/seed/CQ7otXY/300/400",
+      "address": {
+        "street": "65 Marine Dr",
+        "city": "Buffalo",
+        "postal": "14228",
+        "state": "NY",
+        "country": "US",
+        "lat": 43.028259500000004,
+        "lng": -78.79272025,
+        "_id": "681d303b0fef24cc771b8f57"
+      },
+      "vendors": [
+        {
+          "applicantId": "681d30310fef24cc771b8f2e",
+          "type": "ServiceApplication",
+          "status": "Accepted",
+          "serviceId": "681d303c0fef24cc771b8f73",
+          "dates": [
+            "681d303b0fef24cc771b8f54"
+          ],
+          "depositId": "681d30650fef24cc771b902d",
+          "paymentId": "681d30660fef24cc771b9034"
+        },
+        {
+          "applicantId": "681d30310fef24cc771b8f2e",
+          "type": "ServiceApplication",
+          "status": "Accepted",
+          "serviceId": "681d303c0fef24cc771b8f69",
+          "dates": [
+            "681d303b0fef24cc771b8f54"
+          ],
+          "depositId": "681d30680fef24cc771b903e",
+          "paymentId": "681d306a0fef24cc771b9045"
+        },
+        {
+          "applicantId": "681d30310fef24cc771b8f2e",
+          "type": "ServiceApplication",
+          "status": "Accepted",
+          "serviceId": "681d303c0fef24cc771b8f78",
+          "dates": [
+            "681d303b0fef24cc771b8f54"
+          ],
+          "depositId": "681d306c0fef24cc771b904e",
+          "paymentId": "681d306e0fef24cc771b9055"
+        },
+        {
+          "applicantId": "681d30310fef24cc771b8f2e",
+          "type": "ServiceApplication",
+          "status": "Accepted",
+          "serviceId": "681d303c0fef24cc771b8f6e",
+          "dates": [
+            "681d303b0fef24cc771b8f54"
+          ],
+          "depositId": "681d30700fef24cc771b905e",
+          "paymentId": "681d30720fef24cc771b9065"
+        }
+      ],
+      "vendorDesc": "Patruus porro denuo sursum campana averto tantillus vere delibero curriculum. Tepesco coniuratio facilis vesica caries conventus validus surculus terreo valetudo. Blanditiis clarus molestiae abbas caterva.\nSpectaculum sopor triduana canto bos timidus comminor arto corrupti cenaculum. Aut laborum supellex. Asperiores color vito deporto acer.",
+      "vendorCategories": [
+        "Sports",
+        "Food & Beverages",
+        "Games",
+        "Car Accessories",
+        "Collectibles",
+        "Jewelry",
+        "Home Goods",
+        "Car Parts",
+        "Pet Supplies",
+        "Alcholic Beverages",
+        "Musical Instruments",
+        "Shoes",
+        "Gardening",
+        "Home Decor",
+        "Books",
+        "Writing Supplies",
+        "Health",
+        "Arts and Crafts",
+        "Toys"
+      ],
+      "vendorAppOpenUntil": 1747978155474,
+      "vendorCharge": 70,
+      "vendorDepositCharge": 20,
+      "vendorsMustPay": true,
+      "vendorsMustPayDeposit": true,
+      "lastUpdated": 1746743355474,
+      "_id": "681d303b0fef24cc771b8f56",
+      "__v": 0
+    },
+    {
+      "eventId": "681d303c0fef24cc771b8f5c",
+      "title": "Walk On By",
+      "desc": "Cuius curiositas arma desino comis corpus. Demens voluptatum bibo consequuntur crur sit cauda. Solum termes qui maxime theca abbas venia triumphus auctus.\nVelit certus impedit spes. Pectus aliquid cubicularis triumphus confido aptus coepi cuppedia umerus adsidue. Vereor aperio desolo.",
+      "dates": [
+        {
+          "dateId": "681d303c0fef24cc771b8f5b",
+          "start": 1746167356028,
+          "end": 1746167356028
+        }
+      ],
+      "organizerId": "681d30250fef24cc771b8f27",
+      "image": "https://picsum.photos/seed/YZrY420pu/300/400",
+      "address": {
+        "street": "791 Meigs St",
+        "city": "Rochester",
+        "postal": "14620",
+        "state": "NY",
+        "country": "USA",
+        "lat": 43.1391794,
+        "lng": -77.599973,
+        "_id": "681d303c0fef24cc771b8f5e"
+      },
+      "vendors": [
+        {
+          "applicantId": "681d30310fef24cc771b8f2e",
+          "type": "ServiceApplication",
+          "status": "Accepted",
+          "serviceId": "681d303c0fef24cc771b8f69",
+          "dates": [
+            "681d303c0fef24cc771b8f5b"
+          ],
+          "depositId": "681d30740fef24cc771b906e",
+          "paymentId": "681d30750fef24cc771b9075"
+        },
+        {
+          "applicantId": "681d30310fef24cc771b8f2e",
+          "type": "ServiceApplication",
+          "status": "Rejected",
+          "serviceId": "681d303c0fef24cc771b8f73",
+          "dates": [
+            "681d303c0fef24cc771b8f5b"
+          ],
+          "depositId": "681d30770fef24cc771b907e"
+        },
+        {
+          "applicantId": "681d30310fef24cc771b8f2e",
+          "type": "ServiceApplication",
+          "status": "Accepted",
+          "serviceId": "681d303c0fef24cc771b8f6e",
+          "dates": [
+            "681d303c0fef24cc771b8f5b"
+          ],
+          "depositId": "681d30790fef24cc771b9089",
+          "paymentId": "681d307b0fef24cc771b908e"
+        }
+      ],
+      "vendorDesc": "Cubo testimonium ubi velut defaeco adipisci quis cognomen aptus ultra. Socius sono agnitio molestias absum nihil combibo tabella abduco. Deinde cenaculum architecto sonitus cernuus.\nSuffoco averto adversus traho consectetur tergiversatio ea anser arcesso cotidie. Vinco desipio desino. Recusandae coerceo alienus uxor tumultus supellex.",
+      "vendorCategories": [
+        "Wearable Accessories",
+        "Travel Accessories",
+        "Music Accessories",
+        "Games",
+        "Beverages",
+        "Car Accessories",
+        "Health",
+        "Food",
+        "Pet Supplies",
+        "Gardening",
+        "Clothes",
+        "Alcholic Beverages",
+        "Office Supplies",
+        "Food & Beverages",
+        "Collectibles",
+        "Electronics",
+        "Arts and Crafts",
+        "Writing Supplies",
+        "Vintage",
+        "Musical Instruments"
+      ],
+      "vendorAppOpenUntil": 1746163756028,
+      "vendorCharge": 90,
+      "vendorDepositCharge": 31,
+      "vendorsMustPay": true,
+      "vendorsMustPayDeposit": true,
+      "lastUpdated": 1746743356029,
+      "_id": "681d303c0fef24cc771b8f5d",
+      "__v": 0
+    },
+    {
+      "eventId": "681d303c0fef24cc771b8f63",
+      "title": "Groove is in the Heart",
+      "desc": "Compono aequitas suffoco vere villa veritatis acer volaticus inflammatio. Vesica vox cattus vallum careo caecus causa autem. Sursum custodia cupiditas.\nCorpus basium defero comedo. Celer bis celer bibo. Aer corrumpo verto studio maxime curriculum tenus supplanto totidem capitulus.",
+      "dates": [
+        {
+          "dateId": "681d303c0fef24cc771b8f62",
+          "start": 1744957756452,
+          "end": 1744957756452
+        }
+      ],
+      "organizerId": "681d30130fef24cc771b8f1e",
+      "image": "https://picsum.photos/seed/3rHKFh8T/300/400?grayscale",
+      "address": {
+        "street": "791 Meigs St",
+        "city": "Rochester",
+        "postal": "14620",
+        "state": "NY",
+        "country": "USA",
+        "lat": 43.1391794,
+        "lng": -77.599973,
+        "_id": "681d303c0fef24cc771b8f65"
+      },
+      "vendors": [
+        {
+          "applicantId": "681d30310fef24cc771b8f2e",
+          "type": "ServiceApplication",
+          "status": "Waiting",
+          "serviceId": "681d303c0fef24cc771b8f78",
+          "dates": [
+            "681d303c0fef24cc771b8f62"
+          ],
+          "depositId": "681d307d0fef24cc771b9097"
+        },
+        {
+          "applicantId": "681d30310fef24cc771b8f2e",
+          "type": "ServiceApplication",
+          "status": "Accepted",
+          "serviceId": "681d303c0fef24cc771b8f73",
+          "dates": [
+            "681d303c0fef24cc771b8f62"
+          ],
+          "depositId": "681d307f0fef24cc771b90a2",
+          "paymentId": "681d30800fef24cc771b90a7"
+        }
+      ],
+      "vendorDesc": "Canis sponte quisquam iste. Aveho natus peior conscendo virgo amoveo depulso timor calco. Tibi demo surgo vox eaque patrocinor deduco cura.\nAlii calcar sui dapifer aqua volaticus recusandae. Carpo comburo conicio tandem adfectus inventore teneo conculco quod bibo. Aggero depulso aro.",
+      "vendorCategories": [
+        "Office Supplies",
+        "Musical Instruments",
+        "Home Goods",
+        "Collectibles",
+        "Travel Accessories",
+        "Electronics",
+        "Beverages",
+        "Writing Supplies",
+        "Pet Supplies",
+        "Car Parts"
+      ],
+      "vendorAppOpenUntil": 1744954156452,
+      "vendorCharge": 110,
+      "vendorDepositCharge": 16,
+      "vendorsMustPay": true,
+      "vendorsMustPayDeposit": true,
+      "lastUpdated": 1746743356453,
+      "_id": "681d303c0fef24cc771b8f64",
+      "__v": 0
+    }
+  ],
+  "services": [
+    {
+      "serviceId": "681d303c0fef24cc771b8f69",
+      "title": "Shake You Down",
+      "desc": "Certus vulnero tres abbas defero sol vigor. Odio vilis bardus. Urbs vesper accusator.\nTurpis subiungo catena adversus vinculum spiritus vigilo cogito mollitia sto. Quae cunae velum surgo deficio ciminatio. Vereor cometes vicissitudo vado cura accedo articulus.",
+      "categories": [
+        "Gadgets",
+        "Toys",
+        "Travel Accessories",
+        "Wearable Accessories",
+        "Electronics",
+        "Home Decor",
+        "Arts and Crafts",
+        "Books",
+        "Musical Instruments",
+        "Collectibles",
+        "Jewelry",
+        "Writing Supplies",
+        "Food & Beverages",
+        "Shoes",
+        "Pet Supplies",
+        "Beverages",
+        "Car Parts",
+        "Luggage",
+        "Gardening",
+        "Home Goods",
+        "Clothes"
+      ],
+      "uri": "https://picsum.photos/seed/tqBnIfRcY/300/400",
+      "organizerId": "681d30310fef24cc771b8f2e",
+      "events": [],
+      "_id": "681d303c0fef24cc771b8f6a",
+      "__v": 0
+    },
+    {
+      "serviceId": "681d303c0fef24cc771b8f6e",
+      "title": "I Fall to Pieces",
+      "desc": "Amplexus admoveo denego neque arto cursim benigne annus altus velum. Corroboro arbitro subseco corporis thema corrigo. Itaque civitas aestivus atqui averto vehemens audentia celo auxilium.\nTabula timor tutis adflicto catena sodalitas abundans vulgus. Alo aperte officiis volva. Supplanto deporto ulterius super vesica vilicus vulgaris celer supplanto contra.",
+      "categories": [
+        "Office Supplies",
+        "Electronics",
+        "Home Decor",
+        "Pet Supplies",
+        "Food",
+        "Beauty Products",
+        "Vintage",
+        "Collectibles",
+        "Musical Instruments",
+        "Luggage",
+        "Sports",
+        "Jewelry",
+        "Music Accessories",
+        "Health",
+        "Shoes",
+        "Food & Beverages",
+        "Games"
+      ],
+      "uri": "https://picsum.photos/seed/9qkYIg/300/400?grayscale",
+      "organizerId": "681d30310fef24cc771b8f2e",
+      "events": [],
+      "_id": "681d303c0fef24cc771b8f6f",
+      "__v": 0
+    },
+    {
+      "serviceId": "681d303c0fef24cc771b8f73",
+      "title": "Give Me Everything",
+      "desc": "Colo eos mollitia attollo cernuus deduco corporis coaegresco. Absorbeo doloremque commemoro abundans adhuc strues tondeo. Thema chirographum tepidus custodia.\nVomito angustus circumvenio. Alias timor tempore theca copia accedo crustulum sollicito. Volubilis adopto sulum charisma.",
+      "categories": [
+        "Sports",
+        "Electronics",
+        "Gadgets",
+        "Arts and Crafts",
+        "Music Accessories",
+        "Alcholic Beverages",
+        "Beauty Products",
+        "Gardening",
+        "Car Parts",
+        "Home Goods",
+        "Jewelry",
+        "Office Supplies",
+        "Books",
+        "Musical Instruments",
+        "Pet Supplies",
+        "Food & Beverages",
+        "Health",
+        "Food",
+        "Games",
+        "Luggage"
+      ],
+      "uri": "https://picsum.photos/seed/ks5eURt/300/400",
+      "organizerId": "681d30310fef24cc771b8f2e",
+      "events": [],
+      "_id": "681d303c0fef24cc771b8f74",
+      "__v": 0
+    },
+    {
+      "serviceId": "681d303c0fef24cc771b8f78",
+      "title": "Tighten Up",
+      "desc": "Voluptates adsum iste. Sperno somniculosus vae trado amiculum tremo taedium cursim antiquus. Maxime arma comprehendo autus quo certus denego blanditiis.\nTheca creator ventosus. Umbra quos cito impedit. Quam vaco sollicito copiose tredecim ulciscor accusamus comminor peccatus aeternus.",
+      "categories": [
+        "Music Accessories",
+        "Office Supplies"
+      ],
+      "uri": "https://picsum.photos/seed/Xr2J2Q/300/400?grayscale",
+      "organizerId": "681d30310fef24cc771b8f2e",
+      "events": [],
+      "_id": "681d303c0fef24cc771b8f79",
+      "__v": 0
+    }
+  ],
+  "payments": [
+    {
+      "paymentId": "681d303c0fef24cc771b8f7d",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d302b0fef24cc771b8f2a",
+      "processingId": "pi_3RMcwLFAUzQRPr9922JvQucE",
+      "eventId": "681d30380fef24cc771b8f32",
+      "status": "Processing",
+      "paymentType": "Vendor Deposit",
+      "collected": false,
+      "price": 25,
+      "processingFee": 1.08,
+      "applicationFee": 0.75,
+      "total": 26.83,
+      "createdOn": 1748064552711,
+      "_id": "681d303d0fef24cc771b8f7e",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d303e0fef24cc771b8f80",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d302b0fef24cc771b8f2a",
+      "processingId": "pi_3RMcwNFAUzQRPr992eiEH4nz",
+      "eventId": "681d30380fef24cc771b8f32",
+      "status": "Processing",
+      "paymentType": "Vendor Fee",
+      "collected": false,
+      "price": 125,
+      "processingFee": 4.15,
+      "applicationFee": 3.75,
+      "total": 132.9,
+      "createdOn": 1748064552711,
+      "_id": "681d303f0fef24cc771b8f83",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d30400fef24cc771b8f89",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d302b0fef24cc771b8f2a",
+      "processingId": "pi_3RMcwOFAUzQRPr990Fj89tNR",
+      "eventId": "681d30380fef24cc771b8f32",
+      "status": "Processing",
+      "paymentType": "Vendor Deposit",
+      "collected": false,
+      "price": 25,
+      "processingFee": 1.08,
+      "applicationFee": 0.75,
+      "total": 26.83,
+      "createdOn": 1747891752711,
+      "_id": "681d30410fef24cc771b8f8e",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d30420fef24cc771b8f94",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d302b0fef24cc771b8f2a",
+      "processingId": "pi_3RMcwQFAUzQRPr992whEMGyO",
+      "eventId": "681d30380fef24cc771b8f32",
+      "status": "Processing",
+      "paymentType": "Vendor Deposit",
+      "collected": false,
+      "price": 25,
+      "processingFee": 1.08,
+      "applicationFee": 0.75,
+      "total": 26.83,
+      "createdOn": 1747805352711,
+      "_id": "681d30420fef24cc771b8f97",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d30440fef24cc771b8f99",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d302b0fef24cc771b8f2a",
+      "processingId": "pi_3RMcwSFAUzQRPr992WDcqOBD",
+      "eventId": "681d30380fef24cc771b8f32",
+      "status": "Processing",
+      "paymentType": "Vendor Fee",
+      "collected": false,
+      "price": 125,
+      "processingFee": 4.15,
+      "applicationFee": 3.75,
+      "total": 132.9,
+      "createdOn": 1747805352711,
+      "_id": "681d30440fef24cc771b8f9c",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d30460fef24cc771b8fa2",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d302b0fef24cc771b8f2a",
+      "processingId": "pi_3RMcwUFAUzQRPr991QmkKQLe",
+      "eventId": "681d30380fef24cc771b8f32",
+      "status": "Processing",
+      "paymentType": "Vendor Deposit",
+      "collected": false,
+      "price": 25,
+      "processingFee": 1.08,
+      "applicationFee": 0.75,
+      "total": 26.83,
+      "createdOn": 1747891752711,
+      "_id": "681d30460fef24cc771b8fa7",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d30480fef24cc771b8fad",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d30250fef24cc771b8f27",
+      "processingId": "pi_3RMcwWFAUzQRPr991Dm2UEQm",
+      "eventId": "681d30390fef24cc771b8f39",
+      "status": "Processing",
+      "paymentType": "Vendor Deposit",
+      "collected": false,
+      "price": 24,
+      "processingFee": 1.05,
+      "applicationFee": 0.72,
+      "total": 25.77,
+      "createdOn": 1748237353351,
+      "_id": "681d30480fef24cc771b8fb0",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d304a0fef24cc771b8fb6",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d30250fef24cc771b8f27",
+      "processingId": "pi_3RMcwYFAUzQRPr992CGxGatT",
+      "eventId": "681d30390fef24cc771b8f39",
+      "status": "Processing",
+      "paymentType": "Vendor Deposit",
+      "collected": false,
+      "price": 24,
+      "processingFee": 1.05,
+      "applicationFee": 0.72,
+      "total": 25.77,
+      "createdOn": 1748237353351,
+      "_id": "681d304a0fef24cc771b8fb9",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d304b0fef24cc771b8fbb",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d30250fef24cc771b8f27",
+      "processingId": "pi_3RMcwaFAUzQRPr992f4o1BuK",
+      "eventId": "681d30390fef24cc771b8f39",
+      "status": "Processing",
+      "paymentType": "Vendor Fee",
+      "collected": false,
+      "price": 83,
+      "processingFee": 2.86,
+      "applicationFee": 2.49,
+      "total": 88.35,
+      "createdOn": 1748237353351,
+      "_id": "681d304c0fef24cc771b8fbe",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d304d0fef24cc771b8fc4",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d30250fef24cc771b8f27",
+      "processingId": "pi_3RMcwcFAUzQRPr9912zMUZtp",
+      "eventId": "681d30390fef24cc771b8f39",
+      "status": "Processing",
+      "paymentType": "Vendor Deposit",
+      "collected": false,
+      "price": 24,
+      "processingFee": 1.05,
+      "applicationFee": 0.72,
+      "total": 25.77,
+      "createdOn": 1748410153351,
+      "_id": "681d304e0fef24cc771b8fc9",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d304f0fef24cc771b8fcb",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d30250fef24cc771b8f27",
+      "processingId": "pi_3RMcwdFAUzQRPr992D43KOQR",
+      "eventId": "681d30390fef24cc771b8f39",
+      "status": "Processing",
+      "paymentType": "Vendor Fee",
+      "collected": false,
+      "price": 83,
+      "processingFee": 2.86,
+      "applicationFee": 2.49,
+      "total": 88.35,
+      "createdOn": 1748410153351,
+      "_id": "681d304f0fef24cc771b8fce",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d30510fef24cc771b8fd4",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d30190fef24cc771b8f21",
+      "processingId": "pi_3RMcwfFAUzQRPr991a12Jone",
+      "eventId": "681d30390fef24cc771b8f40",
+      "status": "Processing",
+      "paymentType": "Vendor Deposit",
+      "collected": false,
+      "price": 17,
+      "processingFee": 0.83,
+      "applicationFee": 0.51,
+      "total": 18.34,
+      "createdOn": 1748323753838,
+      "_id": "681d30510fef24cc771b8fd9",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d30530fef24cc771b8fdb",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d30190fef24cc771b8f21",
+      "processingId": "pi_3RMcwhFAUzQRPr992MBsfhfw",
+      "eventId": "681d30390fef24cc771b8f40",
+      "status": "Processing",
+      "paymentType": "Vendor Fee",
+      "collected": false,
+      "price": 100,
+      "processingFee": 3.39,
+      "applicationFee": 3,
+      "total": 106.39,
+      "createdOn": 1748323753838,
+      "_id": "681d30530fef24cc771b8fde",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d30550fef24cc771b8fe4",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d30190fef24cc771b8f21",
+      "processingId": "pi_3RMcwjFAUzQRPr991al7UhgX",
+      "eventId": "681d30390fef24cc771b8f40",
+      "status": "Processing",
+      "paymentType": "Vendor Deposit",
+      "collected": false,
+      "price": 17,
+      "processingFee": 0.83,
+      "applicationFee": 0.51,
+      "total": 18.34,
+      "createdOn": 1748237353838,
+      "_id": "681d30550fef24cc771b8fe9",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d30560fef24cc771b8feb",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d30190fef24cc771b8f21",
+      "processingId": "pi_3RMcwlFAUzQRPr992tuGTmDh",
+      "eventId": "681d30390fef24cc771b8f40",
+      "status": "Processing",
+      "paymentType": "Vendor Fee",
+      "collected": false,
+      "price": 100,
+      "processingFee": 3.39,
+      "applicationFee": 3,
+      "total": 106.39,
+      "createdOn": 1748237353838,
+      "_id": "681d30570fef24cc771b8fee",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d30580fef24cc771b8ff4",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d30190fef24cc771b8f21",
+      "processingId": "pi_3RMcwmFAUzQRPr992yeeglX2",
+      "eventId": "681d30390fef24cc771b8f40",
+      "status": "Processing",
+      "paymentType": "Vendor Deposit",
+      "collected": false,
+      "price": 17,
+      "processingFee": 0.83,
+      "applicationFee": 0.51,
+      "total": 18.34,
+      "createdOn": 1748237353838,
+      "_id": "681d30590fef24cc771b8ff9",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d305a0fef24cc771b8ffb",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d30190fef24cc771b8f21",
+      "processingId": "pi_3RMcwoFAUzQRPr992bYmv1eI",
+      "eventId": "681d30390fef24cc771b8f40",
+      "status": "Processing",
+      "paymentType": "Vendor Fee",
+      "collected": false,
+      "price": 100,
+      "processingFee": 3.39,
+      "applicationFee": 3,
+      "total": 106.39,
+      "createdOn": 1748237353838,
+      "_id": "681d305a0fef24cc771b8ffe",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d305c0fef24cc771b9004",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d30190fef24cc771b8f21",
+      "processingId": "pi_3RMcwqFAUzQRPr991GmSwsf4",
+      "eventId": "681d30390fef24cc771b8f40",
+      "status": "Processing",
+      "paymentType": "Vendor Deposit",
+      "collected": false,
+      "price": 17,
+      "processingFee": 0.83,
+      "applicationFee": 0.51,
+      "total": 18.34,
+      "createdOn": 1748323753838,
+      "_id": "681d305c0fef24cc771b9009",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d305d0fef24cc771b900b",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d30190fef24cc771b8f21",
+      "processingId": "pi_3RMcwsFAUzQRPr992AmxKimp",
+      "eventId": "681d30390fef24cc771b8f40",
+      "status": "Processing",
+      "paymentType": "Vendor Fee",
+      "collected": false,
+      "price": 100,
+      "processingFee": 3.39,
+      "applicationFee": 3,
+      "total": 106.39,
+      "createdOn": 1748323753838,
+      "_id": "681d305e0fef24cc771b900e",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d305f0fef24cc771b9014",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d301f0fef24cc771b8f24",
+      "processingId": "pi_3RMcwtFAUzQRPr991856qSmv",
+      "eventId": "681d303a0fef24cc771b8f47",
+      "status": "Processing",
+      "paymentType": "Vendor Deposit",
+      "collected": false,
+      "price": 42,
+      "processingFee": 1.6,
+      "applicationFee": 1.26,
+      "total": 44.86,
+      "createdOn": 1747027754402,
+      "_id": "681d30600fef24cc771b9019",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d30610fef24cc771b901f",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d30130fef24cc771b8f1e",
+      "processingId": "pi_3RMcwvFAUzQRPr9918JZVa52",
+      "eventId": "681d303a0fef24cc771b8f4e",
+      "status": "Processing",
+      "paymentType": "Vendor Deposit",
+      "collected": false,
+      "price": 22,
+      "processingFee": 0.99,
+      "applicationFee": 0.66,
+      "total": 23.65,
+      "createdOn": 1747632554917,
+      "_id": "681d30610fef24cc771b9022",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d30630fef24cc771b9024",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d30130fef24cc771b8f1e",
+      "processingId": "pi_3RMcwxFAUzQRPr990RpjTC4H",
+      "eventId": "681d303a0fef24cc771b8f4e",
+      "status": "Processing",
+      "paymentType": "Vendor Fee",
+      "collected": false,
+      "price": 51,
+      "processingFee": 1.88,
+      "applicationFee": 1.53,
+      "total": 54.41,
+      "createdOn": 1747632554917,
+      "_id": "681d30630fef24cc771b9027",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d30650fef24cc771b902d",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d302b0fef24cc771b8f2a",
+      "processingId": "pi_3RMcwzFAUzQRPr990EzRsxAd",
+      "eventId": "681d303b0fef24cc771b8f55",
+      "status": "Processing",
+      "paymentType": "Vendor Deposit",
+      "collected": false,
+      "price": 20,
+      "processingFee": 0.92,
+      "applicationFee": 0.6,
+      "total": 21.52,
+      "createdOn": 1747200555474,
+      "_id": "681d30650fef24cc771b9032",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d30660fef24cc771b9034",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d302b0fef24cc771b8f2a",
+      "processingId": "pi_3RMcx1FAUzQRPr991dcuE9Fq",
+      "eventId": "681d303b0fef24cc771b8f55",
+      "status": "Processing",
+      "paymentType": "Vendor Fee",
+      "collected": false,
+      "price": 70,
+      "processingFee": 2.46,
+      "applicationFee": 2.1,
+      "total": 74.56,
+      "createdOn": 1747200555474,
+      "_id": "681d30670fef24cc771b9037",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d30680fef24cc771b903e",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d302b0fef24cc771b8f2a",
+      "processingId": "pi_3RMcx2FAUzQRPr990HRPX67U",
+      "eventId": "681d303b0fef24cc771b8f55",
+      "status": "Processing",
+      "paymentType": "Vendor Deposit",
+      "collected": false,
+      "price": 20,
+      "processingFee": 0.92,
+      "applicationFee": 0.6,
+      "total": 21.52,
+      "createdOn": 1747286955474,
+      "_id": "681d30690fef24cc771b9043",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d306a0fef24cc771b9045",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d302b0fef24cc771b8f2a",
+      "processingId": "pi_3RMcx5FAUzQRPr992Z2qaKNe",
+      "eventId": "681d303b0fef24cc771b8f55",
+      "status": "Processing",
+      "paymentType": "Vendor Fee",
+      "collected": false,
+      "price": 70,
+      "processingFee": 2.46,
+      "applicationFee": 2.1,
+      "total": 74.56,
+      "createdOn": 1747286955474,
+      "_id": "681d306b0fef24cc771b9048",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d306c0fef24cc771b904e",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d302b0fef24cc771b8f2a",
+      "processingId": "pi_3RMcx6FAUzQRPr990pzLJ4NH",
+      "eventId": "681d303b0fef24cc771b8f55",
+      "status": "Processing",
+      "paymentType": "Vendor Deposit",
+      "collected": false,
+      "price": 20,
+      "processingFee": 0.92,
+      "applicationFee": 0.6,
+      "total": 21.52,
+      "createdOn": 1747718955474,
+      "_id": "681d306d0fef24cc771b9053",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d306e0fef24cc771b9055",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d302b0fef24cc771b8f2a",
+      "processingId": "pi_3RMcx8FAUzQRPr992ssknUcQ",
+      "eventId": "681d303b0fef24cc771b8f55",
+      "status": "Processing",
+      "paymentType": "Vendor Fee",
+      "collected": false,
+      "price": 70,
+      "processingFee": 2.46,
+      "applicationFee": 2.1,
+      "total": 74.56,
+      "createdOn": 1747718955474,
+      "_id": "681d306e0fef24cc771b9058",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d30700fef24cc771b905e",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d302b0fef24cc771b8f2a",
+      "processingId": "pi_3RMcxAFAUzQRPr990jQIOZkP",
+      "eventId": "681d303b0fef24cc771b8f55",
+      "status": "Processing",
+      "paymentType": "Vendor Deposit",
+      "collected": false,
+      "price": 20,
+      "processingFee": 0.92,
+      "applicationFee": 0.6,
+      "total": 21.52,
+      "createdOn": 1747632555474,
+      "_id": "681d30700fef24cc771b9063",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d30720fef24cc771b9065",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d302b0fef24cc771b8f2a",
+      "processingId": "pi_3RMcxCFAUzQRPr992e9Q5cSP",
+      "eventId": "681d303b0fef24cc771b8f55",
+      "status": "Processing",
+      "paymentType": "Vendor Fee",
+      "collected": false,
+      "price": 70,
+      "processingFee": 2.46,
+      "applicationFee": 2.1,
+      "total": 74.56,
+      "createdOn": 1747632555474,
+      "_id": "681d30720fef24cc771b9068",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d30740fef24cc771b906e",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d30250fef24cc771b8f27",
+      "processingId": "pi_3RMcxEFAUzQRPr991a22nqTk",
+      "eventId": "681d303c0fef24cc771b8f5c",
+      "status": "Processing",
+      "paymentType": "Vendor Deposit",
+      "collected": false,
+      "price": 31,
+      "processingFee": 1.26,
+      "applicationFee": 0.93,
+      "total": 33.19,
+      "createdOn": 1745731756028,
+      "_id": "681d30740fef24cc771b9073",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d30750fef24cc771b9075",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d30250fef24cc771b8f27",
+      "processingId": "pi_3RMcxGFAUzQRPr990WROW5qB",
+      "eventId": "681d303c0fef24cc771b8f5c",
+      "status": "Processing",
+      "paymentType": "Vendor Fee",
+      "collected": false,
+      "price": 90,
+      "processingFee": 3.08,
+      "applicationFee": 2.7,
+      "total": 95.78,
+      "createdOn": 1745731756028,
+      "_id": "681d30760fef24cc771b9078",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d30770fef24cc771b907e",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d30250fef24cc771b8f27",
+      "processingId": "pi_3RMcxIFAUzQRPr992xabPAPL",
+      "eventId": "681d303c0fef24cc771b8f5c",
+      "status": "Processing",
+      "paymentType": "Vendor Deposit",
+      "collected": false,
+      "price": 31,
+      "processingFee": 1.26,
+      "applicationFee": 0.93,
+      "total": 33.19,
+      "createdOn": 1745472556028,
+      "_id": "681d30780fef24cc771b9083",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d30790fef24cc771b9089",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d30250fef24cc771b8f27",
+      "processingId": "pi_3RMcxJFAUzQRPr990OIrZvXN",
+      "eventId": "681d303c0fef24cc771b8f5c",
+      "status": "Processing",
+      "paymentType": "Vendor Deposit",
+      "collected": false,
+      "price": 31,
+      "processingFee": 1.26,
+      "applicationFee": 0.93,
+      "total": 33.19,
+      "createdOn": 1745645356028,
+      "_id": "681d30790fef24cc771b908c",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d307b0fef24cc771b908e",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d30250fef24cc771b8f27",
+      "processingId": "pi_3RMcxLFAUzQRPr991bPiojPM",
+      "eventId": "681d303c0fef24cc771b8f5c",
+      "status": "Processing",
+      "paymentType": "Vendor Fee",
+      "collected": false,
+      "price": 90,
+      "processingFee": 3.08,
+      "applicationFee": 2.7,
+      "total": 95.78,
+      "createdOn": 1745645356028,
+      "_id": "681d307b0fef24cc771b9091",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d307d0fef24cc771b9097",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d30130fef24cc771b8f1e",
+      "processingId": "pi_3RMcxNFAUzQRPr991g46cUAO",
+      "eventId": "681d303c0fef24cc771b8f63",
+      "status": "Processing",
+      "paymentType": "Vendor Deposit",
+      "collected": false,
+      "price": 16,
+      "processingFee": 0.8,
+      "applicationFee": 0.48,
+      "total": 17.28,
+      "createdOn": 1744176556452,
+      "_id": "681d307d0fef24cc771b909c",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d307f0fef24cc771b90a2",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d30130fef24cc771b8f1e",
+      "processingId": "pi_3RMcxPFAUzQRPr992238esxC",
+      "eventId": "681d303c0fef24cc771b8f63",
+      "status": "Processing",
+      "paymentType": "Vendor Deposit",
+      "collected": false,
+      "price": 16,
+      "processingFee": 0.8,
+      "applicationFee": 0.48,
+      "total": 17.28,
+      "createdOn": 1744090156452,
+      "_id": "681d307f0fef24cc771b90a5",
+      "__v": 0
+    },
+    {
+      "paymentId": "681d30800fef24cc771b90a7",
+      "buyerId": "681d30310fef24cc771b8f2e",
+      "sellerId": "681d30130fef24cc771b8f1e",
+      "processingId": "pi_3RMcxRFAUzQRPr991i499IUe",
+      "eventId": "681d303c0fef24cc771b8f63",
+      "status": "Processing",
+      "paymentType": "Vendor Fee",
+      "collected": false,
+      "price": 110,
+      "processingFee": 3.69,
+      "applicationFee": 3.3,
+      "total": 116.99,
+      "createdOn": 1744090156452,
+      "_id": "681d30810fef24cc771b90aa",
+      "__v": 0
+    }
+  ],
+  "payouts": [
+    {
+      "amount": 273,
+      "payoutId": "po_1RMcxTFLtZzJBySz7ZYMw5Vw",
+      "bankAccount": {
+        "bankAccountId": "ba_1RMcw2FLtZzJBySz12Yp2OvJ",
+        "name": "STRIPE TEST BANK",
+        "currency": "usd",
+        "last4": "6789",
+        "routingNumber": "110000000",
+        "country": "US",
+        "isValid": true
+      },
+      "createdOn": 1746743428716,
+      "userId": "681d30250fef24cc771b8f27",
+      "paymentIds": [
+        "681d30740fef24cc771b906e",
+        "681d30750fef24cc771b9075",
+        "681d30770fef24cc771b907e",
+        "681d30790fef24cc771b9089",
+        "681d307b0fef24cc771b908e"
+      ]
+    },
+    {
+      "amount": 142,
+      "payoutId": "po_1RMcxVFQq1Wy5mHreIml6TgC",
+      "bankAccount": {
+        "bankAccountId": "ba_1RMcvkFQq1Wy5mHrEtN3eDwQ",
+        "name": "STRIPE TEST BANK",
+        "currency": "usd",
+        "last4": "6789",
+        "routingNumber": "110000000",
+        "country": "US",
+        "isValid": true
+      },
+      "createdOn": 1746743430334,
+      "userId": "681d30130fef24cc771b8f1e",
+      "paymentIds": [
+        "681d307d0fef24cc771b9097",
+        "681d307f0fef24cc771b90a2",
+        "681d30800fef24cc771b90a7"
+      ]
+    }
+  ]
+}

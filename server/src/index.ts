@@ -32,7 +32,7 @@ import UniqueId from "./utils/UniqueId";
 import { AdminType } from "./interfaces/admin";
 import Hash from "./utils/Hash";
 import ExpressAdminRoutes from "./routes/adminRoutes";
-import { createFakeData } from "./createData";
+import { createFakeData } from "./test/src/createData";
 
 DotEnv.config();
 

@@ -1,78 +1,33 @@
-import { IPayout, PayoutInfoBuisnessType } from "./interfaces/payout";
-import { IUser } from "./interfaces/user";
-import StripeService from "./services/stripeService";
-import Hash from "./utils/Hash";
-import UniqueId from "./utils/UniqueId";
+import { IPayout, PayoutInfoBuisnessType } from "../../interfaces/payout";
+import { IUser } from "../../interfaces/user";
+import StripeService from "../../services/stripeService";
+import Hash from "../../utils/Hash";
+import UniqueId from "../../utils/UniqueId";
 import { faker } from "@faker-js/faker";
-import CONSTANTS from "./constants";
-import UserDB from "./db/userDb";
-import Log from "./utils/Log";
+import CONSTANTS from "../../constants";
+import UserDB from "../../db/userDb";
+import Log from "../../utils/Log";
 import DotEnv from "dotenv";
-import mongoose, { mongo } from "mongoose";
-import AdminDB from "./db/adminDb";
-import { AdminType } from "./interfaces/admin";
-import Rand from "./utils/RandBetween";
-import { IEvent } from "./interfaces/event";
-import GeoLocation from "./utils/GeoLocation";
-import { IAddress, ICreateAddress } from "./interfaces/address";
+import mongoose from "mongoose";
+import AdminDB from "../../db/adminDb";
+import { AdminType } from "../../interfaces/admin";
+import Rand from "../../utils/RandBetween";
+import { IEvent } from "../../interfaces/event";
 import moment from "moment";
-import { AllServiceTypes, ServiceTypes } from "./interfaces/serviceTypes";
-import EventDB from "./db/eventDb";
-import { IService } from "./interfaces/service";
-import ServiceDB from "./db/serviceDb";
+import { AllServiceTypes } from "../../interfaces/serviceTypes";
+import EventDB from "../../db/eventDb";
+import { IService } from "../../interfaces/service";
+import ServiceDB from "../../db/serviceDb";
 import {
   EnlistableStatus,
   EnlistableStatusValues,
   EnlistableType,
-} from "./interfaces/enlistable";
-import PaymentDB from "./db/paymentDb";
-import { IPayment, PaymentType } from "./interfaces/payment";
-import { IEventDate } from "./interfaces/dates";
+} from "../../interfaces/enlistable";
+import PaymentDB from "../../db/paymentDb";
+import { IPayment, PaymentType } from "../../interfaces/payment";
+import { IEventDate } from "../../interfaces/dates";
+import { getAddressCoords, VALID_ADDRESSES } from "./helpers/addresses";
 
-const VALID_ADDRESSES: ICreateAddress[] = [
-  {
-    street: "65 Marine Dr",
-    city: "Buffalo",
-    postal: "14228",
-    state: "NY",
-    country: "US",
-  },
-  {
-    street: "666 South Ave",
-    city: "Rochester",
-    postal: "14620",
-    state: "NY",
-    country: "USA",
-  },
-  {
-    street: "791 Meigs St",
-    city: "Rochester",
-    postal: "14620",
-    state: "NY",
-    country: "USA",
-  },
-  // {
-  //   street: "155 Pattonwood Dr",
-  //   city: "Rochester",
-  //   postal: "14617",
-  //   state: "NY",
-  //   country: "USA",
-  // },
-  // {
-  //   street: "18 Bennington Dr",
-  //   city: "Rochester",
-  //   postal: "14616",
-  //   state: "NY",
-  //   country: "USA",
-  // },
-  // {
-  //   street: "",
-  //   city: "",
-  //   postal: "",
-  //   state: "",
-  //   country: "",
-  // },
-];
 const PASSWORD = "Test";
 
 const getRandomIndexInArray = <T>(arr: T[]) =>
@@ -84,9 +39,6 @@ const getRandomIndexInArrayNotLast = <T>(arr: T[], last: number[]) =>
 const createUniqueStringArray = (len: number, cb: () => string) => [
   ...new Set(Array(len).fill(1).map(cb)),
 ];
-
-const getAddressCoords = async (addy: ICreateAddress) =>
-  await GeoLocation.getLatLng(addy, new AbortController());
 
 const createUsers = async (num: number) => {
   const users: IUser[] = [];
@@ -190,7 +142,7 @@ const createUsers = async (num: number) => {
   return users;
 };
 
-const createAdmin = async () => {
+export const createAdmin = async () => {
   const password = await Hash.encrypt("MacLeod3!!03");
   AdminDB.createAdmin({
     adminId: `67b266b0d0834917a030e4ff`,
