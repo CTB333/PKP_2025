@@ -39,7 +39,17 @@ const CreateEvent = ({navigation, route}: CreateEventScreenProps) => {
         },
       },
     ],
-    rightIcons: [],
+    rightIcons: [
+      {
+        icon: 'test-tube',
+        menuOptions: [
+          {title: 'Prefill random', onPress: () => createTestData('random')},
+          {title: 'Prefill quick', onPress: () => createTestData('quick')},
+          {title: 'Prefill medium', onPress: () => createTestData('medium')},
+          {title: 'Prefill long', onPress: () => createTestData('long')},
+        ],
+      },
+    ],
     title: 'Create Event',
   });
 
@@ -90,6 +100,8 @@ const CreateEvent = ({navigation, route}: CreateEventScreenProps) => {
 
     submitCreate,
     submitEdit,
+
+    createTestData,
   } = useCreateEvent({
     eventId,
     navigate: eventId => {

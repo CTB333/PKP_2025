@@ -4,7 +4,7 @@
     {
       "type": "shell",
       "label": "Start Web UI",
-      "command": "cd /Users/ctb/Programming/PKP_2024/client/web && npm i && npm run start",
+      "command": "cd /Users/ctb/Programming/PKP_2024/client/web && npm run start",
       "presentation": {
         "reveal": "always",
         "focus": true,
@@ -14,7 +14,7 @@
     {
       "type": "shell",
       "label": "Start Mobile UI Server",
-      "command": "cd /Users/ctb/Programming/PKP_2024/client/mobile_pkp && npm i && npm run start",
+      "command": "cd /Users/ctb/Programming/PKP_2024/client/mobile_pkp && npm run start",
       "presentation": {
         "reveal": "always",
         "focus": true,
@@ -34,7 +34,7 @@
     {
       "type": "shell",
       "label": "Start Express Server",
-      "command": "cd /Users/ctb/Programming/PKP_2024/server && npm i && npm run dev",
+      "command": "cd /Users/ctb/Programming/PKP_2024/server && npm run dev",
       "presentation": {
         "reveal": "always",
         "focus": false,
@@ -44,7 +44,7 @@
     {
       "type": "shell",
       "label": "Listen for Stripe",
-      "command": "cd /Users/ctb/Programming/PKP_2024/server && npm i && npm run stripe",
+      "command": "cd /Users/ctb/Programming/PKP_2024/server && npm run stripe",
       "presentation": {
         "reveal": "always",
         "focus": false,

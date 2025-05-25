@@ -33,6 +33,7 @@ import {
 import {
   FakeFileEventVendorPayment,
   IFakeFileEvent,
+  IFakeFileReview,
   IFakeFileService,
   IFakeFileUser,
   JSONFileType,
@@ -54,17 +55,28 @@ import StripeService from "../../services/stripeService";
 import Rand from "../../utils/RandBetween";
 import { AmPm, dateWithTime } from "./helpers/dateWithTime";
 import { logDate } from "./helpers/logDate";
+import { IReview, Rating, ReviewType } from "../../interfaces/reviews";
+import ReviewModel, {
+  Review,
+  ReviewEvent,
+  ReviewService,
+  ReviewUser,
+} from "../../models/reviewModel";
+import EventValidation from "../../validation/eventValidation";
+import ServiceValidation from "../../validation/serviceValidation";
 
 const DOCUMENTS: {
   users: IUser[];
   events: IEvent[];
   services: IService[];
   payments: IPayment[];
+  reviews: IReview[];
 } = {
   users: [],
   events: [],
   services: [],
   payments: [],
+  reviews: [],
 };
 
 const DATA: { file: JSONFileType } = {
@@ -74,6 +86,7 @@ const DATA: { file: JSONFileType } = {
     services: [],
     payments: [],
     payouts: [],
+    reviews: [],
   },
 };
 
@@ -103,6 +116,7 @@ const expectedJsonFile = (data: any) => {
     services: RULES.array,
     payments: RULES.array,
     payouts: RULES.array,
+    reviews: RULES.array,
   };
   validatorThrowErrors(data, new Validator(data, rules));
   return data as JSONFileType;
@@ -178,7 +192,7 @@ const createUsers = async (users: IFakeFileUser[]) => {
 const createService = async (serviceModel: IFakeFileService) => {
   const serviceInterface: IService = {
     serviceId: serviceModel.serviceId,
-    title: faker.book.title(),
+    title: `${serviceModel.serviceId} ${faker.word.sample()}`,
     desc: faker.lorem.sentences({ min: 2, max: 4 }),
     categories: getRandomCategories(1, 4),
     uri: faker.image.urlPicsumPhotos({ blur: 2, width: 200, height: 200 }),
@@ -236,8 +250,10 @@ const createEventVendors = async (
     "days"
   );
 
-  // TODO handle case where the same organizer of multiple services applies with multiple services
-  // TODO same setup as above ^ handle case where multipe services applied with different application statuses
+  const userPayments: {
+    [key: string]: { depositId?: string; paymentId?: string };
+  } = {};
+
   for await (let vendorModel of eventModel.vendors) {
     const service = DOCUMENTS.services.find(
       (service) => service.serviceId === vendorModel.serviceId
@@ -264,7 +280,32 @@ const createEventVendors = async (
         to: applicationsCloseOn,
       });
 
-      if (event.vendorsMustPayDeposit) {
+      const userPayment:
+        | {
+            depositId?: string;
+            paymentId?: string;
+          }
+        | undefined = userPayments[serviceOrganizer.userId] ?? undefined;
+
+      if (userPayment?.depositId) {
+        depositId = userPayment.depositId;
+        Log.log(
+          `\t\t${vendorModel.serviceId} : ${serviceOrganizer.userId} - Deposit extended to include`
+        );
+      }
+
+      if (
+        userPayment?.paymentId &&
+        event.vendorsMustPay &&
+        vendorModel.payment === FakeFileEventVendorPayment.Full
+      ) {
+        paymentId = userPayment.paymentId;
+        Log.log(
+          `\t\t${vendorModel.serviceId} : ${serviceOrganizer.userId} - Payment extended to include`
+        );
+      }
+
+      if (event.vendorsMustPayDeposit && !userPayment?.depositId) {
         const payment = await PaymentDB.createPayment({
           buyerId: service.organizerId,
           connectId: eventOrganizer.payoutInfo.connectId,
@@ -284,16 +325,24 @@ const createEventVendors = async (
         depositId = payment.paymentId;
         payments.push(payment.payment);
 
+        userPayments[serviceOrganizer.userId] = {
+          ...userPayments[serviceOrganizer.userId],
+          depositId,
+        };
+
         Log.log(
-          `\t\t${vendorModel.serviceId} - Deposit of $${
-            event.vendorDepositCharge
-          } made on ${logDate(depositCreatedOn)}`
+          `\t\t${vendorModel.serviceId} : ${
+            serviceOrganizer.userId
+          } - Deposit of $${event.vendorDepositCharge} made on ${logDate(
+            depositCreatedOn
+          )}`
         );
       }
 
       if (
         event.vendorsMustPay &&
-        vendorModel.payment === FakeFileEventVendorPayment.Full
+        vendorModel.payment === FakeFileEventVendorPayment.Full &&
+        !userPayment?.paymentId
       ) {
         const payment = await PaymentDB.createPayment({
           buyerId: service.organizerId,
@@ -315,10 +364,17 @@ const createEventVendors = async (
         paymentId = payment.paymentId;
         payments.push(payment.payment);
 
+        userPayments[serviceOrganizer.userId] = {
+          ...userPayments[serviceOrganizer.userId],
+          paymentId,
+        };
+
         Log.log(
-          `\t\t${vendorModel.serviceId} - Payment of $${
-            event.vendorCharge
-          } made on ${logDate(paymentCreatedOn)}`
+          `\t\t${vendorModel.serviceId} : ${
+            serviceOrganizer.userId
+          } - Payment of $${event.vendorCharge} made on ${logDate(
+            paymentCreatedOn
+          )}`
         );
       }
     }
@@ -388,7 +444,7 @@ const createEvent = async (
   Log.space(`\t\tEvent closes applications on ${logDate(vendorAppOpenUntil)}`);
 
   const eventInterface: IEvent = {
-    title: faker.music.songName(),
+    title: `${eventModel.eventId} ${faker.word.sample()}`,
     desc: faker.lorem.sentences({ min: 2, max: 5 }),
     image: faker.image.urlPicsumPhotos({ blur: 2, width: 200, height: 200 }),
     vendorDesc: faker.lorem.sentences({ min: 2, max: 5 }),
@@ -435,6 +491,52 @@ const createEvents = async (
   return [createdEvents, createdPayments];
 };
 
+const createReviews = async (reviewModels: IFakeFileReview[]) => {
+  const createdReviews: IReview[] = [];
+
+  for (let reviewModel of reviewModels) {
+    const reviewInterface: IReview = {
+      reviewId: reviewModel.reviewId,
+      authorId: reviewModel.authorId,
+      subjectId: reviewModel.subjectId,
+      title: `${reviewModel.reviewId} ${faker.word.sample()}`,
+      desc: faker.lorem.lines(3),
+      rating: (reviewModel.rating ?? Rand.between(2, 5)) as Rating,
+      creationDate: addSubDate(
+        new Date(),
+        Rand.between(1, 14),
+        "days"
+      ).getTime(),
+      type: reviewModel.type,
+    };
+
+    let review!: Review;
+
+    if (reviewInterface.type === ReviewType.Service && reviewModel.serviceId) {
+      review = new ReviewService({
+        ...reviewInterface,
+        serviceId: reviewModel.serviceId,
+      });
+    }
+
+    if (reviewInterface.type === ReviewType.Event && reviewModel.eventId) {
+      review = new ReviewEvent({
+        ...reviewInterface,
+        eventId: reviewModel.eventId,
+      });
+    }
+
+    if (reviewInterface.type === ReviewType.User) {
+      review = new ReviewUser(reviewInterface);
+    }
+
+    await ReviewModel.create([review]);
+    createdReviews.push(review);
+  }
+
+  return createdReviews;
+};
+
 const createData = async () => {
   Log.blue(`Creating users ${DATA.file.users.length} ...`, false);
   const createdUsers = await createUsers(DATA.file.users);
@@ -456,6 +558,12 @@ const createData = async () => {
 
   DOCUMENTS.events = createdEvents;
   DOCUMENTS.payments = createdPayments;
+
+  Log.blue(`Creating reviews ${DATA.file.reviews.length} ...`, false);
+  const createdReviews = await createReviews(DATA.file.reviews);
+  Log.blue(`Created ${createdReviews.length} reviews`);
+
+  DOCUMENTS.reviews = createdReviews;
 
   // TODO add support for payouts
 };

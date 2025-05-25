@@ -10,7 +10,14 @@
     {
       "userId": "UT-2",
       "events": [],
-      "services": ["ST-1", "ST-2"],
+      "services": ["ST-1", "ST-2", "ST-3"],
+      "notifications": [],
+      "payouts": []
+    },
+    {
+      "userId": "UT-3",
+      "events": [],
+      "services": ["ST-4"],
       "notifications": [],
       "payouts": []
     }
@@ -70,8 +77,30 @@
       "serviceId": "ST-3",
       "organizerId": "UT-2",
       "events": ["ET-1"]
+    },
+    {
+      "serviceId": "ST-4",
+      "organizerId": "UT-3",
+      "events": []
     }
   ],
   "payments": [],
-  "payouts": []
+  "payouts": [],
+  "reviews": [
+    {
+      "reviewId": "RT-1",
+      "authorId": "UT-1",
+      "subjectId": "UT-2",
+      "serviceId": "ST-1",
+      "type": "Service"
+    },
+    {
+      "reviewId": "RT-2",
+      "authorId": "UT-3",
+      "subjectId": "UT-2",
+      "serviceId": "ST-1",
+      "type": "Service",
+      "rating": 5
+    }
+  ]
 }

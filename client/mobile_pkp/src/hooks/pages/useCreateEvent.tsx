@@ -22,6 +22,7 @@ import {paragraph} from 'txtgen';
 import randomName from '@scaleway/random-name';
 import NumberUtils from '../../utils/number';
 import {AllServiceTypes} from '../../interfaces/serviceTypes';
+import Log from '../../utils/log';
 
 type CreateEventData = {
   title: string;
@@ -123,16 +124,13 @@ const useCreateEvent = ({eventId, navigate}: UseCreateEvent) => {
   }, [event?.eventId]);
 
   useEffect(() => {
-    if (eventId) return;
-    createTestData();
-  }, []);
-
-  useEffect(() => {
     if (vendorAppOpenUntilCustom || dates.length === 0) return;
     setVendorAppOpenUntil(dates[dates.length - 1].end);
   }, [toString(dates)]);
 
-  const createTestData = () => {
+  const createTestData = (
+    datesType: 'random' | 'quick' | 'long' | 'medium',
+  ) => {
     setValue('title', randomName());
     setValue('desc', paragraph());
     setValue('vendorDesc', paragraph());
@@ -154,8 +152,8 @@ const useCreateEvent = ({eventId, navigate}: UseCreateEvent) => {
     setVendorCategories(categories);
 
     const createRandomDates = () => {
-      const dates: ICreateDate[] = [];
-      while (dates.length < NumberUtils.randomNumber(4, 1)) {
+      const createdDates: ICreateDate[] = [];
+      while (createdDates.length < NumberUtils.randomNumber(4, 1)) {
         const start = addDays(new Date(), NumberUtils.randomNumber(31, 3));
         const end = addHours(start, 5);
 
@@ -166,10 +164,12 @@ const useCreateEvent = ({eventId, navigate}: UseCreateEvent) => {
           start: start.getTime(),
           end: end.getTime(),
         };
-        dates.push(newDate);
+        createdDates.push(newDate);
       }
-      setDates(dates.sort((a, b) => a.start - b.start));
-      setRenderDates(dates.length);
+      setDates(createdDates.sort((a, b) => a.start - b.start));
+      setRenderDates(createdDates.length);
+
+      Log.log(`Setting Random Event`);
     };
 
     const createQuickEvent = () => {
@@ -186,9 +186,11 @@ const useCreateEvent = ({eventId, navigate}: UseCreateEvent) => {
         },
       ]);
       setRenderDates(1);
+
+      Log.log(`Setting Quick Event`);
     };
 
-    const createLongEvent = () => {
+    const createMediumEvent = () => {
       let start = new Date();
       let end = new Date();
 
@@ -205,9 +207,38 @@ const useCreateEvent = ({eventId, navigate}: UseCreateEvent) => {
         },
       ]);
       setRenderDates(1);
+
+      Log.log(`Setting Med Event`);
     };
 
-    createQuickEvent();
+    const createLongEvent = () => {
+      let start = new Date();
+      let end = new Date();
+
+      start.setHours(9 + 12, 0, 0, 0);
+      end.setHours(11 + 12, 0, 0, 0);
+
+      start = addDays(start, 7);
+      end = addDays(end, 7);
+
+      setDates([
+        {
+          start: start.getTime(),
+          end: end.getTime(),
+        },
+      ]);
+      setRenderDates(1);
+
+      Log.log(`Setting Long Event`);
+    };
+
+    if (datesType === 'random') createRandomDates();
+
+    if (datesType === 'quick') createQuickEvent();
+
+    if (datesType === 'medium') createMediumEvent();
+
+    if (datesType === 'long') createLongEvent();
   };
 
   const init = () => {
@@ -574,6 +605,8 @@ const useCreateEvent = ({eventId, navigate}: UseCreateEvent) => {
 
     submitCreate,
     submitEdit,
+
+    createTestData,
   };
 };
 

@@ -1,4 +1,5 @@
 import { EnlistableStatus } from "../../../interfaces/enlistable";
+import { ReviewType } from "../../../interfaces/reviews";
 
 export type JSONFileType = {
   users: IFakeFileUser[];
@@ -6,6 +7,7 @@ export type JSONFileType = {
   services: IFakeFileService[];
   payments: IFakeFilePayment[];
   payouts: IFakeFilePayout[];
+  reviews: IFakeFileReview[];
 };
 
 export type IFakeFileUser = {
@@ -52,3 +54,13 @@ export type IFakeFileService = {
 export type IFakeFilePayment = {};
 
 export type IFakeFilePayout = {};
+
+export type IFakeFileReview = {
+  reviewId: string;
+  authorId: string;
+  subjectId: string;
+  type: ReviewType;
+  serviceId?: string;
+  eventId?: string;
+  rating?: number;
+};
