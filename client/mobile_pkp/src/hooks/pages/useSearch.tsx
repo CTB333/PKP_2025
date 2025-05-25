@@ -10,6 +10,7 @@ import useDateRange from '../utils/useDateRange';
 import {AllServiceTypes, ServiceTypes} from '../../interfaces/serviceTypes';
 import {produce} from 'immer';
 import useFetch from '../utils/useFetch';
+import Log from '../../utils/log';
 
 type SearchResults = {
   users: IUser[];
@@ -72,6 +73,10 @@ const useSearch = () => {
     search();
   }, [debounceQuery]);
 
+  useEffect(() => {
+    Log.space(Log.json(searchResults));
+  }, [Log.json(searchResults)]);
+
   const toggleCategory = (cat: ServiceTypes) => {
     setCategories(prev => {
       if (!prev.includes(cat)) return [...prev, cat];
@@ -95,6 +100,8 @@ const useSearch = () => {
       services: IService[];
       mostRecent: number;
     }>('/search', data);
+
+    // Log.space(Log.json(res));
 
     endLoad();
     if (res.err || !res.data)

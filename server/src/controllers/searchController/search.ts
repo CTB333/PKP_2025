@@ -4,6 +4,8 @@ import UserDB from "../../db/userDb";
 import { IEvent } from "../../interfaces/event";
 import { IService } from "../../interfaces/service";
 import { IUser } from "../../interfaces/user";
+import ListUtils from "../../utils/ListUtils";
+import Log from "../../utils/Log";
 import TryCatch from "../../utils/TryCatch";
 import SearchValidation from "../../validation/searchValidation";
 import SessionController from "../sessionController";
@@ -22,18 +24,33 @@ const search = (rawData: any, onSuccess: OnSuccess, onError: OnError) =>
     async ({ session, abort }) =>
       await TryCatch(
         async () => {
-          const { query } = SearchValidation.searchAll(rawData);
+          const { query: dirtyQuery } = SearchValidation.searchAll(rawData);
+
+          // const query = dirtyQuery;
+          const query = dirtyQuery.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
           const users = (await UserDB.search(query, session)).map((v) =>
             v.toUser()
           );
 
-          const events = (await EventDB.search(query, session)).map((v) =>
-            v.toEvent()
+          const allEventIds = users.flatMap((user) => user.events);
+          const allServiceIds = users.flatMap((user) => user.services);
+
+          const searchEvents = await EventDB.search(query, session);
+          const userEvents = await EventDB.findByIdList(allEventIds, session);
+          const events = ListUtils.removeDuplicates(
+            searchEvents.concat(userEvents).map((v) => v.toEvent()),
+            "eventId"
           );
 
-          const services = (await ServiceDB.search(query, session)).map((v) =>
-            v.toService()
+          const searchServices = await ServiceDB.search(query, session);
+          const userServices = await ServiceDB.findByIdList(
+            allServiceIds,
+            session
+          );
+          const services = ListUtils.removeDuplicates(
+            searchServices.concat(userServices).map((v) => v.toService()),
+            "serviceId"
           );
 
           onSuccess({

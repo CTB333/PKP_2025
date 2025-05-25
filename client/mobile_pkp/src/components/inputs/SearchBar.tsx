@@ -47,6 +47,7 @@ const SearchBar = ({
       ref={inputRef}
       inputMode={inputMode}
       autoCapitalize={autoCapitalize}
+      autoCorrect={false}
       mode="outlined"
       keyboardType={keyboardType}
       returnKeyType={returnKeyType}

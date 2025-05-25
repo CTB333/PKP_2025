@@ -128,9 +128,9 @@ const removeUserEvent = async (
 const search = async (query: string, session: Session = null) => {
   const users = await UserModel.find({
     $or: [
-      { userName: { $regex: ".*" + query + ".*" } },
-      { firstName: { $regex: ".*" + query + ".*" } },
-      { lastName: { $regex: ".*" + query + ".*" } },
+      { userName: { $regex: ".*" + query + ".*", $options: "i" } },
+      { firstName: { $regex: ".*" + query + ".*", $options: "i" } },
+      { lastName: { $regex: ".*" + query + ".*", $options: "i" } },
     ],
   }).session(session);
 

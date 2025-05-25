@@ -42,7 +42,13 @@ const findByIdsError = async (
 const findAll = async (session: Session = null) => {
   const services = await ServiceModel.find({}).session(session);
 
-  return services;
+  return services as MongoDoc<Service>[];
+};
+
+const findByIdList = async (serviceIds: string[], session: Session = null) => {
+  return (await ServiceModel.find({
+    serviceId: { $in: serviceIds },
+  }).session(session)) as MongoDoc<Service>[];
 };
 
 const createService = async (serviceDto: IService, session: Session = null) => {
@@ -124,7 +130,10 @@ const removeEventFromServices = async (
 
 const search = async (query: string, session: Session = null) => {
   const services = await ServiceModel.find({
-    $or: [{ title: { $regex: ".*" + query + ".*" } }],
+    $or: [
+      { title: { $regex: ".*" + query + ".*", $options: "i" } },
+      { desc: { $regex: ".*" + query + ".*", $options: "i" } },
+    ],
   });
 
   return services as MongoDoc<Service>[];
@@ -154,6 +163,7 @@ const ServiceDB = {
   findByIdsError,
   findByIdError,
   findAll,
+  findByIdList,
 
   addEvent,
   addEventToServices,

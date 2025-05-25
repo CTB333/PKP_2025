@@ -72,6 +72,12 @@ const findActiveEvents = async (session: Session = null) => {
   return events as MongoDoc<Event>[];
 };
 
+const findByIdList = async (eventIds: string[], session: Session = null) => {
+  return (await EventModel.find({
+    eventId: { $in: eventIds },
+  }).session(session)) as MongoDoc<Event>[];
+};
+
 const getApplicationEndedLastWeekEvents = async (session: Session = null) => {
   const today = new Date();
   const sevenDaysAgo = new Date();
@@ -261,11 +267,11 @@ const removeEvent = async (eventId: string, session: Session = null) => {
 const search = async (query: string, session: Session = null) => {
   const events = await EventModel.find({
     $or: [
-      { title: { $regex: ".*" + query + ".*" } },
-      { "address.street": { $regex: ".*" + query + ".*" } },
-      { "address.state": { $regex: ".*" + query + ".*" } },
-      { "address.city": { $regex: ".*" + query + ".*" } },
-      { "address.country": { $regex: ".*" + query + ".*" } },
+      { title: { $regex: ".*" + query + ".*", $options: "i" } },
+      { "address.street": { $regex: ".*" + query + ".*", $options: "i" } },
+      { "address.state": { $regex: ".*" + query + ".*", $options: "i" } },
+      { "address.city": { $regex: ".*" + query + ".*", $options: "i" } },
+      { "address.country": { $regex: ".*" + query + ".*", $options: "i" } },
     ],
   });
 
@@ -309,6 +315,7 @@ const EventDB = {
   findAll,
   findAllByService,
   findActiveEvents,
+  findByIdList,
 
   getLastWeekEvents,
   getEventsThatEndedWithin,

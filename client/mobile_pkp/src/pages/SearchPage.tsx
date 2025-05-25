@@ -104,6 +104,7 @@ const SearchPage = ({navigation, route}: SearchScreenProps) => {
       <SearchBar
         placeHolder="Search..."
         value={query}
+        autoCapitalize="none"
         setValue={setQuery}
         onIconPress={search}
       />
@@ -128,6 +129,7 @@ const SearchPage = ({navigation, route}: SearchScreenProps) => {
       {viewing !== SearchViewing.Users &&
         categories.length > 0 &&
         allCategories.length > 0 && <Spacing vertical={5} />}
+
       {viewing !== SearchViewing.Users && allCategories.length > 0 && (
         <ScrollView horizontal style={{paddingBottom: 10}}>
           {allCategories.map(st => (
@@ -146,7 +148,10 @@ const SearchPage = ({navigation, route}: SearchScreenProps) => {
 
       {loading ? (
         <LoadingCards />
-      ) : events.length === 0 ? (
+      ) : (viewing === SearchViewing.Events && events.length === 0) ||
+        (viewing === SearchViewing.Users && searchResults.users.length === 0) ||
+        (viewing === SearchViewing.Services &&
+          searchResults.services.length === 0) ? (
         <NoResults type={viewing.toLocaleLowerCase()} />
       ) : viewing === SearchViewing.Events ? (
         events.map(event => (
