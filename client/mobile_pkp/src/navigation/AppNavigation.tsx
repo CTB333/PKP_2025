@@ -14,8 +14,6 @@ import ScheduledPage from '../pages/HomeFlow/ScheduledPage';
 import useNotificationCounts from '../hooks/utils/useNotificationCounts';
 import useFocusedPage from '../stores/useFocusedPage';
 import {PageNames} from './PageNames';
-import toString from '../utils/toString';
-import useGetUserLocation from '../hooks/utils/useGetUserLocation';
 
 const BottomTabs = createBottomTabNavigator<AppNavigationType>();
 

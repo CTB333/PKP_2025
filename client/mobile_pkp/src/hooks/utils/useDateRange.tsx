@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {useModalState} from './useModalState';
 import {hoursAhead, toBeginingOfDay, toEndOfDay} from '../../utils/dates';
 import {IEvent} from '../../interfaces/event';

@@ -469,7 +469,7 @@ const useCreateEvent = ({eventId, navigate}: UseCreateEvent) => {
     if (!isValid()) return;
 
     const uri = await upload(asset!);
-    let cropUri = undefined;
+    let cropUri: string | undefined;
 
     if (!uri) return setError(`Could not upload file, please try again later`);
 

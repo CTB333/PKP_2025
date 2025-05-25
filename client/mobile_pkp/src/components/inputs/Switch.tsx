@@ -1,7 +1,9 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import {View} from 'react-native';
-import {Switch as PaperSwitch, Text, useTheme} from 'react-native-paper';
+import {Text, useTheme} from 'react-native-paper';
 import STYLES from '../../styles';
+import Log from '../../utils/log';
+import {Switch as PKGSwitch} from 'react-native-switch';
 
 type SwitchProps = {
   active?: boolean;
@@ -12,6 +14,11 @@ type SwitchProps = {
 
 const Switch = ({active, label, onLeft, onChange}: SwitchProps) => {
   const theme = useTheme();
+
+  useEffect(() => {
+    Log.space(`Switch Input: ${active}`);
+  }, [active]);
+
   return (
     <View
       style={[STYLES.row, STYLES.center, {justifyContent: 'space-between'}]}>
@@ -22,16 +29,17 @@ const Switch = ({active, label, onLeft, onChange}: SwitchProps) => {
           {label}
         </Text>
       )}
-      <PaperSwitch
+      <PKGSwitch
         value={active}
+        disabled={false}
         onValueChange={onChange}
-        color={'yellow'}
-        thumbColor={
-          active ? theme.colors.background : theme.colors.surfaceDisabled
-        }
-        trackColor={{
-          true: theme.colors.primary,
-        }}
+        renderActiveText={false}
+        renderInActiveText={false}
+        switchWidthMultiplier={1.8}
+        backgroundActive={theme.colors.primary}
+        backgroundInactive={'gray'}
+        circleActiveColor={theme.colors.background}
+        circleInActiveColor={theme.colors.background}
       />
       {onLeft && label && (
         <Text
