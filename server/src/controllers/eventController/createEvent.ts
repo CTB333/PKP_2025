@@ -1,10 +1,7 @@
-import EventDB from "../../db/eventDb";
-import UserDB from "../../db/userDb";
 import { IEvent } from "../../interfaces/event";
 import { IUser } from "../../interfaces/user";
 import BuisnessLogic from "../../logic";
 import TryCatch from "../../utils/TryCatch";
-import UniqueId from "../../utils/UniqueId";
 import EventValidation from "../../validation/eventValidation";
 import UserValidation from "../../validation/userValidation";
 import SessionController from "../sessionController";
