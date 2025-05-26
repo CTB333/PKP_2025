@@ -1,9 +1,8 @@
-import React, {useEffect} from 'react';
+import React from 'react';
 import {View} from 'react-native';
 import {Text, useTheme} from 'react-native-paper';
 import STYLES from '../../styles';
-import Log from '../../utils/log';
-import {Switch as PKGSwitch} from 'react-native-switch';
+import PKGSwitch from '@splicer97/react-native-switch';
 
 type SwitchProps = {
   active?: boolean;
@@ -14,10 +13,6 @@ type SwitchProps = {
 
 const Switch = ({active, label, onLeft, onChange}: SwitchProps) => {
   const theme = useTheme();
-
-  useEffect(() => {
-    Log.space(`Switch Input: ${active}`);
-  }, [active]);
 
   return (
     <View
@@ -30,16 +25,11 @@ const Switch = ({active, label, onLeft, onChange}: SwitchProps) => {
         </Text>
       )}
       <PKGSwitch
-        value={active}
-        disabled={false}
-        onValueChange={onChange}
-        renderActiveText={false}
-        renderInActiveText={false}
-        switchWidthMultiplier={1.8}
-        backgroundActive={theme.colors.primary}
-        backgroundInactive={'gray'}
-        circleActiveColor={theme.colors.background}
-        circleInActiveColor={theme.colors.background}
+        value={active ?? false}
+        onValueChange={() => onChange && onChange()}
+        activeColor={theme.colors.primary}
+        inactiveColor={theme.colors.secondary}
+        circleStyle={{backgroundColor: theme.colors.background}}
       />
       {onLeft && label && (
         <Text

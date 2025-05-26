@@ -1,11 +1,10 @@
-import React, {useEffect, useState} from 'react';
+import React from 'react';
 import ModalTemplate, {ExtendModalTemplateProps} from './ModalTemplate';
 import {ModalHeader} from './ModalHeader';
 import {Button, Portal, useTheme} from 'react-native-paper';
 import DateInput from '../inputs/DateInput';
 import Spacing from '../Spacing';
 import Switch from '../inputs/Switch';
-import Log from '../../utils/log';
 
 type DateRangeModalProps = ExtendModalTemplateProps & {
   startDate: number;
@@ -28,8 +27,6 @@ const DateRangeModal = ({
   onDismiss,
 }: DateRangeModalProps) => {
   const theme = useTheme();
-
-  const [bool, setBool] = useState(false);
 
   return (
     <Portal>
