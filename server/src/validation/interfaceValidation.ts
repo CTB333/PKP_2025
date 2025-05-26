@@ -29,14 +29,35 @@ const createAddress = (data: any) => {
   };
 };
 
+const hasLatLng = (data: any) => {
+  const rules = {
+    lat: RULES.multiple(RULES.required, RULES.min(1)),
+    lng: RULES.multiple(RULES.required, RULES.min(1)),
+  };
+  const attributeName = {
+    lat: "Latitude",
+    lng: "Longitude",
+  };
+  validatorThrowErrors(
+    data,
+    new Validator(data, rules, {
+      required: "Missing :attribute",
+    })
+  );
+  return {
+    lat: data.lat as number,
+    lng: data.lng as number,
+  };
+};
+
 // Event Interface
 
 (() => {
   const data = {};
 
   try {
-    // createAddress(data);
-    AddressValidation.createAddress(data);
+    //hasLatLng(data);
+    AddressValidation.hasLatLng(data);
   } catch (err: any) {
     Log.red(`Validation test threw error`, false);
     Log.yellow(err.message);
