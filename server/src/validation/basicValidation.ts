@@ -7,30 +7,35 @@ import Log from "../utils/Log";
 export const RULES = {
   required: "required",
   present: "present",
-  array: "array",
+  string: "string",
+  number: "number",
+  url: "url", // Validate that an attribute has a valid URL format
+  array: "array", // The field under validation must be a string.
 
   min: (len: number) => `min:${len}`,
   max: (len: number) => `max:${len}`,
-  same: (attr: string) => `same:${attr}`,
-  size: (len: number) => `size:${len}`,
-  in: (vals: string[]) => `in:${vals.join(",")}`,
+  same: (attr: string) => `same:${attr}`, // The given field must match the field under validation.
+  size: (len: number) => `size:${len}`, // The field under validation must have a size matching the given value. For string data, value corresponds to the number of characters. For numeric data, value corresponds to a given integer value.
+  in: (vals: string[]) => `in:${vals.join(",")}`, // The field under validation must be included in the given list of values. The field can be an array or string.
   multiple: (...params: string[]) => params.join("|"),
 };
 
 export const Validator = ValidatorJs;
 
 export const validatorThrowErrors = (
-  data: any,
   validator: ValidatorJs.Validator<any>,
+  attributeNames: ValidatorJs.AttributeNames = {},
   log = false
 ) => {
+  validator.setAttributeNames(attributeNames);
+
   if (validator.passes()) return;
 
   const allErrors = validator.errors.all();
 
   log && Log.red(`Invalid data`, false);
   log && Log.yellow(Log.json(allErrors), false);
-  log && Log.yellow(Log.json(data));
+  log && Log.yellow(Log.json(validator.input));
 
   for (let key in allErrors) {
     const error = validator.errors.first(key);

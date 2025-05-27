@@ -292,15 +292,14 @@ import { RULES, Validator, validatorThrowErrors } from "./basicValidation";
 
 const createAddress = (data: any) => {
   const rules = {
-    street: RULES.multiple(RULES.required, RULES.min(1)),
-    city: RULES.multiple(RULES.required, RULES.min(1)),
-    postal: RULES.multiple(RULES.required, RULES.min(1)),
-    state: RULES.multiple(RULES.required, RULES.min(1)),
-    country: RULES.multiple(RULES.required, RULES.min(1)),
+    street: RULES.multiple(RULES.required, RULES.string),
+    city: RULES.multiple(RULES.required, RULES.string),
+    postal: RULES.multiple(RULES.required, RULES.string),
+    state: RULES.multiple(RULES.required, RULES.string),
+    country: RULES.multiple(RULES.required, RULES.string),
   };
 
   validatorThrowErrors(
-    data,
     new Validator(data, rules, {
       required: "Missing address :attribute",
     })
@@ -317,19 +316,21 @@ const createAddress = (data: any) => {
 
 const hasLatLng = (data: any) => {
   const rules = {
-    lat: RULES.multiple(RULES.required, RULES.min(1)),
-    lng: RULES.multiple(RULES.required, RULES.min(1)),
+    lat: RULES.multiple(RULES.required, RULES.number),
+    lng: RULES.multiple(RULES.required, RULES.number),
   };
-  const attributeName = {
+  const attributeNames = {
     lat: "Latitude",
     lng: "Longitude",
   };
+
   validatorThrowErrors(
-    data,
     new Validator(data, rules, {
       required: "Missing :attribute",
-    })
+    }),
+    attributeNames
   );
+
   return {
     lat: data.lat as number,
     lng: data.lng as number,
@@ -339,11 +340,14 @@ const hasLatLng = (data: any) => {
 // Event Interface
 
 (() => {
-  const data = {};
+  const data = {
+    lat: "1",
+    lng: "12",
+  };
 
   try {
-    //hasLatLng(data);
-    AddressValidation.hasLatLng(data);
+    hasLatLng(data);
+    // AddressValidation.hasLatLng(data);
   } catch (err: any) {
     Log.red(`Validation test threw error`, false);
     Log.yellow(err.message);
