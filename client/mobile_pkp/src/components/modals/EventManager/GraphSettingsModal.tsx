@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import {Portal} from 'react-native-paper';
 import ModalTemplate, {ExtendModalTemplateProps} from '../ModalTemplate';
 import {ModalHeader} from '../ModalHeader';
@@ -10,6 +10,7 @@ import {
   WeekLabels,
 } from '../../../hooks/components/useEventManagerGraph';
 import Button from '../../buttons/Button';
+import Log from '../../../utils/log';
 
 export type GraphSettingsModalProps = ExtendModalTemplateProps & {
   xAxisType: XAxisType;
@@ -36,7 +37,7 @@ const GraphSettingsModal = ({
         isVisible={isVisible}
         onDismiss={onDismiss}
         onCancel={onDismiss}>
-        <ModalHeader title="Graph Settings" />
+        <ModalHeader title="Graph Control" />
         <Select
           value={xAxisType}
           setValue={v => setXAxisType(v as XAxisType)}
@@ -61,7 +62,7 @@ const GraphSettingsModal = ({
           <>
             <Select
               value={week.toString()}
-              setValue={v => setWeek(parseInt(v))}
+              setValue={v => setWeek(parseInt(v, 10))}
               data={WeekLabels.map(
                 (v, i): SelectData => ({value: i.toString(), label: v}),
               )}
