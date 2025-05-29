@@ -1,10 +1,12 @@
 import React from 'react';
-import {TouchableOpacity, View} from 'react-native';
-import {Text, TextProps, useTheme} from 'react-native-paper';
+import {Platform, TouchableOpacity, View} from 'react-native';
+import {Icon, Text, TextProps, useTheme} from 'react-native-paper';
 import STYLES from '../../styles';
-import Spacing from '../Spacing';
 import CONSTANTS from '../../constants/Constants';
 import CheckBox from '@react-native-community/checkbox';
+import {AdvancedCheckbox} from 'react-native-advanced-checkbox';
+
+const SIZE = Platform.OS === 'android' ? 35 : 25;
 
 type CheckboxInputProps = {
   checked?: boolean;
@@ -21,7 +23,7 @@ const CheckboxInput = ({
   checked,
   label,
   color: parentColor,
-  textSize = 'titleMedium',
+  textSize = Platform.OS === 'android' ? 'titleLarge' : 'titleMedium',
   fontWeight = 'normal',
   disabled,
 
@@ -32,50 +34,31 @@ const CheckboxInput = ({
     ? theme.colors.surfaceDisabled
     : parentColor ?? theme.colors.secondary;
 
-  // return (
-  //   <View style={[STYLES.row, STYLES.center, {justifyContent: 'flex-start'}]}>
-  //     <Checkbox
-  //       value={checked}
-  //       color={
-  //         disabled
-  //           ? theme.colors.surfaceDisabled
-  //           : checked
-  //           ? theme.colors.primary
-  //           : theme.colors.secondary
-  //       }
-  //       onValueChange={onPress}
-  //     />
-  //     <Spacing horizontal={15} />
-  //     <TouchableOpacity
-  //       onPress={disabled ? undefined : onPress}
-  //       activeOpacity={onPress && !disabled ? CONSTANTS.activeOpacity : 1}>
-  //       <Text style={{color, fontWeight}} variant={textSize}>
-  //         {label}
-  //       </Text>
-  //     </TouchableOpacity>
-  //   </View>
-  // );
-
   return (
     <TouchableOpacity
       onPress={disabled ? undefined : onPress}
       activeOpacity={onPress && !disabled ? CONSTANTS.activeOpacity : 1}
-      style={[STYLES.row, STYLES.center, {justifyContent: 'flex-start'}]}>
-      <CheckBox
-        value={checked}
-        // color={
-        //   disabled
-        //     ? theme.colors.surfaceDisabled
-        //     : checked
-        //     ? theme.colors.primary
-        //     : theme.colors.secondary
-        // }
-        onValueChange={disabled ? undefined : onPress}
-      />
-      <Spacing horizontal={15} />
+      style={[STYLES.row, STYLES.center, {justifyContent: 'space-between'}]}>
       <Text style={{color, fontWeight}} variant={textSize}>
         {label}
       </Text>
+
+      <View
+        style={[
+          STYLES.border,
+          STYLES.center,
+          {borderRadius: theme.roundness},
+          {width: SIZE, height: SIZE},
+          checked && {backgroundColor: theme.colors.primary},
+        ]}>
+        {checked && (
+          <Icon
+            source={'check-bold'}
+            size={SIZE - 5}
+            color={theme.colors.background}
+          />
+        )}
+      </View>
     </TouchableOpacity>
   );
 };

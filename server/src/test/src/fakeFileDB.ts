@@ -118,7 +118,7 @@ const expectedJsonFile = (data: any) => {
     payouts: RULES.array,
     reviews: RULES.array,
   };
-  validatorThrowErrors(data, new Validator(data, rules));
+  validatorThrowErrors(new Validator(data, rules));
   return data as JSONFileType;
 };
 
