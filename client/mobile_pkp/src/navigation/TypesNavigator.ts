@@ -2,6 +2,7 @@ import {NavigatorScreenParams} from '@react-navigation/native';
 import {ReviewType} from '../interfaces/review';
 import {NotificationType} from '../interfaces/notifications';
 import {UseDateRangeProps} from '../hooks/utils/useDateRange';
+import {UserProfileTabs} from '../pages/UserFlow/UserProfile';
 
 export type RootStackNavigatorType = {
   Login: undefined;
@@ -35,7 +36,7 @@ export type RootStackNavigatorType = {
   TOS: undefined;
   CreateFeedback: undefined;
 
-  UserProfile: {userId: string};
+  UserProfile: {userId: string; activeTab?: UserProfileTabs};
 
   CreateReview: {
     type: ReviewType;

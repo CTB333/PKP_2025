@@ -18,6 +18,7 @@ import {ReviewType} from '../../interfaces/review';
 import ReviewList from '../../components/ReviewList';
 import OrganizedBy from '../../components/OrganizedBy';
 import {PageNames} from '../../navigation/PageNames';
+import {UserProfileTabs} from '../UserFlow/UserProfile';
 
 const EventDetailsPage = ({route, navigation}: EventDetailsScreenProps) => {
   const theme = useTheme();
@@ -76,7 +77,10 @@ const EventDetailsPage = ({route, navigation}: EventDetailsScreenProps) => {
   };
 
   const toOrganizerProfile = () => {
-    navigation.navigate(`UserProfile`, {userId: organizer.userId});
+    navigation.navigate(`UserProfile`, {
+      userId: organizer.userId,
+      activeTab: UserProfileTabs.Events,
+    });
   };
 
   const toCreateReview = () => {

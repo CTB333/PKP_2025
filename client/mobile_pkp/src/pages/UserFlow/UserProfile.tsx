@@ -18,8 +18,15 @@ import ServiceCard from '../../components/cards/ServiceCard';
 import ReviewCard from '../../components/cards/ReviewCard';
 import {PageNames} from '../../navigation/PageNames';
 
+export enum UserProfileTabs {
+  Events = 'Events',
+  Services = 'Services',
+  Reviews = 'Reviews',
+}
+
 const UserProfile = ({navigation, route}: UserProfileScreenProps) => {
   const userId = route.params.userId;
+  const activeTab = route.params.activeTab ?? UserProfileTabs.Events;
   const {
     scrollRef,
 
@@ -43,6 +50,7 @@ const UserProfile = ({navigation, route}: UserProfileScreenProps) => {
     refresh,
   } = useUserProfile({
     userId,
+    activeTab,
   });
 
   useHeader({
@@ -57,9 +65,15 @@ const UserProfile = ({navigation, route}: UserProfileScreenProps) => {
       <SortingMenu
         title="Show"
         items={[
-          {title: 'Events', onPress: () => setShowing('Events')},
-          {title: 'Services', onPress: () => setShowing('Services')},
-          {title: 'Reviews', onPress: () => setShowing('Reviews')},
+          {title: 'Events', onPress: () => setShowing(UserProfileTabs.Events)},
+          {
+            title: 'Services',
+            onPress: () => setShowing(UserProfileTabs.Services),
+          },
+          {
+            title: 'Reviews',
+            onPress: () => setShowing(UserProfileTabs.Reviews),
+          },
         ]}
         selected={showing}
       />
