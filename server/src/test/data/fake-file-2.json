@@ -4,22 +4,26 @@
       "userId": "UT-1",
       "events": ["ET-1"],
       "services": [],
-      "notifications": [],
       "payouts": []
     },
     {
       "userId": "UT-2",
       "events": [],
       "services": ["ST-1", "ST-2", "ST-3"],
-      "notifications": [],
       "payouts": []
     },
     {
       "userId": "UT-3",
       "events": [],
       "services": ["ST-4"],
-      "notifications": [],
       "payouts": []
+    },
+    {
+      "userId": "UT-4",
+      "events": [],
+      "services": [],
+      "payouts": [],
+      "stripeSetup": "None"
     }
   ],
   "events": [
@@ -101,6 +105,14 @@
       "serviceId": "ST-1",
       "type": "Service",
       "rating": 5
+    }
+  ],
+  "notifications": [
+    {
+      "toUserId": "UT-4",
+      "type": "User",
+      "action": "PayoutSignUp",
+      "title": "Finish setting up your account by registering to accept payments"
     }
   ]
 }

@@ -4,7 +4,7 @@ import {useForm, useWatch} from 'react-hook-form';
 import {useLoading} from '../utils/useLoading';
 import {useFormError} from '../utils/useFormError';
 import useErrorSnackBar from '../snackbar/useErrorSnackBar';
-import toString from '../../utils/toString';
+import toString, {capitalize} from '../../utils/toString';
 import useFocusInputs from '../utils/useFocusInputs';
 import useSocket from '../utils/useSocket';
 import {IUser} from '../../interfaces/user';
@@ -19,6 +19,7 @@ import {
   PayoutInfoStructure,
 } from '../../interfaces/payout';
 import useTimeoutEffect from '../utils/useTimeoutEffect';
+import Log from '../../utils/log';
 
 type AccountInfoFormData = {
   userName: string;
@@ -274,6 +275,12 @@ const useAccountInfo = () => {
     }
   });
 
+  const formatStripeEnums = (str: string) => {
+    let stripped = str.replace(/_/g, ' ');
+    stripped = stripped;
+    return capitalize(stripped).replace('Llc', 'LLC');
+  };
+
   return {
     user,
     control,
@@ -306,6 +313,8 @@ const useAccountInfo = () => {
     setInputRef,
     blurAll,
     onNext,
+
+    formatStripeEnums,
   };
 };
 

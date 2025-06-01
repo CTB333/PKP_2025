@@ -45,4 +45,15 @@ export const cutString = (str: string, maxLength: number = 15) => {
   return cut + '...';
 };
 
+export const capitalize = (str: string) => {
+  if (!str) {
+    return '';
+  }
+  return str
+    .toLowerCase()
+    .split(' ')
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+};
+
 export default toString;

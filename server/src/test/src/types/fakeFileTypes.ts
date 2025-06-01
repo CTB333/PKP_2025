@@ -1,4 +1,8 @@
 import { EnlistableStatus } from "../../../interfaces/enlistable";
+import {
+  NotificationAction,
+  NotificationType,
+} from "../../../interfaces/notifications";
 import { ReviewType } from "../../../interfaces/reviews";
 
 export type JSONFileType = {
@@ -8,14 +12,20 @@ export type JSONFileType = {
   payments: IFakeFilePayment[];
   payouts: IFakeFilePayout[];
   reviews: IFakeFileReview[];
+  notifications: IFakeFileNotification[];
 };
+
+export enum FakeFileStripeSetup {
+  Full = "Full",
+  None = "None",
+}
 
 export type IFakeFileUser = {
   userId: string;
   events: string[];
   services: string[];
-  notifications: string[];
   payouts: string[];
+  stripeSetup?: FakeFileStripeSetup;
 };
 
 type IFakeFileEventDate = {
@@ -63,4 +73,12 @@ export type IFakeFileReview = {
   serviceId?: string;
   eventId?: string;
   rating?: number;
+};
+
+export type IFakeFileNotification = {
+  toUserId: string;
+  type: NotificationType;
+  action: NotificationAction;
+  title?: string;
+  viewed?: boolean;
 };
