@@ -1,7 +1,6 @@
 import React, {useEffect} from 'react';
 import GetLocation from 'react-native-get-location';
-import toString, {addressToString} from '../../utils/toString';
-import useEffectOnce from './useEffectOnce';
+import {addressToString} from '../../utils/toString';
 import useFocusedPage from '../../stores/useFocusedPage';
 import {PageNames} from '../../navigation/PageNames';
 import {useUserLocationStore} from '../../stores/useUserLocationStore';
@@ -13,7 +12,7 @@ import {Platform} from 'react-native';
 const useGetUserLocation = () => {
   const focusedPage = useFocusedPage(state => state.focused);
   const {location: userLocation, setUserLocation} = useUserLocationStore();
-  const {location, setSearchLocation} = useSearchLocationContext();
+  const {setSearchLocation} = useSearchLocationContext();
 
   const {post} = useFetch();
 

@@ -184,15 +184,12 @@ const useCameraButtonSheet = () => {
   };
 
   const getCameraPicture = async () => {
-    Log.log(`Opening Camera`);
     const response = await launchCamera({
       mediaType: 'photo',
       includeBase64: false,
       presentationStyle: 'fullScreen',
       cameraType: 'back',
     });
-
-    Log.log(`Camera Opened`);
 
     if (!isValidPicture(response)) return;
 

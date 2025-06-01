@@ -38,6 +38,7 @@ const CreateService = ({navigation, route}: CreateServiceScreenProps) => {
     formHasChanged,
     closeAllModals,
     clearAssets,
+    createTestData,
   } = useCreateService({
     serviceId,
     navigate: () => navigation.navigate('App', {screen: 'Services'}),
@@ -57,7 +58,12 @@ const CreateService = ({navigation, route}: CreateServiceScreenProps) => {
         onPress: isEditing && formHasChanged() ? openGoBackModal : goBack,
       },
     ],
-    rightIcons: [],
+    rightIcons: [
+      {
+        icon: 'test-tube',
+        onPress: () => createTestData(),
+      },
+    ],
     deps: [isEditing, formHasChanged()],
   });
 
