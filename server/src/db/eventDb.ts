@@ -9,6 +9,7 @@ import { Address } from "../models/addressModel";
 import { EventDate } from "../models/dateModel";
 import { IEventDate } from "../interfaces/dates";
 import UniqueId from "../utils/UniqueId";
+import { PriceType } from "../interfaces/price";
 
 const saveEvent = async (event: MongoDoc<Event>, session: Session = null) => {
   event.lastUpdated = new Date().getTime();
@@ -147,6 +148,12 @@ const editEvent = async (
     image,
     imageCrop,
     dates,
+
+    vendorAppOpenUntil,
+    vendorCharge,
+    vendorDepositCharge,
+    vendorsMustPay,
+    vendorsMustPayDeposit,
   }: IEditEventParams,
   session: Session
 ) => {
@@ -162,6 +169,45 @@ const editEvent = async (
 
   event.image = image;
   event.imageCrop = imageCrop;
+
+  // A change has been noticed on the price of the event log into events pricing history
+  if (
+    event.vendorCharge !== vendorCharge ||
+    event.vendorDepositCharge !== vendorDepositCharge
+  ) {
+    event.pricing = event.pricing.map((pricing) =>
+      pricing.type === PriceType.Fee
+        ? // A change is noticied on the event fee turn all fee logs not be enabled
+          event.vendorCharge !== vendorCharge
+          ? { ...pricing, enabled: false }
+          : pricing
+        : // A change is noticied on the event deposit turn all deposit logs not be enabled
+        event.vendorDepositCharge !== vendorDepositCharge
+        ? { ...pricing, enabled: false }
+        : pricing
+    );
+
+    event.vendorCharge !== vendorCharge &&
+      event.pricing.push({
+        enabled: true,
+        priceId: UniqueId(),
+        type: PriceType.Fee,
+        value: vendorCharge,
+      });
+    event.vendorDepositCharge !== vendorDepositCharge &&
+      event.pricing.push({
+        enabled: true,
+        priceId: UniqueId(),
+        type: PriceType.Deposit,
+        value: vendorDepositCharge,
+      });
+  }
+
+  event.vendorAppOpenUntil = vendorAppOpenUntil;
+  event.vendorCharge = vendorCharge;
+  event.vendorDepositCharge = vendorDepositCharge;
+  event.vendorsMustPay = vendorsMustPay;
+  event.vendorsMustPayDeposit = vendorsMustPayDeposit;
 
   event.dates = dates.map((date) => {
     if (date.dateId) return new EventDate(date as IEventDate);

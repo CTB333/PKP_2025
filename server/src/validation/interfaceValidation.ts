@@ -363,11 +363,13 @@ const eventIds = (data: any) => {
   };
   const attributeName = {
     eventIds: "event ids",
+    "eventIds.*": "event ids",
   };
   validatorThrowErrors(
     new Validator(data, rules, {
       required: "Missing :attribute",
       array: "Missing :atttribute",
+      string: "Incorrect type",
     }),
     attributeName
   );

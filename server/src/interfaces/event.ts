@@ -1,6 +1,7 @@
 import { IAddress } from "./address";
 import { IEventDate } from "./dates";
 import { IEnlistable, IEnlistableService } from "./enlistable";
+import { IPrice } from "./price";
 
 export type IEvent = {
   eventId: string;
@@ -16,6 +17,8 @@ export type IEvent = {
   vendorDesc: string;
   vendorCategories: string[];
   vendorAppOpenUntil: number;
+
+  pricing: IPrice[];
 
   vendorCharge: number;
   vendorDepositCharge: number;

@@ -10,6 +10,7 @@ type CreatePaidEventWarningModalProps = ExtendModalTemplateProps & {
   onContinue: () => void;
 };
 
+// DEPRECIATED CAN BE REMOVED
 const CreatePaidEventWarningModal = ({
   isVisible,
   onDismiss,

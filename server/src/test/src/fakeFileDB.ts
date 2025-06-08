@@ -72,6 +72,7 @@ import {
   NotificationType,
 } from "../../interfaces/notifications";
 import UniqueId from "../../utils/UniqueId";
+import { Price } from "../../models/priceModel";
 
 const DOCUMENTS: {
   users: IUser[];
@@ -465,6 +466,16 @@ const createEvent = async (
     dates,
     vendors: [],
     vendorAppOpenUntil: vendorAppOpenUntil.getTime(),
+    pricing: [
+      Price.createFeePrice(
+        eventModel.vendorCharge,
+        eventModel.vendorCharge !== 0
+      ),
+      Price.createDepositPrice(
+        eventModel.vendorDepositCharge,
+        eventModel.vendorDepositCharge !== 0
+      ),
+    ],
     vendorCharge: eventModel.vendorCharge,
     vendorDepositCharge: eventModel.vendorDepositCharge,
     vendorsMustPay: eventModel.vendorCharge !== 0,

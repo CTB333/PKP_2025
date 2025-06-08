@@ -11,6 +11,12 @@ export type IEditEventParams = {
   address: IAddress;
   vendorDesc: string;
   vendorCategories: string[];
+
+  vendorAppOpenUntil: number;
+  vendorCharge: number;
+  vendorDepositCharge: number;
+  vendorsMustPay: boolean;
+  vendorsMustPayDeposit: boolean;
 };
 
 export type AddVendorParams = {

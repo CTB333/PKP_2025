@@ -6,12 +6,14 @@ import { ICreateDate } from "../../interfaces/dates";
 import { IEvent } from "../../interfaces/event";
 import UniqueId from "../../utils/UniqueId";
 import { Session } from "../../interfaces/mongo";
+import { PriceType } from "../../interfaces/price";
+import { Price } from "../../models/priceModel";
 
 type CreateEventParams = {
   title: string;
   desc: string;
   image: string;
-  imageCrop: string;
+  imageCrop?: string;
   dates: ICreateDate[];
   address: IAddress;
   vendorDesc: string;
@@ -61,6 +63,10 @@ export const createEvent = async (
     vendorDesc,
     vendorCategories,
     vendorAppOpenUntil,
+    pricing: [
+      Price.createFeePrice(vendorCharge, vendorsMustPay),
+      Price.createDepositPrice(vendorDepositCharge, vendorsMustPayDeposit),
+    ],
     vendorCharge: vendorsMustPay ? vendorCharge : 0,
     vendorDepositCharge: vendorsMustPayDeposit ? vendorDepositCharge : 0,
     vendorsMustPay,

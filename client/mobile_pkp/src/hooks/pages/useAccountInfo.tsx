@@ -173,7 +173,7 @@ const useAccountInfo = () => {
       if (val) return;
     }
 
-    if (hasChanged == false) return;
+    if (hasChanged === false) return;
     return setHasChanged(false);
   };
 
@@ -275,11 +275,11 @@ const useAccountInfo = () => {
     }
   });
 
-  const formatStripeEnums = (str: string) => {
+  const formatStripeEnums = useCallback((str: string) => {
     let stripped = str.replace(/_/g, ' ');
     stripped = stripped;
     return capitalize(stripped).replace('Llc', 'LLC');
-  };
+  }, []);
 
   return {
     user,

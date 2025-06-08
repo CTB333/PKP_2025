@@ -52,7 +52,7 @@ const SearchPage = ({navigation, route}: SearchScreenProps) => {
     ],
     rightComponent: (
       <SortingMenu
-        title={viewing}
+        title={viewing === SearchViewing.Services ? 'Offers' : viewing}
         titleSize="titleSmall"
         icon={'menu'}
         iconSize={CONSTANTS.iconSize * 1.5}
@@ -67,7 +67,7 @@ const SearchPage = ({navigation, route}: SearchScreenProps) => {
             onPress: () => setViewing(SearchViewing.Users),
           },
           {
-            title: SearchViewing.Services,
+            title: 'Offers',
             onPress: () => setViewing(SearchViewing.Services),
           },
         ]}
