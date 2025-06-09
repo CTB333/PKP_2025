@@ -98,7 +98,7 @@ const ServiceDetailsPage = ({navigation, route}: ServiceDetailsScreenProps) => {
         isServiceOrganizer ? (
           <PageScrollFAB
             icon="briefcase"
-            label="Manage Service"
+            label="Manage Offer"
             onPress={toServiceManager}
           />
         ) : canReview ? (

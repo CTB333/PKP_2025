@@ -1,6 +1,6 @@
 export enum NotificationType {
   Event = 'Event',
-  Service = 'Service',
+  Service = 'Offer',
   Review = 'Review',
   User = 'User',
 }

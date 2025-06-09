@@ -45,7 +45,7 @@ const ServiceManager = ({navigation, route}: ServiceManagerScreenProps) => {
         onPress: () => navigation.navigate(`CreateService`, {serviceId}),
       },
     ],
-    title: `Manage Service`,
+    title: `Manage Offer`,
     subTitle: service?.title,
     deps: [toString(service)],
   });
@@ -86,7 +86,7 @@ const ServiceManager = ({navigation, route}: ServiceManagerScreenProps) => {
         activeBgColor={theme.colors.error}
         borderColor={removeLoad ? theme.colors.background : theme.colors.error}
         bgcolor={removeLoad ? theme.colors.error : theme.colors.background}
-        title="Delete Service"
+        title="Delete Offer"
         endIcon={'trash-can'}
         onPress={deleteService}
         loading={removeLoad}

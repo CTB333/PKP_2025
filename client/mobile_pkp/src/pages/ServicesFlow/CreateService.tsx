@@ -64,6 +64,7 @@ const CreateService = ({navigation, route}: CreateServiceScreenProps) => {
         onPress: () => createTestData(),
       },
     ],
+    title: `${serviceId ? 'Edit' : 'Create'} Offer`,
     deps: [isEditing, formHasChanged()],
   });
 
@@ -81,19 +82,19 @@ const CreateService = ({navigation, route}: CreateServiceScreenProps) => {
       <>
         <ImageInput ref={imageInputRef} />
         <Spacing vertical={15} />
-        <FormInput control={control} name="title" placeHolder="Service Title" />
+        <FormInput control={control} name="title" placeHolder="Offer Title" />
         <Spacing vertical={10} />
         <FormInput
           control={control}
           name="desc"
-          placeHolder="Service Description"
+          placeHolder="Offer Description"
           multiLine
         />
         <Spacing vertical={15} />
         <SelectMulti
           data={AllServiceTypes.map(v => ({value: v, label: v}))}
           inputValue={categories.join(', ').trim()}
-          label="Service Categories"
+          label="Offer Categories"
           values={categories}
           setValue={setCategories}
         />

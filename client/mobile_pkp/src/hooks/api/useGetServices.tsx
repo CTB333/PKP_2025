@@ -17,7 +17,7 @@ type UseGetServices = {
 
 export enum ShowingServices {
   All = 'All',
-  My = 'My Services',
+  My = 'My Offers',
 }
 
 export const useGetServices = ({

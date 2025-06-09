@@ -19,9 +19,10 @@ type SearchResults = {
 };
 
 export enum SearchViewing {
-  Users = 'Users',
+  Organizers = 'Organizers',
+  Vendors = 'Vendors',
   Events = 'Events',
-  Services = 'Services',
+  Services = 'Offers',
 }
 
 const useSearch = () => {
@@ -69,13 +70,18 @@ const useSearch = () => {
 
   const {post} = useFetch();
 
+  const isShowingUsers =
+    viewing === SearchViewing.Organizers || viewing === SearchViewing.Vendors;
+  const organizers = searchResults.users.filter(user => user.events.length > 0);
+  const vendors = searchResults.users.filter(user => user.services.length > 0);
+
   useEffect(() => {
     search();
   }, [debounceQuery]);
 
-  useEffect(() => {
-    Log.space(Log.json(searchResults));
-  }, [Log.json(searchResults)]);
+  // useEffect(() => {
+  //   Log.space(Log.json(searchResults));
+  // }, [Log.json(searchResults)]);
 
   const toggleCategory = (cat: ServiceTypes) => {
     setCategories(prev => {
@@ -101,8 +107,6 @@ const useSearch = () => {
       mostRecent: number;
     }>('/search', data);
 
-    // Log.space(Log.json(res));
-
     endLoad();
     if (res.err || !res.data)
       return setError(res.err ?? 'Internal service error');
@@ -122,9 +126,12 @@ const useSearch = () => {
 
   return {
     searchResults,
+    organizers,
+    vendors,
     loading,
     query,
     viewing,
+    isShowingUsers,
     dateRangeHook,
     events,
     services,
