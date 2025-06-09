@@ -104,13 +104,13 @@ const CreateEvent = ({navigation, route}: CreateEventScreenProps) => {
     createTestData,
   } = useCreateEvent({
     eventId,
-    navigate: eventId => {
+    navigate: navigationId => {
       imageRef.current?.closeSheet();
       closeEditEventWarning();
       closePaidEventWarning();
       route.params?.eventId
         ? navigation.goBack()
-        : navigation.replace('EventManager', {eventId});
+        : navigation.replace('EventManager', {eventId: navigationId});
     },
   });
 
@@ -253,11 +253,13 @@ const CreateEvent = ({navigation, route}: CreateEventScreenProps) => {
         />
 
         <Spacing vertical={10} />
-        <Switch
-          label="Vendors must pay deposit when sending an application"
-          active={vendorsMustPayDeposit}
-          onChange={toggleVendorMustPayDeposit}
-        />
+        {vendorsMustPay && (
+          <Switch
+            label="Vendors must pay deposit when sending an application"
+            active={vendorsMustPayDeposit}
+            onChange={toggleVendorMustPayDeposit}
+          />
+        )}
 
         {vendorsMustPay && (
           <Spacing vertical={vendorAppOpenUntilCustom ? 15 : 10} />

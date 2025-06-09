@@ -170,10 +170,13 @@ const editEvent = async (
   event.image = image;
   event.imageCrop = imageCrop;
 
-  // A change has been noticed on the price of the event log into events pricing history
+  // A change has been noticed to the pricing of the event.
+  // Log changes into event's pricing history
   if (
     event.vendorCharge !== vendorCharge ||
-    event.vendorDepositCharge !== vendorDepositCharge
+    event.vendorDepositCharge !== vendorDepositCharge ||
+    event.vendorsMustPay !== vendorsMustPay ||
+    event.vendorsMustPayDeposit !== vendorsMustPayDeposit
   ) {
     event.pricing = event.pricing.map((pricing) =>
       pricing.type === PriceType.Fee
@@ -201,6 +204,15 @@ const editEvent = async (
         type: PriceType.Deposit,
         value: vendorDepositCharge,
       });
+
+    // Change any enabled pricing to match the edited value
+    // of if vendors must pay or not for all price types
+    event.pricing = event.pricing.map((pricing) => {
+      if (!pricing.enabled) return pricing;
+      let enabled =
+        pricing.type === PriceType.Fee ? vendorsMustPay : vendorsMustPayDeposit;
+      return { ...pricing, enabled };
+    });
   }
 
   event.vendorAppOpenUntil = vendorAppOpenUntil;

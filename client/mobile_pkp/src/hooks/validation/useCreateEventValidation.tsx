@@ -81,7 +81,7 @@ export const useCreateEventValidation = ({
 
     for (let date of dates) {
       let eventDate = event.dates.find(
-        eventDate => eventDate.dateId === date.dateId,
+        listDate => listDate.dateId === date.dateId,
       );
 
       if (!eventDate) return true; // Should never be hit
@@ -109,6 +109,8 @@ export const useCreateEventValidation = ({
     if (parseFloat(vendorCharge) !== event.vendorCharge) return true;
     if (parseFloat(vendorDepositCharge) !== event.vendorDepositCharge)
       return true;
+    if (vendorsMustPay !== event.vendorsMustPay) return true;
+    if (vendorsMustPayDeposit !== event.vendorsMustPayDeposit) return true;
     if (vendorAppOpenUntil !== event.vendorAppOpenUntil) return true;
 
     for (let cat of vendorCategories) {

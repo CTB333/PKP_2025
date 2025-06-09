@@ -130,13 +130,13 @@ const editEvent = (rawData: any, onSuccess: OnSuccess, onError: OnError) =>
           }
 
           let vendorsMustBeNotifiedOfChanges = false;
-          let inputAndEventDatesEqual =
+          const inputAndEventDatesEqual =
             EventServices.areInputAndEventDatesTheSame(dates, oldEvent.dates);
-          let inputAndEventAddressEqual = AddressUtils.areAddressesTheSame(
+          const inputAndEventAddressEqual = AddressUtils.areAddressesTheSame(
             address,
             oldEvent.address
           );
-          let inputAndEventPricesEqual = EventServices.arePricesTheSame(
+          const inputAndEventPricesEqual = EventServices.arePricesTheSame(
             {
               vendorAppOpenUntil,
               vendorCharge,
@@ -152,18 +152,17 @@ const editEvent = (rawData: any, onSuccess: OnSuccess, onError: OnError) =>
               vendorsMustPayDeposit: oldEvent.vendorsMustPayDeposit,
             }
           );
-
-          Log.green(inputAndEventPricesEqual, false);
-          Log.green(inputAndEventDatesEqual, false);
-          Log.green(inputAndEventAddressEqual, false);
-          Log.green(`Notifications must be sent to vendors ^`);
-
-          if (
+          const eventHasCriticalChanges =
             !inputAndEventDatesEqual ||
             !inputAndEventAddressEqual ||
-            !inputAndEventPricesEqual
-          )
+            !inputAndEventPricesEqual;
+
+          if (eventHasCriticalChanges) {
+            Log.green(
+              `Critical event information has been updated, notifications will be sent to vendors related to this event`
+            );
             vendorsMustBeNotifiedOfChanges = true;
+          }
 
           const event = await EventDB.editEvent(
             eventId,
