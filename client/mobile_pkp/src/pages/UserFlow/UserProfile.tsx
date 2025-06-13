@@ -20,7 +20,7 @@ import {PageNames} from '../../navigation/PageNames';
 
 export enum UserProfileTabs {
   Events = 'Events',
-  Services = 'Services',
+  Services = 'Offers',
   Reviews = 'Reviews',
 }
 
@@ -63,11 +63,12 @@ const UserProfile = ({navigation, route}: UserProfileScreenProps) => {
     ],
     rightComponent: (
       <SortingMenu
-        title="Show"
+        title={showing}
+        icon={'menu'}
         items={[
           {title: 'Events', onPress: () => setShowing(UserProfileTabs.Events)},
           {
-            title: 'Services',
+            title: UserProfileTabs.Services,
             onPress: () => setShowing(UserProfileTabs.Services),
           },
           {
@@ -79,7 +80,6 @@ const UserProfile = ({navigation, route}: UserProfileScreenProps) => {
       />
     ),
     title: `User Profile`,
-    subTitle: profileUser?.userName,
     deps: [profileUser?.userId, showing],
   });
 

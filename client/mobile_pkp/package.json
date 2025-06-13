@@ -9,7 +9,9 @@
     "start": "react-native start --reset-cache",
     "test": "jest",
     "pod": "npm run pods",
-    "pods": "cd ios && pod install && cd .."
+    "pods": "cd ios && pod install && cd ..",
+    "ios-clean": "cd ios && rm -r ./build && cd .. && npm run pod",
+    "pod-clean": "sudo rm -rf ~/Library/Caches/CocoaPods && sudo rm -rf ~/Library/Developer/Xcode/DerivedData/* && cd ios && sudo rm -rf build && sudo rm -rf Pods && pod deintegrate && pod setup && pod install && cd .."
   },
   "dependencies": {
     "@gorhom/bottom-sheet": "^5.1.2",

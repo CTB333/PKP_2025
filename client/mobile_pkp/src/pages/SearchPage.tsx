@@ -20,6 +20,7 @@ import {IEvent} from '../interfaces/event';
 import {IService} from '../interfaces/service';
 import {IUser} from '../interfaces/user';
 import {PageNames} from '../navigation/PageNames';
+import {UserProfileTabs} from './UserFlow/UserProfile';
 
 const SearchPage = ({navigation, route}: SearchScreenProps) => {
   const theme = useTheme();
@@ -101,8 +102,8 @@ const SearchPage = ({navigation, route}: SearchScreenProps) => {
     closeAllModals();
   };
 
-  const toUser = (usr: IUser) => {
-    navigation.navigate('UserProfile', {userId: usr.userId});
+  const toUser = (usr: IUser, activeTab: UserProfileTabs) => {
+    navigation.navigate('UserProfile', {userId: usr.userId, activeTab});
     closeAllModals();
   };
 
@@ -186,7 +187,14 @@ const SearchPage = ({navigation, route}: SearchScreenProps) => {
                 label={userInitials(user)}
                 title={user.userName}
                 subTitle={`${user.firstName} ${user.lastName}`}
-                onPress={() => toUser(user)}
+                onPress={() =>
+                  toUser(
+                    user,
+                    viewing === SearchViewing.Organizers
+                      ? UserProfileTabs.Events
+                      : UserProfileTabs.Services,
+                  )
+                }
               />
               <Spacing vertical={15} />
             </View>

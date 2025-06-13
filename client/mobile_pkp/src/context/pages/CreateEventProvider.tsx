@@ -17,6 +17,7 @@ import {
   UseFormHandleSubmit,
   UseFormSetValue,
 } from 'react-hook-form';
+import {useFormErrorSnackBar} from '../../hooks/snackbar/useFormErrorSnackBar';
 
 type SetFunction<T> = React.Dispatch<React.SetStateAction<T>>;
 
@@ -138,12 +139,11 @@ export const CreateEventProvider = ({
       vendorDepositCharge: '0',
     },
   });
-  const {error: formError, clear} = useFormError({
+  useFormErrorSnackBar({
     errors,
     submitCount,
     clearErrors,
   });
-  useErrorSnackBar({error: formError, clear});
 
   const {title, desc, vendorCharge, vendorDepositCharge, vendorDesc} = watch();
 

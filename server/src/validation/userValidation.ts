@@ -130,7 +130,7 @@ const addPaymentMethod = (data: any) => {
   if (StringValidation.isEmptyOrNull(data?.paymentMethodId))
     throw new Error(`Missing method id`);
 
-  if (BoolValidation.isBoolean(data?.isDefault))
+  if (!BoolValidation.isBoolean(data?.isDefault))
     throw new Error(`Missing default card status`);
 
   const cardDetails = PaymentValidation.cardDetails(data?.cardDetails);

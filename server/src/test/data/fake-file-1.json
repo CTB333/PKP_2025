@@ -20,6 +20,13 @@
       "services": ["ST-2"],
       "notifications": [],
       "payouts": []
+    },
+    {
+      "userId": "UT-4",
+      "events": [],
+      "services": [],
+      "payouts": [],
+      "stripeSetup": "None"
     }
   ],
   "events": [

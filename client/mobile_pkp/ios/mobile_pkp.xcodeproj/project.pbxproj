@@ -9,8 +9,8 @@
 /* Begin PBXBuildFile section */
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		3DD8AAC15A8B7B533D478BAB /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
-		6031ADB5A469A9B3CF6705CD /* libPods-mobile_pkp.a in Frameworks */ = {isa = PBXBuildFile; fileRef = EB24F91DB5A58ACDFE37862D /* libPods-mobile_pkp.a */; };
 		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
+		809D997FAFCCF3C1B9115ACA /* libPods-mobile_pkp.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 80B263A140367FCF6838380F /* libPods-mobile_pkp.a */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 /* End PBXBuildFile section */
 
@@ -19,12 +19,12 @@
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = mobile_pkp/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = mobile_pkp/Info.plist; sourceTree = "<group>"; };
 		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = mobile_pkp/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		74A9411A194309F429237AE5 /* Pods-mobile_pkp.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-mobile_pkp.release.xcconfig"; path = "Target Support Files/Pods-mobile_pkp/Pods-mobile_pkp.release.xcconfig"; sourceTree = "<group>"; };
+		519421B16C602CF0DE79A9FB /* Pods-mobile_pkp.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-mobile_pkp.release.xcconfig"; path = "Target Support Files/Pods-mobile_pkp/Pods-mobile_pkp.release.xcconfig"; sourceTree = "<group>"; };
 		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = mobile_pkp/AppDelegate.swift; sourceTree = "<group>"; };
-		7CA7EACA7489C2399E167BB8 /* Pods-mobile_pkp.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-mobile_pkp.debug.xcconfig"; path = "Target Support Files/Pods-mobile_pkp/Pods-mobile_pkp.debug.xcconfig"; sourceTree = "<group>"; };
+		80B263A140367FCF6838380F /* libPods-mobile_pkp.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-mobile_pkp.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = mobile_pkp/LaunchScreen.storyboard; sourceTree = "<group>"; };
-		EB24F91DB5A58ACDFE37862D /* libPods-mobile_pkp.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-mobile_pkp.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		F5E9B76D61CD2928EE646E95 /* Pods-mobile_pkp.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-mobile_pkp.debug.xcconfig"; path = "Target Support Files/Pods-mobile_pkp/Pods-mobile_pkp.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -32,7 +32,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				6031ADB5A469A9B3CF6705CD /* libPods-mobile_pkp.a in Frameworks */,
+				809D997FAFCCF3C1B9115ACA /* libPods-mobile_pkp.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -51,23 +51,23 @@
 			name = mobile_pkp;
 			sourceTree = "<group>";
 		};
+		1A47E9009ED33D392DD4F5F9 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				F5E9B76D61CD2928EE646E95 /* Pods-mobile_pkp.debug.xcconfig */,
+				519421B16C602CF0DE79A9FB /* Pods-mobile_pkp.release.xcconfig */,
+			);
+			name = Pods;
+			path = Pods;
+			sourceTree = "<group>";
+		};
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				EB24F91DB5A58ACDFE37862D /* libPods-mobile_pkp.a */,
+				80B263A140367FCF6838380F /* libPods-mobile_pkp.a */,
 			);
 			name = Frameworks;
-			sourceTree = "<group>";
-		};
-		66EDBA0FC6354410ADF9A8FD /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				7CA7EACA7489C2399E167BB8 /* Pods-mobile_pkp.debug.xcconfig */,
-				74A9411A194309F429237AE5 /* Pods-mobile_pkp.release.xcconfig */,
-			);
-			name = Pods;
-			path = Pods;
 			sourceTree = "<group>";
 		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
@@ -84,7 +84,7 @@
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
-				66EDBA0FC6354410ADF9A8FD /* Pods */,
+				1A47E9009ED33D392DD4F5F9 /* Pods */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -106,13 +106,13 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "mobile_pkp" */;
 			buildPhases = (
-				0AF037AA5F97555BEA7E2E5C /* [CP] Check Pods Manifest.lock */,
+				FBD07FE2114AD24870178CF4 /* [CP] Check Pods Manifest.lock */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
 				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
-				B7C9B83DB5544A79B9E6C73C /* [CP] Embed Pods Frameworks */,
-				987195E6E8911F9468A3531B /* [CP] Copy Pods Resources */,
+				67E7BC326DA0E558C9FCF4D8 /* [CP] Embed Pods Frameworks */,
+				FCB7A0765473E806CBD1F3A8 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -184,7 +184,24 @@
 			shellPath = /bin/sh;
 			shellScript = "set -e\n\nWITH_ENVIRONMENT=\"$REACT_NATIVE_PATH/scripts/xcode/with-environment.sh\"\nREACT_NATIVE_XCODE=\"$REACT_NATIVE_PATH/scripts/react-native-xcode.sh\"\n\n/bin/sh -c \"$WITH_ENVIRONMENT $REACT_NATIVE_XCODE\"\n";
 		};
-		0AF037AA5F97555BEA7E2E5C /* [CP] Check Pods Manifest.lock */ = {
+		67E7BC326DA0E558C9FCF4D8 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-mobile_pkp/Pods-mobile_pkp-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-mobile_pkp/Pods-mobile_pkp-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-mobile_pkp/Pods-mobile_pkp-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		FBD07FE2114AD24870178CF4 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -206,7 +223,7 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		987195E6E8911F9468A3531B /* [CP] Copy Pods Resources */ = {
+		FCB7A0765473E806CBD1F3A8 /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -221,23 +238,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-mobile_pkp/Pods-mobile_pkp-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		B7C9B83DB5544A79B9E6C73C /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-mobile_pkp/Pods-mobile_pkp-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-mobile_pkp/Pods-mobile_pkp-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-mobile_pkp/Pods-mobile_pkp-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
@@ -256,7 +256,7 @@
 /* Begin XCBuildConfiguration section */
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 7CA7EACA7489C2399E167BB8 /* Pods-mobile_pkp.debug.xcconfig */;
+			baseConfigurationReference = F5E9B76D61CD2928EE646E95 /* Pods-mobile_pkp.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
@@ -285,7 +285,7 @@
 		};
 		13B07F951A680F5B00A75B9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 74A9411A194309F429237AE5 /* Pods-mobile_pkp.release.xcconfig */;
+			baseConfigurationReference = 519421B16C602CF0DE79A9FB /* Pods-mobile_pkp.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;

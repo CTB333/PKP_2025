@@ -21,7 +21,7 @@ const CreatePaymentMethodPage = ({
     leftIcons: [
       {
         icon: 'arrow-left',
-        onPress: () => navigation.navigate('PaymentMethods'),
+        onPress: () => navigation.pop(),
       },
     ],
     title: `Add Payment Method`,
@@ -40,18 +40,28 @@ const CreatePaymentMethodPage = ({
     setCardDetails,
     submit,
   } = useCreatePaymentMethod({
-    goBack: () => navigation.navigate('PaymentMethods'),
+    goBack: () => navigation.pop(),
   });
 
   if (!clientSecret) return <PageLoading />;
   return (
     <Page>
-      <FormInput control={control} name="cardName" placeHolder="Card Name" />
+      <FormInput
+        control={control}
+        rules={{
+          required: `Missing card name`,
+        }}
+        name="cardName"
+        placeHolder="Card Name"
+      />
       <Spacing vertical={10} />
       <CreditCardInput setCardDetails={setCardDetails} />
       <Spacing vertical={10} />
       <FormInput
         control={control}
+        rules={{
+          required: `Missing card holder name`,
+        }}
         name="cardHolderName"
         placeHolder="Card Holder Name"
       />
@@ -63,7 +73,7 @@ const CreatePaymentMethodPage = ({
       />
       <Spacing vertical={15} />
       <Switch
-        label="Set card as default"
+        label="Set card as default card on file"
         active={isDefault}
         onChange={toggleDefault}
       />
