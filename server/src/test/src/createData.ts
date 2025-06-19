@@ -27,6 +27,7 @@ import PaymentDB from "../../db/paymentDb";
 import { IPayment, PaymentType } from "../../interfaces/payment";
 import { IEventDate } from "../../interfaces/dates";
 import { getAddressCoords, VALID_ADDRESSES } from "./helpers/addresses";
+import { Price } from "../../models/priceModel";
 
 const PASSWORD = "Test";
 
@@ -243,6 +244,10 @@ const createEvents = async (
         .subtract(1, "hour")
         .toDate()
         .getTime(),
+      pricing: [
+        Price.createFeePrice(vendorCharge, vendorsMustPay),
+        Price.createDepositPrice(vendorDepositCharge, vendorsMustPayDeposit),
+      ],
       vendorCharge,
       vendorDepositCharge,
       vendorsMustPay,

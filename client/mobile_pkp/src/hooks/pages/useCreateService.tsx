@@ -96,11 +96,6 @@ export const useCreateService = ({serviceId, navigate}: UseCreateService) => {
     if (serviceId) initEditService();
   }, [toString(service)]);
 
-  useEffect(() => {
-    if (serviceId) return;
-    createTestData();
-  }, []);
-
   const createTestData = () => {
     setValue('title', randomName());
     setValue('desc', paragraph());
@@ -271,5 +266,7 @@ export const useCreateService = ({serviceId, navigate}: UseCreateService) => {
     formHasChanged,
     closeAllModals,
     clearAssets,
+
+    createTestData,
   };
 };

@@ -1,13 +1,12 @@
-import {KeyboardAvoidingView, RefreshControl} from 'react-native';
+import {KeyboardAvoidingView, RefreshControl, ScrollView} from 'react-native';
 import React, {ReactNode, Ref, RefObject} from 'react';
 import {useTheme} from 'react-native-paper';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {ScrollView} from 'react-native-gesture-handler';
 import STYLES from '../styles';
 import SnackBar from './SnackBar';
 
 type PageScrollProps = {
-  scrollRef?: RefObject<ScrollView>;
+  scrollRef?: RefObject<ScrollView | null>;
   padding?: boolean;
   children?: ReactNode;
   outside?: ReactNode;

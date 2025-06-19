@@ -1,19 +1,17 @@
-import React, {useState} from 'react';
+import {useState} from 'react';
 import {ICollectedCardDetails} from '../../interfaces/payment';
 import {useForm} from 'react-hook-form';
 import {useUserStore} from '../../stores/useUserStore';
-import {useFormError} from '../utils/useFormError';
 import {IAddress} from '../../interfaces/address';
 import useLoadingError from '../utils/useLoadingError';
-import toString from '../../utils/toString';
 import useTimeoutEffect from '../utils/useTimeoutEffect';
 import {FetchDataWithError} from '../types/useFetchTypes';
 import useErrorSnackBar from '../snackbar/useErrorSnackBar';
 import {confirmSetupIntent} from '@stripe/stripe-react-native';
-import useSocket from '../utils/useSocket';
 import {IUser} from '../../interfaces/user';
 import useSuccessSnackBar from '../snackbar/useSuccessSnackBar';
 import useFetch from '../utils/useFetch';
+import {useFormErrorSnackBar} from '../snackbar/useFormErrorSnackBar';
 
 type CreatePaymentMethodData = {
   cardHolderName: string;
@@ -53,7 +51,7 @@ const useCreatePaymentMethod = ({goBack}: UseCreatePaymentMethodProps) => {
       cardHolderName: `${user.firstName} ${user.lastName}`,
     },
   });
-  useFormError({errors, clearErrors, submitCount});
+  useFormErrorSnackBar({errors, clearErrors, submitCount});
 
   const {post} = useFetch();
 
@@ -83,8 +81,8 @@ const useCreatePaymentMethod = ({goBack}: UseCreatePaymentMethodProps) => {
   };
 
   const isValid = () => {
-    if (!address) return setError(`Missing Billing Details`);
-    if (!cardDetails) return setError(`Missing Card Details`);
+    if (!address) return setError(`Missing billing address`);
+    if (!cardDetails) return setError(`Missing card details`);
     if (!clientSecret) return setError(`Internal error, please try again`);
 
     return true;
@@ -95,7 +93,7 @@ const useCreatePaymentMethod = ({goBack}: UseCreatePaymentMethodProps) => {
 
     startLoad();
 
-    const {setupIntent, error} = await confirmSetupIntent(
+    const {setupIntent, error: stripeError} = await confirmSetupIntent(
       clientSecret!,
       {
         paymentMethodType: 'Card',
@@ -117,9 +115,9 @@ const useCreatePaymentMethod = ({goBack}: UseCreatePaymentMethodProps) => {
       {setupFutureUsage: 'OnSession'},
     );
 
-    if (error) {
+    if (stripeError) {
       endLoad();
-      return setError(error.localizedMessage ?? error.message);
+      return setError(stripeError.localizedMessage ?? stripeError.message);
     }
 
     if (!setupIntent) {

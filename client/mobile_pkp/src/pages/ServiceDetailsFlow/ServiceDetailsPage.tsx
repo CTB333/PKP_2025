@@ -19,6 +19,7 @@ import {ReviewType} from '../../interfaces/review';
 import OrganizedBy from '../../components/OrganizedBy';
 import EnlistableButtons from '../../components/buttons/EnlistableButtons/EnlistableButtons';
 import {PageNames} from '../../navigation/PageNames';
+import {UserProfileTabs} from '../UserFlow/UserProfile';
 
 const ServiceDetailsPage = ({navigation, route}: ServiceDetailsScreenProps) => {
   const theme = useTheme();
@@ -86,7 +87,10 @@ const ServiceDetailsPage = ({navigation, route}: ServiceDetailsScreenProps) => {
     });
 
   const toOrganizerProfile = () =>
-    navigation.navigate('UserProfile', {userId: organizer.userId});
+    navigation.navigate('UserProfile', {
+      userId: organizer.userId,
+      activeTab: UserProfileTabs.Services,
+    });
 
   return (
     <PageScroll
@@ -94,7 +98,7 @@ const ServiceDetailsPage = ({navigation, route}: ServiceDetailsScreenProps) => {
         isServiceOrganizer ? (
           <PageScrollFAB
             icon="briefcase"
-            label="Manage Service"
+            label="Manage Offer"
             onPress={toServiceManager}
           />
         ) : canReview ? (

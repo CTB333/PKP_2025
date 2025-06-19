@@ -42,6 +42,7 @@ import NotificationPage from '../pages/NotificationsFlow/NotificationPage';
 import TOSPage from '../pages/AccountFlow/TOSPage';
 import useGetUserLocation from '../hooks/utils/useGetUserLocation';
 import CreateFeedbackPage from '../pages/AccountFlow/CreateFeedbackPage';
+import {CreateEventProvider} from '../context/pages/CreateEventProvider';
 
 const {Navigator, Screen} = createStackNavigator<RootStackNavigatorType>();
 
@@ -105,7 +106,7 @@ const RootNavigation = () => {
         options={{headerShown: false}}
         component={AppNavigation}
       />
-      <Screen name="CreateEvent" component={CreateEvent} />
+      <Screen name="CreateEvent" component={CreateEventProvider} />
       <Screen name="EventDetails" component={EventDetailsPage} />
       <Screen name="EventManager" component={EventManagerPage} />
       <Screen

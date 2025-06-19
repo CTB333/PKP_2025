@@ -20,6 +20,7 @@ import {IEvent} from '../interfaces/event';
 import {IService} from '../interfaces/service';
 import {IUser} from '../interfaces/user';
 import {PageNames} from '../navigation/PageNames';
+import {UserProfileTabs} from './UserFlow/UserProfile';
 
 const SearchPage = ({navigation, route}: SearchScreenProps) => {
   const theme = useTheme();
@@ -28,7 +29,10 @@ const SearchPage = ({navigation, route}: SearchScreenProps) => {
     loading,
     query,
     viewing,
+    isShowingUsers,
     searchResults,
+    organizers,
+    vendors,
     dateRangeHook,
     events,
     services,
@@ -63,12 +67,16 @@ const SearchPage = ({navigation, route}: SearchScreenProps) => {
             onPress: () => setViewing(SearchViewing.Events),
           },
           {
-            title: SearchViewing.Users,
-            onPress: () => setViewing(SearchViewing.Users),
-          },
-          {
             title: SearchViewing.Services,
             onPress: () => setViewing(SearchViewing.Services),
+          },
+          {
+            title: SearchViewing.Organizers,
+            onPress: () => setViewing(SearchViewing.Organizers),
+          },
+          {
+            title: SearchViewing.Vendors,
+            onPress: () => setViewing(SearchViewing.Vendors),
           },
         ]}
       />
@@ -94,8 +102,8 @@ const SearchPage = ({navigation, route}: SearchScreenProps) => {
     closeAllModals();
   };
 
-  const toUser = (usr: IUser) => {
-    navigation.navigate('UserProfile', {userId: usr.userId});
+  const toUser = (usr: IUser, activeTab: UserProfileTabs) => {
+    navigation.navigate('UserProfile', {userId: usr.userId, activeTab});
     closeAllModals();
   };
 
@@ -109,7 +117,7 @@ const SearchPage = ({navigation, route}: SearchScreenProps) => {
         onIconPress={search}
       />
       <Spacing vertical={15} />
-      {viewing !== SearchViewing.Users && categories.length > 0 && (
+      {!isShowingUsers && categories.length > 0 && (
         <ScrollView horizontal style={{paddingBottom: 10}}>
           {categories.map(st => (
             <Chip
@@ -126,11 +134,11 @@ const SearchPage = ({navigation, route}: SearchScreenProps) => {
           ))}
         </ScrollView>
       )}
-      {viewing !== SearchViewing.Users &&
-        categories.length > 0 &&
-        allCategories.length > 0 && <Spacing vertical={5} />}
+      {!isShowingUsers && categories.length > 0 && allCategories.length > 0 && (
+        <Spacing vertical={5} />
+      )}
 
-      {viewing !== SearchViewing.Users && allCategories.length > 0 && (
+      {!isShowingUsers && allCategories.length > 0 && (
         <ScrollView horizontal style={{paddingBottom: 10}}>
           {allCategories.map(st => (
             <Chip
@@ -144,12 +152,12 @@ const SearchPage = ({navigation, route}: SearchScreenProps) => {
         </ScrollView>
       )}
 
-      {viewing !== SearchViewing.Users && <Spacing vertical={10} />}
+      {!isShowingUsers && <Spacing vertical={10} />}
 
       {loading ? (
         <LoadingCards />
       ) : (viewing === SearchViewing.Events && events.length === 0) ||
-        (viewing === SearchViewing.Users && searchResults.users.length === 0) ||
+        (isShowingUsers && searchResults.users.length === 0) ||
         (viewing === SearchViewing.Services &&
           searchResults.services.length === 0) ? (
         <NoResults type={viewing.toLocaleLowerCase()} />
@@ -171,18 +179,27 @@ const SearchPage = ({navigation, route}: SearchScreenProps) => {
           />
         ))
       ) : (
-        searchResults.users.map(user => (
-          <View key={user.userId}>
-            <UserImage
-              type="small"
-              label={userInitials(user)}
-              title={user.userName}
-              subTitle={`${user.firstName} ${user.lastName}`}
-              onPress={() => toUser(user)}
-            />
-            <Spacing vertical={15} />
-          </View>
-        ))
+        (viewing === SearchViewing.Organizers ? organizers : vendors).map(
+          user => (
+            <View key={user.userId}>
+              <UserImage
+                type="small"
+                label={userInitials(user)}
+                title={user.userName}
+                subTitle={`${user.firstName} ${user.lastName}`}
+                onPress={() =>
+                  toUser(
+                    user,
+                    viewing === SearchViewing.Organizers
+                      ? UserProfileTabs.Events
+                      : UserProfileTabs.Services,
+                  )
+                }
+              />
+              <Spacing vertical={15} />
+            </View>
+          ),
+        )
       )}
 
       <Spacing vertical={150} />

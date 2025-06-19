@@ -8,6 +8,7 @@ import {
   useTheme,
   Text,
   Button,
+  Chip,
 } from 'react-native-paper';
 import CONSTANTS from '../../constants/Constants';
 import STYLES from '../../styles';
@@ -23,6 +24,7 @@ export type SelectMultiData = {
 type ISelectMulti = {
   data: SelectMultiData[];
   label: string;
+  overflowItemName?: string;
   maxValues?: number;
   inputValue: string;
   values: string[];
@@ -33,13 +35,24 @@ const SelectMulti = ({
   data,
   label,
   maxValues,
+  overflowItemName,
   inputValue,
   values,
   setValue,
 }: ISelectMulti) => {
   const theme = useTheme();
-  const {inputRef, height, isFocused, focus, unFocus, onLayout, onSelect} =
-    useMultiSelect({setValue, values, maxValues});
+  const {
+    inputRef,
+    height,
+    isFocused,
+    inputTextOverflows,
+    focus,
+    unFocus,
+    onLayout,
+    onSelect,
+    onInputLayout,
+    onInputTextLayout,
+  } = useMultiSelect({setValue, values, maxValues});
 
   return (
     <View>
@@ -49,10 +62,54 @@ const SelectMulti = ({
         numberOfLines={1}
         multiline={false}
         contentStyle={[{textAlign: 'auto'}]}
-        value={inputValue}
+        value={
+          inputTextOverflows
+            ? `${values.length} ${overflowItemName ?? 'item'}${
+                values.length > 1 ? 's' : ''
+              } selected`
+            : inputValue
+        }
         label={label}
         onFocus={focus}
+        onLayout={onInputLayout}
       />
+
+      {inputTextOverflows && (
+        <>
+          <ScrollView
+            style={{width: '100%', paddingVertical: 10, paddingTop: 5}}
+            showsHorizontalScrollIndicator={false}
+            horizontal>
+            {values.map(value => (
+              <Chip
+                mode="outlined"
+                selectedColor={isFocused ? theme.colors.primary : undefined}
+                showSelectedCheck={false}
+                style={[{margin: 5}]}
+                key={value}>
+                {value}
+              </Chip>
+            ))}
+          </ScrollView>
+        </>
+      )}
+
+      <View
+        style={{
+          height: 0,
+          alignSelf: 'flex-start',
+          paddingHorizontal: 15,
+        }}>
+        <Text
+          variant="bodyLarge"
+          onLayout={onInputTextLayout}
+          style={{
+            color: theme.colors.background,
+            alignSelf: 'flex-start',
+          }}>
+          {inputValue}
+        </Text>
+      </View>
 
       <Portal>
         <ModalTemplate onDismiss={unFocus} isVisible={isFocused}>

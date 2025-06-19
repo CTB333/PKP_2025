@@ -27,9 +27,9 @@ const EditServiceWarningModal = ({
         <ModalHeader title="Warning" />
 
         <Text style={[STYLES.textCenter]} variant="titleSmall">
-          Making a modification to this service will cause all previously
-          accepted applications to require re-acceptance into their respective
-          events. Event organizers will be notified of your modifications and
+          Making a modification to this offer will cause all previously accepted
+          applications to require re-acceptance into their respective events.
+          Event organizers will be notified of your modifications and
           re-acceptance will be at their discretion. Applications that are fully
           paid will be exempt from this requirement.{' '}
           <Text variant="titleMedium" style={[STYLES.bold]}>
@@ -40,7 +40,7 @@ const EditServiceWarningModal = ({
         <Spacing vertical={10} />
 
         <Button
-          text="Update Service"
+          text="Update Offer"
           disabled={loading}
           loading={loading}
           onPress={onContinue}

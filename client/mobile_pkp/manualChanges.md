@@ -29,7 +29,7 @@
   - Added action
 - react-native-permissions
   - Added 'uses-permissions'
-    - Camera
+    <!-- react-native-image-picker does not need this permission - Camera -->
     - Location
     - Media & Photo Library
     - Notifications

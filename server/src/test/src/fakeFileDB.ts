@@ -32,7 +32,9 @@ import {
 } from "./helpers";
 import {
   FakeFileEventVendorPayment,
+  FakeFileStripeSetup,
   IFakeFileEvent,
+  IFakeFileNotification,
   IFakeFileReview,
   IFakeFileService,
   IFakeFileUser,
@@ -64,6 +66,13 @@ import ReviewModel, {
 } from "../../models/reviewModel";
 import EventValidation from "../../validation/eventValidation";
 import ServiceValidation from "../../validation/serviceValidation";
+import {
+  INotification,
+  NotificationAction,
+  NotificationType,
+} from "../../interfaces/notifications";
+import UniqueId from "../../utils/UniqueId";
+import { Price } from "../../models/priceModel";
 
 const DOCUMENTS: {
   users: IUser[];
@@ -87,6 +96,7 @@ const DATA: { file: JSONFileType } = {
     payments: [],
     payouts: [],
     reviews: [],
+    notifications: [],
   },
 };
 
@@ -118,7 +128,7 @@ const expectedJsonFile = (data: any) => {
     payouts: RULES.array,
     reviews: RULES.array,
   };
-  validatorThrowErrors(data, new Validator(data, rules));
+  validatorThrowErrors(new Validator(data, rules));
   return data as JSONFileType;
 };
 
@@ -170,7 +180,8 @@ const createUser = async (userModel: IFakeFileUser, password: string) => {
 
   const user = new User(userInterface);
 
-  await userConnectStripe(user);
+  if (userModel.stripeSetup !== FakeFileStripeSetup.None)
+    await userConnectStripe(user);
   await UserDB.createUser(user);
 
   return user;
@@ -455,6 +466,16 @@ const createEvent = async (
     dates,
     vendors: [],
     vendorAppOpenUntil: vendorAppOpenUntil.getTime(),
+    pricing: [
+      Price.createFeePrice(
+        eventModel.vendorCharge,
+        eventModel.vendorCharge !== 0
+      ),
+      Price.createDepositPrice(
+        eventModel.vendorDepositCharge,
+        eventModel.vendorDepositCharge !== 0
+      ),
+    ],
     vendorCharge: eventModel.vendorCharge,
     vendorDepositCharge: eventModel.vendorDepositCharge,
     vendorsMustPay: eventModel.vendorCharge !== 0,
@@ -537,6 +558,42 @@ const createReviews = async (reviewModels: IFakeFileReview[]) => {
   return createdReviews;
 };
 
+const createNotificiation = async (
+  notificationModel: IFakeFileNotification
+) => {
+  const user = DOCUMENTS.users.find(
+    (user) => user.userId === notificationModel.toUserId
+  );
+
+  if (!user) return undefined;
+
+  const notification: INotification = {
+    notificationId: UniqueId(),
+    type: notificationModel.type,
+    action: notificationModel.action,
+    title: notificationModel.title ?? faker.lorem.sentence(),
+    viewed: notificationModel.viewed ?? false,
+    createdOn: faker.date.recent({ days: 5 }).getTime(),
+  };
+
+  await UserDB.addNotification(user.userId, notification);
+
+  return notification;
+};
+
+const createNotifications = async (
+  notificationModels: IFakeFileNotification[]
+) => {
+  const notifications: INotification[] = [];
+
+  for await (let notifModel of notificationModels) {
+    const notif = await createNotificiation(notifModel);
+    notif && notifications.push(notif);
+  }
+
+  return notifications;
+};
+
 const createData = async () => {
   Log.blue(`Creating users ${DATA.file.users.length} ...`, false);
   const createdUsers = await createUsers(DATA.file.users);
@@ -564,6 +621,15 @@ const createData = async () => {
   Log.blue(`Created ${createdReviews.length} reviews`);
 
   DOCUMENTS.reviews = createdReviews;
+
+  Log.blue(
+    `Creating notifications ${DATA.file.notifications.length} ...`,
+    false
+  );
+  const createdNotifications = await createNotifications(
+    DATA.file.notifications
+  );
+  Log.blue(`Created ${createdNotifications.length} notifications`);
 
   // TODO add support for payouts
 };

@@ -104,11 +104,13 @@ const CreateEvent = ({navigation, route}: CreateEventScreenProps) => {
     createTestData,
   } = useCreateEvent({
     eventId,
-    navigate: eventId => {
+    navigate: navigationId => {
       imageRef.current?.closeSheet();
       closeEditEventWarning();
       closePaidEventWarning();
-      navigation.replace('EventManager', {eventId});
+      route.params?.eventId
+        ? navigation.goBack()
+        : navigation.replace('EventManager', {eventId: navigationId});
     },
   });
 
@@ -131,7 +133,7 @@ const CreateEvent = ({navigation, route}: CreateEventScreenProps) => {
     if (!user.payoutInfo.isValid && vendorsMustPay)
       return openPayoutSignUpModal();
 
-    if (vendorsMustPay) return openPaidEventWarning();
+    // if (vendorsMustPay) return openPaidEventWarning();
 
     submitCreate();
   };
@@ -201,7 +203,7 @@ const CreateEvent = ({navigation, route}: CreateEventScreenProps) => {
         />
         <Spacing vertical={10} />
 
-        {!eventId && vendorsMustPay && (
+        {vendorsMustPay && (
           <>
             <FormInput
               control={control}
@@ -223,16 +225,12 @@ const CreateEvent = ({navigation, route}: CreateEventScreenProps) => {
           </>
         )}
 
-        {!eventId && (
-          <>
-            <Switch
-              label="Vendors must pay fee to attend event"
-              active={vendorsMustPay}
-              onChange={toggleVendorMustPay}
-            />
-            <Spacing vertical={vendorsMustPayDeposit ? 10 : 15} />
-          </>
-        )}
+        <Switch
+          label="Vendors must pay fee to attend event"
+          active={vendorsMustPay}
+          onChange={toggleVendorMustPay}
+        />
+        <Spacing vertical={vendorsMustPayDeposit ? 10 : 15} />
 
         <FormInput
           control={control}
@@ -254,43 +252,37 @@ const CreateEvent = ({navigation, route}: CreateEventScreenProps) => {
           }
         />
 
-        {!eventId && (
-          <>
-            <Spacing vertical={10} />
-            <Switch
-              label="Vendors must pay deposit when sending an application"
-              active={vendorsMustPayDeposit}
-              onChange={toggleVendorMustPayDeposit}
-            />
-          </>
+        <Spacing vertical={10} />
+        {vendorsMustPay && (
+          <Switch
+            label="Vendors must pay deposit when sending an application"
+            active={vendorsMustPayDeposit}
+            onChange={toggleVendorMustPayDeposit}
+          />
         )}
 
         {vendorsMustPay && (
           <Spacing vertical={vendorAppOpenUntilCustom ? 15 : 10} />
         )}
 
-        {!eventId && (
+        {vendorAppOpenUntilCustom && (
           <>
-            {vendorAppOpenUntilCustom && (
-              <>
-                <DateInput
-                  type="datetime"
-                  label="Allow vendor applications until"
-                  value={vendorAppOpenUntil}
-                  setValue={setVendorAppOpenUntil}
-                />
-                <Spacing vertical={10} />
-              </>
-            )}
-
-            <Switch
-              label="Applications end on custom date"
-              active={vendorAppOpenUntilCustom}
-              onChange={toggleVendorAppOpenUntil}
+            <DateInput
+              type="datetime"
+              label="Allow vendor applications until"
+              value={vendorAppOpenUntil}
+              setValue={setVendorAppOpenUntil}
             />
-            <Spacing vertical={25} />
+            <Spacing vertical={10} />
           </>
         )}
+
+        <Switch
+          label="Applications end on custom date"
+          active={vendorAppOpenUntilCustom}
+          onChange={toggleVendorAppOpenUntil}
+        />
+        <Spacing vertical={25} />
       </>
 
       <>
@@ -338,12 +330,6 @@ const CreateEvent = ({navigation, route}: CreateEventScreenProps) => {
         />
         <Spacing vertical={250} />
       </>
-
-      <CreatePaidEventWarningModal
-        isVisible={showPaidEventWarning}
-        onDismiss={closePaidEventWarning}
-        onContinue={onContinueCreate}
-      />
 
       <UpdateEventWarningModal
         isVisible={showEditEventWarning}

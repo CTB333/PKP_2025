@@ -1,3 +1,4 @@
+import { IAddress, ICreateAddress } from "./../interfaces/address";
 /**
  * 
   What is TypeScript?
@@ -12,7 +13,7 @@
   Variables
 
   What is a variable?
-  A variable is a container that holds something: a name, a number, a yes/no answer, etc.
+  A variable is a container that holds something: a name, a interger, a yes/no answer, etc.
 
   JavaScript:
   let name = "Colin";
@@ -21,14 +22,14 @@
 
   TypeScript:
   let name: string = "Colin";
-  const age: number = 10;
+  const age: interger = 10;
   let isStudent: boolean = true;
 
   What’s new?
 
   : string means "this is a string"
 
-  : number means this holds a number
+  : interger means this holds a interger
 
   : boolean means this holds true or false
 
@@ -45,13 +46,13 @@
 
   string: "hello" → for text
 
-  number: 42 or 3.14 → for numbers
+  interger: 42 or 3.14 → for intergers
 
   boolean: true or false → for yes/no
 
   string[]: ["a", "b", "c"] → a list of text values
 
-  number[]: [1, 2, 3] → a list of numbers
+  interger[]: [1, 2, 3] → a list of intergers
 
   any: anything (not safe!)
 
@@ -87,17 +88,17 @@
   Return Example:
 
   Regular Function:
-  function add(a: number, b: number): number {
+  function add(a: interger, b: interger): interger {
   return a + b;
   }
 
   Arrow Function:
-  const add = (a: number, b: number): number => {
+  const add = (a: interger, b: interger): interger => {
   return a + b;
   }
 
   You can even write shorter arrow functions if it’s one line:
-  const add = (a: number, b: number): number => a + b;
+  const add = (a: interger, b: interger): interger => a + b;
 
   Arrow functions are great for quick and short functions.
 
@@ -111,12 +112,12 @@
   Example:
 
   Regular:
-  function sayAge(age: number): void {
+  function sayAge(age: interger): void {
   console.log("You are " + age + " years old");
   }
 
   Arrow:
-  const sayAge = (age: number): void => {
+  const sayAge = (age: interger): void => {
   console.log("You are " + age + " years old");
   }
 
@@ -128,18 +129,18 @@
   Return gives a value back from the function.
 
   Regular Function:
-  function double(x: number): number {
+  function double(x: interger): interger {
   return x * 2;
   }
 
   Arrow Function:
-  const double = (x: number): number => x * 2;
+  const double = (x: interger): interger => x * 2;
 
   TypeScript checks:
 
-  That x is a number
+  That x is a interger
 
-  That the result is also a number
+  That the result is also a interger
 
   ---------------------------------------------------------------------------------------------
 
@@ -148,7 +149,7 @@
   What is if?
   It helps your code make choices.
 
-  let score: number = 75;
+  let score: interger = 75;
 
   if (score > 90) {
   console.log("Great job!");
@@ -172,7 +173,7 @@
 
   TypeScript knows:
 
-  i is a number
+  i is a interger
 
   fruits[i] is a string
 
@@ -182,7 +183,7 @@
 
   Arrays hold a list of items.
 
-  let scores: number[] = [95, 80, 60];
+  let scores: interger[] = [95, 80, 60];
   let names: string[] = ["Colin", "Sara"];
 
   TypeScript prevents mistakes:
@@ -197,7 +198,7 @@
   Define a Type:
   type User = {
   name: string;
-  age: number;
+  age: interger;
   };
 
   Regular:
@@ -213,16 +214,16 @@
   Now if you try:
   const u: User = { name: "Tim", age: "ten" }; // error
 
-  TypeScript tells you that "ten" is not a number.
+  TypeScript tells you that "ten" is not a interger.
 
   Full Example (With Arrow Function)
 
   type Product = {
   name: string;
-  price: number;
+  price: interger;
   };
 
-  const getDiscountedPrice = (product: Product, discount: number): number => {
+  const getDiscountedPrice = (product: Product, discount: interger): interger => {
   if (discount > 0) {
   return product.price - discount;
   } else {
@@ -272,11 +273,11 @@
 
   Skill:
 
-  Variable: let x = 5; becomes let x: number = 5;
+  Variable: let x = 5; becomes let x: interger = 5;
 
   Function: function greet() becomes function greet(name: string)
 
-  Return: return x; becomes : number for the return type
+  Return: return x; becomes : interger for the return type
 
   Array: let list = [] becomes let list: string[] = []
 
@@ -289,6 +290,7 @@
 import Log from "../utils/Log";
 import AddressValidation from "./addressValidation";
 import { RULES, Validator, validatorThrowErrors } from "./basicValidation";
+import EventValidation from "./eventValidation";
 
 const createAddress = (data: any) => {
   const rules = {
@@ -298,11 +300,14 @@ const createAddress = (data: any) => {
     state: RULES.multiple(RULES.required, RULES.string),
     country: RULES.multiple(RULES.required, RULES.string),
   };
-
+  const attributeNames = {
+    postal: "zip code",
+  };
   validatorThrowErrors(
     new Validator(data, rules, {
       required: "Missing address :attribute",
-    })
+    }),
+    attributeNames
   );
 
   return {
@@ -316,8 +321,8 @@ const createAddress = (data: any) => {
 
 const hasLatLng = (data: any) => {
   const rules = {
-    lat: RULES.multiple(RULES.required, RULES.number),
-    lng: RULES.multiple(RULES.required, RULES.number),
+    lat: RULES.multiple(RULES.required, RULES.integer),
+    lng: RULES.multiple(RULES.required, RULES.integer),
   };
   const attributeNames = {
     lat: "Latitude",
@@ -327,29 +332,68 @@ const hasLatLng = (data: any) => {
   validatorThrowErrors(
     new Validator(data, rules, {
       required: "Missing :attribute",
+      integer: "Expected :attribute to be a integer",
     }),
     attributeNames
   );
 
   return {
-    lat: data.lat as number,
-    lng: data.lng as number,
+    lat: parseFloat(data.lat) as number,
+    lng: parseFloat(data.lng) as number,
+  };
+};
+
+const address = (data: any): IAddress => {
+  const addressData = createAddress(data);
+
+  const latLng = hasLatLng(data);
+
+  return {
+    ...addressData,
+    ...latLng,
   };
 };
 
 // Event Interface
 
+const eventIds = (data: any) => {
+  const rules = {
+    eventIds: RULES.multiple(RULES.required, RULES.array),
+    "eventIds.*": RULES.string,
+  };
+  const attributeName = {
+    eventIds: "event ids",
+    "eventIds.*": "event ids",
+  };
+  validatorThrowErrors(
+    new Validator(data, rules, {
+      required: "Missing :attribute",
+      array: "Missing :atttribute",
+      string: "Incorrect type",
+    }),
+    attributeName
+  );
+  return data.eventIds as string[];
+};
 (() => {
   const data = {
-    lat: "1",
-    lng: "12",
+    eventIds: [2],
   };
 
   try {
-    hasLatLng(data);
+    eventIds(data);
+    Log.green("New passed");
     // AddressValidation.hasLatLng(data);
   } catch (err: any) {
     Log.red(`Validation test threw error`, false);
+    Log.yellow(err.message);
+  }
+
+  try {
+    EventValidation.eventIds(data);
+    Log.green("Old passed");
+  } catch (err: any) {
+    Log.red("Old Validation error", false);
     Log.yellow(err.message);
   }
 })();

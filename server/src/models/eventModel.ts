@@ -12,6 +12,8 @@ import { IEnlistableService } from "../interfaces/enlistable";
 import ImageUtils from "../utils/ImageUtils";
 import { IEventDate } from "../interfaces/dates";
 import { IAddress } from "../interfaces/address";
+import { IPrice } from "../interfaces/price";
+import { Price } from "./priceModel";
 
 @modelOptions({ schemaOptions: { collection: "Events" } })
 export class Event implements IEvent {
@@ -42,6 +44,8 @@ export class Event implements IEvent {
   vendorCategories: string[];
   @prop({ type: Number, required: true })
   vendorAppOpenUntil: number;
+  @prop({ type: () => [Price], required: true, _id: false }, PropType.ARRAY)
+  pricing: IPrice[];
   @prop({ type: Number, required: true })
   vendorCharge: number;
   @prop({ type: Number, required: true })
@@ -66,6 +70,7 @@ export class Event implements IEvent {
     this.vendorDesc = props.vendorDesc;
     this.vendorCategories = props.vendorCategories;
     this.vendorAppOpenUntil = props.vendorAppOpenUntil;
+    this.pricing = props.pricing;
     this.vendorCharge = props.vendorCharge;
     this.vendorDepositCharge = props.vendorDepositCharge;
     this.vendorsMustPay = props.vendorsMustPay;

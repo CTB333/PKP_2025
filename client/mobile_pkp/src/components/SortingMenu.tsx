@@ -72,11 +72,11 @@ const SortingMenu = ({
           )}
         </Pressable>
       }>
-      {items.map(({title, onPress}) => {
-        const isSelected = title === selected;
+      {items.map(({title: itemTitle, onPress}) => {
+        const isSelected = itemTitle === selected;
         return (
           <Menu.Item
-            key={title}
+            key={itemTitle}
             style={[
               isSelected ? {backgroundColor: theme.colors.primary} : undefined,
             ]}
@@ -84,10 +84,10 @@ const SortingMenu = ({
               isSelected ? {color: theme.colors.background} : undefined,
             ]}
             onPress={() => {
-              onPress && onPress(title);
+              onPress && onPress(itemTitle);
               close();
             }}
-            title={title}
+            title={itemTitle}
           />
         );
       })}

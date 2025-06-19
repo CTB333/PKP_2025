@@ -59,7 +59,7 @@ const ServicesPage = ({navigation}: ServicesScreenProps) => {
         onPress: () => navigation.navigate('CreateService'),
       },
     ],
-    title: 'Services',
+    title: 'Offers',
     deps: [showing, notificationCount, navigation.isFocused()],
   });
 

@@ -8,7 +8,6 @@ import {
 import { Session } from "../interfaces/mongo";
 import { IPayment } from "../interfaces/payment";
 import { IServiceDatesDto } from "../interfaces/service";
-import Log from "../utils/Log";
 import AddressValidation from "./addressValidation";
 import ArrayValidation from "./arrayValidation";
 import { BoolValidation } from "./boolValidation";
@@ -86,7 +85,7 @@ const editEvent = (data: any) => {
     title: data.title as string,
     desc: data.desc as string,
     image: data.image as string,
-    imageCrop: data.imageCrop as string,
+    imageCrop: data.imageCrop as string | undefined,
     dates: data.dates as ICreateDate[],
     address,
     vendorDesc: data.vendorDesc as string,

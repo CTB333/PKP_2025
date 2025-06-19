@@ -1,5 +1,5 @@
 import React from 'react';
-import {ScrollView, View} from 'react-native';
+import {Pressable, ScrollView, View} from 'react-native';
 import STYLES from '../../styles';
 import CheckoutItem, {CheckoutItemProps} from '../CheckoutItem';
 import {Checkbox, Divider, Text, useTheme} from 'react-native-paper';
@@ -9,11 +9,12 @@ import {useUserStore} from '../../stores/useUserStore';
 import PaymentMethodCard from '../cards/PaymentMethodCard';
 import {ICardDetails} from '../../interfaces/payment';
 import {IAddress} from '../../interfaces/address';
-import {TouchableOpacity} from 'react-native-gesture-handler';
 import Input from '../inputs/Input';
 import AutoCompleteAddress from '../inputs/AutoCompleteAddress';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import Button, {ButtonType} from '../buttons/Button';
+import CONSTANTS from '../../constants/Constants';
+import CheckboxInput from '../inputs/CheckboxInput';
 
 export type CheckoutSheetState = {
   useNewCard: boolean;
@@ -74,17 +75,12 @@ const CheckoutSheet = ({
         <Divider />
         <Spacing vertical={15} />
 
-        <TouchableOpacity
-          activeOpacity={0.8}
+        <CheckboxInput
+          checked={useNewCard}
           onPress={toggleNewCard}
-          style={[STYLES.row, {alignItems: 'center'}]}>
-          <Checkbox.Android
-            status={useNewCard ? 'checked' : 'unchecked'}
-            color={theme.colors.primary}
-          />
-          <Spacing horizontal={5} />
-          <Text variant="titleMedium">Pay with a new card</Text>
-        </TouchableOpacity>
+          label="Pay with a new card"
+        />
+
         <Spacing vertical={useNewCard ? 10 : 15} />
 
         {useNewCard ? (

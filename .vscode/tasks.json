@@ -33,6 +33,11 @@
     },
     {
       "type": "shell",
+      "label": "Start Android UI",
+      "command": "cd /Users/ctb/Programming/PKP_2024/client/mobile_pkp && npm run android"
+    },
+    {
+      "type": "shell",
       "label": "Start Express Server",
       "command": "cd /Users/ctb/Programming/PKP_2024/server && npm run dev",
       "presentation": {
@@ -59,14 +64,29 @@
     },
     {
       "type": "shell",
-      "label": "Start Mobile UI",
+      "label": "Start Mobile UI (MAC)",
       "dependsOn": ["Start Mobile UI Server", "Start Iphone UI"],
       "problemMatcher": []
     },
     {
       "type": "shell",
-      "label": "Start Mobile Full-Stack",
-      "dependsOn": ["Start Backend (Server & Stripe)", "Start Mobile UI"],
+      "label": "Start Mobile UI (WINDOWS)",
+      "dependsOn": ["Start Mobile UI Server", "Start Android UI"],
+      "problemMatcher": []
+    },
+    {
+      "type": "shell",
+      "label": "Product App (MAC)",
+      "dependsOn": ["Start Backend (Server & Stripe)", "Start Mobile UI (MAC)"],
+      "problemMatcher": []
+    },
+    {
+      "type": "shell",
+      "label": "Product App (WINDOWS)",
+      "dependsOn": [
+        "Start Backend (Server & Stripe)",
+        "Start Mobile UI (WINDOWS)"
+      ],
       "problemMatcher": []
     },
     {

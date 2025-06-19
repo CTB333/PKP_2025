@@ -1,6 +1,7 @@
 import { ICreateDate, IEventDate } from "../interfaces/dates";
 import { IEvent } from "../interfaces/event";
 import Log from "../utils/Log";
+import { ArePricesTheSameParams } from "./types/eventServiceTypes";
 
 const eventIsOver = (event: IEvent) => {
   const today = new Date().getTime();
@@ -30,9 +31,17 @@ const areInputAndEventDatesTheSame = (
   return true;
 };
 
+const arePricesTheSame = (
+  newParams: ArePricesTheSameParams,
+  oldParams: ArePricesTheSameParams
+) => {
+  return Log.json(newParams) === Log.json(oldParams);
+};
+
 const EventServices = {
   eventIsOver,
   areInputAndEventDatesTheSame,
+  arePricesTheSame,
 };
 
 export default EventServices;

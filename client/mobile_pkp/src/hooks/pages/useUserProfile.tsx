@@ -1,16 +1,18 @@
 import React, {useRef, useState} from 'react';
 import useErrorSnackBar from '../snackbar/useErrorSnackBar';
 import useGetEvents from '../api/useGetEvents';
-import {ScrollView} from 'react-native-gesture-handler';
 import useGetReviews from '../api/useGetReviews';
 import useGetUser from '../api/useGetUser';
 import {useGetServices} from '../api/useGetServices';
+import {ScrollView} from 'react-native';
+import {UserProfileTabs} from '../../pages/UserFlow/UserProfile';
 
 type UseUserProfile = {
   userId: string;
+  activeTab: UserProfileTabs;
 };
 
-const useUserProfile = ({userId}: UseUserProfile) => {
+const useUserProfile = ({userId, activeTab}: UseUserProfile) => {
   const scrollRef = useRef<ScrollView>(null);
   const {user: profileUser, loading, error, clearErr} = useGetUser({userId});
   useErrorSnackBar({error, clear: clearErr});
@@ -39,9 +41,7 @@ const useUserProfile = ({userId}: UseUserProfile) => {
     getReviews,
   } = useGetReviews({subjectId: profileUser?.userId});
 
-  const [showing, setShowing] = useState<
-    'Events' | 'Services' | 'Past Events' | 'Past Services' | 'Reviews'
-  >('Events');
+  const [showing, setShowing] = useState<UserProfileTabs>(activeTab);
   const showingEvents = showing.toLowerCase().includes('events');
   const showingReviews = showing.toLowerCase().includes('reviews');
 

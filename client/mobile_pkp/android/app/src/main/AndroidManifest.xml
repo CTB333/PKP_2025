@@ -7,7 +7,8 @@
   <!--  -->
 
   <!-- MANUAL UPDATE: Added permission for react-native-permissions -->
-  <uses-permission android:name="android.permission.CAMERA" />
+  <!-- react-native-image-picker does not need this permission <uses-permission
+  android:name="android.permission.CAMERA" /> -->
 
   <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 

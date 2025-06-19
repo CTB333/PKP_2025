@@ -20,6 +20,7 @@ import {
 } from '../../interfaces/payout';
 import Select from '../../components/inputs/Select';
 import Switch from '../../components/inputs/Switch';
+import {capitalize} from '../../utils/toString';
 
 const AccountInfoPage = ({navigation, route}: AccountInfoScreenProps) => {
   useHeader({
@@ -62,6 +63,8 @@ const AccountInfoPage = ({navigation, route}: AccountInfoScreenProps) => {
     setInputRef,
     blurAll,
     onNext,
+
+    formatStripeEnums,
   } = useAccountInfo();
 
   const keyboardOpen = useKeyboardShown();
@@ -191,11 +194,11 @@ const AccountInfoPage = ({navigation, route}: AccountInfoScreenProps) => {
                     : type !== PayoutInfoBuisnessType.Individual,
                 ) // Filter individual option out if users original buisness type is not Indivdual
                 .map(type => ({
-                  label: type,
+                  label: formatStripeEnums(type),
                   value: type,
                 }))}
-              label="Posting as/for a"
-              value={buisnessType}
+              label="Operating as/for a"
+              value={formatStripeEnums(buisnessType)}
               setValue={v => setBuisnessType(v as PayoutInfoBuisnessType)}
             />
             <Spacing vertical={10} />
@@ -208,12 +211,12 @@ const AccountInfoPage = ({navigation, route}: AccountInfoScreenProps) => {
                   type.length === 0
                     ? {label: 'None', value: type}
                     : {
-                        label: type,
+                        label: formatStripeEnums(type),
                         value: type,
                       },
                 )}
                 label="Orginzation structure"
-                value={structure}
+                value={formatStripeEnums(structure)}
                 setValue={v => setStructure(v as PayoutInfoStructure | '')}
               />
               <Spacing vertical={10} />

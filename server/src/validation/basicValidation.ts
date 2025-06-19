@@ -8,7 +8,8 @@ export const RULES = {
   required: "required",
   present: "present",
   string: "string",
-  number: "number",
+  integer: "integer",
+  numeric: "numeric",
   url: "url", // Validate that an attribute has a valid URL format
   array: "array", // The field under validation must be a string.
 

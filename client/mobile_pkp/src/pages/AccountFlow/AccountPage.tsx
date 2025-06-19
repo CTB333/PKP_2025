@@ -24,7 +24,7 @@ const AccountPage = ({navigation}: AccountScreenProps) => {
   useHeader({
     pageName: PageNames.Account,
     leftIcons: [],
-    title: 'My Account',
+    title: 'My Account Nutz',
     rightIcons: [
       allAccountNotifications.length > 0
         ? {
