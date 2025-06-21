@@ -1,4 +1,5 @@
 import { IAddress } from "../../interfaces/address";
+import BuisnessLogic from "../../logic";
 import GeoLocation from "../../utils/GeoLocation";
 import TryCatch from "../../utils/TryCatch";
 import AddressValidation from "../../validation/addressValidation";
@@ -17,9 +18,7 @@ const addressFromLatLng = (
     async ({ session, abort }) =>
       await TryCatch(
         async () => {
-          const location = AddressValidation.hasLatLng(rawData);
-
-          const address = await GeoLocation.getAddressFromLatLng(location);
+          const address = await BuisnessLogic.Adresses.addressFromLatLng(rawData, session);
 
           onSuccess({ address });
         },
