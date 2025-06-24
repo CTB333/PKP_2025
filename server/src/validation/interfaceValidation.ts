@@ -377,12 +377,12 @@ const eventIds = (data: any) => {
     "eventIds.*": RULES.string,
   };
   const attributeName = {
-    eventIds: "event ids",
+    eventIds: "eventIds",
   };
   validatorThrowErrors(
     new Validator(data, rules, {
-      required: "Missing :attribute",
-      array: "Missing :atttribute",
+      required: "Missing argument: :attribute",
+      array: "Invalid argument type: :attribute",
     }),
     attributeName
   );
@@ -399,14 +399,20 @@ const getEventValidation = (data: any) => {
 
   if (data?.location) {
     const latlng = hasLatLng(data.location);
-    rules["location.radius"] = RULES.multiple();
+    rules["location.radius"] = RULES.multiple(RULES.numeric, RULES.required);
     location = {
       ...latlng,
       radius: data.location.radius as number,
     };
   }
 
-  validatorThrowErrors(new Validator(data, rules));
+  validatorThrowErrors(
+    new Validator(data, rules, {
+      required: "Missing argument: :attribute",
+      "numeric.location.radius": "Incorrect radius type",
+      boolean: "Invalid argument type: :attribute",
+    })
+  );
 
   return {
     all: data.all as boolean,
