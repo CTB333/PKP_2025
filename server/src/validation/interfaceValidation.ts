@@ -306,6 +306,7 @@ const createAddress = (data: any) => {
   validatorThrowErrors(
     new Validator(data, rules, {
       required: "Missing address :attribute",
+      string: "Expected :attribute to be a string",
     }),
     attributeNames
   );
@@ -375,6 +376,7 @@ const eventIds = (data: any) => {
   );
   return data.eventIds as string[];
 };
+
 (() => {
   const data = {
     eventIds: [2],
@@ -397,3 +399,12 @@ const eventIds = (data: any) => {
     Log.yellow(err.message);
   }
 })();
+
+const InterfaceValidation = {
+  Address: {
+    createAddress,
+    hasLatLng,
+  },
+};
+
+export default InterfaceValidation;

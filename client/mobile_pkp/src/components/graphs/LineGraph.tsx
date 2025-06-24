@@ -6,6 +6,7 @@ import {Surface, useTheme} from 'react-native-paper';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {GraphData} from './BarGraph';
 import toString from '../../utils/toString';
+import {useCommonGraphProps} from '../../hooks/components/useCommonGraphProps';
 
 type LineGraphProps = {
   data: GraphData[];
@@ -13,7 +14,7 @@ type LineGraphProps = {
 
 const LineGraph = ({data}: LineGraphProps) => {
   const theme = useTheme();
-  const {left, right} = useSafeAreaInsets();
+  const {dims, commonChartConfig} = useCommonGraphProps();
 
   return (
     <Surface style={{borderRadius: theme.roundness}} elevation={2}>
@@ -26,34 +27,18 @@ const LineGraph = ({data}: LineGraphProps) => {
             },
           ],
         }}
-        width={ScreenWidth - (left + right + 22 * 2)}
-        height={220}
+        width={dims.width}
+        height={dims.height}
         bezier
         yAxisLabel="$"
         yAxisSuffix=""
         yAxisInterval={25}
         // bezier
         chartConfig={{
-          backgroundColor: theme.colors.background,
-          backgroundGradientFrom: theme.colors.background,
-          backgroundGradientTo: theme.colors.background,
+          ...commonChartConfig,
 
-          fillShadowGradient: theme.colors.primary,
-          fillShadowGradientFrom: theme.colors.primary,
-          fillShadowGradientTo: theme.colors.primary,
-          fillShadowGradientOpacity: 1,
-          fillShadowGradientFromOpacity: 1,
-          fillShadowGradientToOpacity: 0.25,
-
-          barPercentage: 1,
           decimalPlaces: 0, // optional, defaults to 2dp
 
-          color: (opacity = 1) => theme.colors.secondary,
-          labelColor: (opacity = 1) => theme.colors.secondary,
-          style: {
-            // ...STYLES.border,
-          },
-          propsForBackgroundLines: {},
           propsForDots: {
             r: '6',
             strokeWidth: '2',
@@ -62,16 +47,10 @@ const LineGraph = ({data}: LineGraphProps) => {
         }}
         style={{
           ...STYLES.border,
-          // borderWidth: 2,
           borderRadius: theme.roundness,
         }}
-        // flatColor={true}
-        // horizontalLabelRotation={5}
-        // verticalLabelRotation={5}
         withInnerLines={false}
         fromZero
-        // showBarTops={true}
-        // showValuesOnTopOfBars={true}
       />
     </Surface>
   );

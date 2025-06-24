@@ -6,8 +6,13 @@ function removeDuplicates<T>(arr: T[], key: keyof T) {
   });
 }
 
+const uniqueArray = <T>(arr: T[]) => {
+  return [...new Set(arr)];
+};
+
 const ListUtils = {
   removeDuplicates,
+  uniqueArray,
 };
 
 export default ListUtils;

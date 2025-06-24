@@ -39,7 +39,7 @@ const createPayout = (rawData: any, onSuccess: OnSuccess, onError: OnError) =>
           });
 
           // TODO: Wait for the stripe payout created/succeded event
-          // to update the user and mark payments as collected
+          // to update the user's document and mark payments as collected
 
           // Here
           for (let paymentId of paymentIds) {

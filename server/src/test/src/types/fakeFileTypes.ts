@@ -63,7 +63,11 @@ export type IFakeFileService = {
 
 export type IFakeFilePayment = {};
 
-export type IFakeFilePayout = {};
+export type IFakeFilePayout = {
+  payoutId: string;
+  toUser: string;
+  forEventIds: string[];
+};
 
 export type IFakeFileReview = {
   reviewId: string;

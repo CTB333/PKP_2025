@@ -15,6 +15,9 @@ import GraphButtons from '../../components/graphs/GraphButtons';
 import FundTitle from '../../components/FundTitle';
 import {PageNames} from '../../navigation/PageNames';
 import PageScrollFAB from '../../components/buttons/PageScrollFAB';
+import {StackedBarGraph} from '../../components/graphs/StackedBarGraph';
+import {hexOpacity} from '../../utils/colors';
+import Log from '../../utils/log';
 
 const PayoutFundsPage = ({navigation, route}: PayoutFundsScreenProps) => {
   const theme = useTheme();
@@ -97,7 +100,19 @@ const PayoutFundsPage = ({navigation, route}: PayoutFundsScreenProps) => {
         <Spacing vertical={10} />
       </>
 
-      <BarGraph data={graphState.graphData} />
+      <StackedBarGraph
+        title="Funds"
+        dataUpdating={graphState.graphLoading}
+        barColors={[
+          hexOpacity(theme.colors.secondary, 0.5),
+          hexOpacity(theme.colors.primary, 1),
+        ]}
+        legend={['Collected', 'Available']}
+        labels={graphState.graphLabels}
+        data={graphState.graphData}
+      />
+      {/* <Text variant="bodyLarge">{Log.json(graphState.graphData)}</Text>
+      <Text variant="bodyLarge">{Log.json(graphState.graphLabels)}</Text> */}
       <Spacing vertical={10} />
       <GraphButtons
         onLeft={graphState.canSub ? graphState.subPage : undefined}

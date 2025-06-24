@@ -32,6 +32,7 @@ const usePayoutFundsPage = () => {
   // const [allPayments, setAllPayments] = useState<IPayment[]>([]);
   const [availablePayments, setAvailablePayments] = useState<IPayment[]>([]);
   const [pendingPayments, setPendingPayments] = useState<IPayment[]>([]);
+  const [collectedPayments, setCollectedPayments] = useState<IPayment[]>([]);
   const [balances, setBalances] = useState<{
     available: number;
     pending: number;
@@ -40,7 +41,9 @@ const usePayoutFundsPage = () => {
   const {post} = useFetch();
 
   const graphState = usePayoutFundsGraph({
-    allPayments: pendingPayments.concat(availablePayments),
+    allPayments: pendingPayments
+      .concat(availablePayments)
+      .concat(collectedPayments),
   });
 
   useEffect(() => {
@@ -60,6 +63,7 @@ const usePayoutFundsPage = () => {
     const response = await post<{
       availablePayments: IPayment[];
       pendingPayments: IPayment[];
+      collectedPayments: IPayment[];
       available: number;
       pending: number;
     }>('/payment/get/events', {eventIds: user.events, userId: user.userId});
@@ -68,6 +72,7 @@ const usePayoutFundsPage = () => {
     if (response.err || !response.data)
       return setError(response.err ?? `Internal service error`);
 
+    setCollectedPayments(response.data.collectedPayments);
     setAvailablePayments(response.data.availablePayments);
     setPendingPayments(response.data.pendingPayments);
     setBalances({
