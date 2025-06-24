@@ -443,6 +443,9 @@ const InterfaceValidation = {
     createAddress,
     hasLatLng,
   },
+  Event: {
+    getEventValidation,
+  },
 };
 
 export default InterfaceValidation;

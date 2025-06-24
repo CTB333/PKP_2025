@@ -270,4 +270,124 @@ describe("InterfaceValidation", () => {
       });
     });
   });
+
+  fdescribe("InterfaceValidation.Event.getEventValidation", () => {
+    const baseData = {
+      all: true,
+      eventIds: ["event1", "event2"],
+    };
+
+    it("should return valid data when all required fields are provided", () => {
+      const result = InterfaceValidation.Event.getEventValidation(baseData);
+      expect(result).toEqual({
+        all: true,
+        eventIds: ["event1", "event2"],
+        location: undefined,
+      });
+    });
+
+    describe("all", () => {
+      it("should pass with all set to true", () => {
+        const result = InterfaceValidation.Event.getEventValidation({
+          ...baseData,
+          all: true,
+        });
+        expect(result.all).toBe(true);
+      });
+
+      it("should throw if all is undefined", () => {
+        expect(() =>
+          InterfaceValidation.Event.getEventValidation({
+            ...baseData,
+            all: undefined,
+          })
+        ).toThrow("Missing argument: all");
+      });
+
+      it("should throw if all is null", () => {
+        expect(() =>
+          InterfaceValidation.Event.getEventValidation({
+            ...baseData,
+            all: null,
+          })
+        ).toThrow("Missing argument: all");
+      });
+
+      it("should throw if all is not a boolean", () => {
+        expect(() =>
+          InterfaceValidation.Event.getEventValidation({
+            ...baseData,
+            all: "yes",
+          })
+        ).toThrow("Missing argument: all");
+      });
+    });
+
+    describe("eventIds", () => {
+      it("should pass with valid eventIds array", () => {
+        const result = InterfaceValidation.Event.getEventValidation(baseData);
+        expect(result.eventIds).toEqual(["event1", "event2"]);
+      });
+
+      it("should throw if eventIds is undefined", () => {
+        expect(() =>
+          InterfaceValidation.Event.getEventValidation({
+            ...baseData,
+            eventIds: undefined,
+          })
+        ).toThrow("Missing argument: eventIds");
+      });
+
+      it("should throw if eventIds is null", () => {
+        expect(() =>
+          InterfaceValidation.Event.getEventValidation({
+            ...baseData,
+            eventIds: null,
+          })
+        ).toThrow("Missing argument: eventIds");
+      });
+
+      it("should throw if eventIds is not an array", () => {
+        expect(() =>
+          InterfaceValidation.Event.getEventValidation({
+            ...baseData,
+            eventIds: "not-an-array",
+          })
+        ).toThrow("Invalid argument type: eventIds");
+      });
+    });
+
+    describe("location", () => {
+      const latlng = { lat: 40, lng: -74 };
+      const radius = 15;
+
+      beforeEach(() => {
+        jest
+          .spyOn(InterfaceValidation.Address, "hasLatLng")
+          .mockImplementation(() => latlng);
+      });
+
+      it("should include location when valid location data is provided", () => {
+        const result = InterfaceValidation.Event.getEventValidation({
+          ...baseData,
+          location: { ...latlng, radius },
+        });
+
+        expect(result.location).toEqual({
+          lat: latlng.lat,
+          lng: latlng.lng,
+          radius,
+        });
+      });
+
+      it("should throw if location.radius is not a number", () => {
+        expect(() =>
+          InterfaceValidation.Event.getEventValidation({
+            ...baseData,
+            location: { ...latlng, radius: "not-a-number" },
+          })
+        ).toThrow("Incorrect radius type");
+      });
+    });
+  });
 });
