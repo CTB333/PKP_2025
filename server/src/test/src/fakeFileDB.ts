@@ -106,19 +106,20 @@ const PASSWORD = "Test";
 
 const expectedArgs = () => {
   const args = getArgs();
-  if (!args.fileName)
+  const fileNameArg = args["file-name"] || args["fileName"];
+  if (!fileNameArg)
     throw new Error(
-      `Incorrect arguments supplied:\nExpected: '--fileName <String>'\nRecieved: ${Log.json(
+      `Incorrect arguments supplied:\nExpected: '--file-name <String>'\nRecieved: ${Log.json(
         args
       )}`
     );
-  if (!(args.fileName as string).includes(".json"))
+  if (!(fileNameArg as string).includes(".json"))
     throw new Error(
       `Incorrect arguments supplied:\nExpected: json file\nRecieved: ${Log.json(
         args
       )}`
     );
-  return { fileName: args.fileName as string };
+  return { fileName: fileNameArg as string };
 };
 
 const expectedJsonFile = (data: any) => {

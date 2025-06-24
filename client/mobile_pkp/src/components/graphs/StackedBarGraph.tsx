@@ -110,6 +110,7 @@ export const StackedBarGraph = ({
               text,
               color: barColors[i],
             }))
+            .reverse()
             .concat([{text: 'Total', color: 'black'}])}
         />
       )}

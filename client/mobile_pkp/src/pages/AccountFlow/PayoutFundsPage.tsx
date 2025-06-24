@@ -45,7 +45,7 @@ const PayoutFundsPage = ({navigation, route}: PayoutFundsScreenProps) => {
 
   useHeader({
     pageName: PageNames.PayoutFunds,
-    title: 'Payout Funds',
+    title: 'My Funds',
     leftIcons: [
       {
         icon: 'arrow-left',
@@ -107,7 +107,7 @@ const PayoutFundsPage = ({navigation, route}: PayoutFundsScreenProps) => {
           hexOpacity(theme.colors.secondary, 0.5),
           hexOpacity(theme.colors.primary, 1),
         ]}
-        legend={['Collected', 'Available']}
+        legend={['Withdrawn', 'Available']}
         labels={graphState.graphLabels}
         data={graphState.graphData}
       />

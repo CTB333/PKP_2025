@@ -58,7 +58,7 @@ const AccountPage = ({navigation}: AccountScreenProps) => {
       <Spacing vertical={50} />
 
       <OutlinedCard
-        title="Change account info"
+        title="Account info"
         endIcon={'account'}
         onPress={toAccountInfo}
       />
@@ -69,22 +69,18 @@ const AccountPage = ({navigation}: AccountScreenProps) => {
         endIcon={'lock'}
       />
       <Spacing vertical={15} />
+      <OutlinedCard title="Funds" endIcon={'bank'} onPress={toPayoutFunds} />
+      <Spacing vertical={15} />
       <OutlinedCard
-        title="Payout Funds"
-        endIcon={'bank'}
-        onPress={toPayoutFunds}
+        onPress={toPastPayments}
+        title="Reciepts"
+        endIcon={'receipt'}
       />
       <Spacing vertical={15} />
       <OutlinedCard
         onPress={toPaymentMethods}
-        title="Change payment info"
+        title="Payment info"
         endIcon={'credit-card'}
-      />
-      <Spacing vertical={15} />
-      <OutlinedCard
-        onPress={toPastPayments}
-        title="View all payments"
-        endIcon={'receipt'}
       />
       <Spacing vertical={15} />
       <OutlinedCard
