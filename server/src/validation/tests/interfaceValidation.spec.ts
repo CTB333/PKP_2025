@@ -271,7 +271,7 @@ describe("InterfaceValidation", () => {
     });
   });
 
-  fdescribe("InterfaceValidation.Event.getEventValidation", () => {
+  describe("InterfaceValidation.Event.getEventValidation", () => {
     const baseData = {
       all: true,
       eventIds: ["event1", "event2"],
@@ -301,7 +301,7 @@ describe("InterfaceValidation", () => {
             ...baseData,
             all: undefined,
           })
-        ).toThrow("Missing argument: all");
+        ).toThrow(`Missing argument: all`);
       });
 
       it("should throw if all is null", () => {
@@ -319,7 +319,7 @@ describe("InterfaceValidation", () => {
             ...baseData,
             all: "yes",
           })
-        ).toThrow("Missing argument: all");
+        ).toThrow("Invalid argument type: all");
       });
     });
 
