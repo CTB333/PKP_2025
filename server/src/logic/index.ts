@@ -3,10 +3,12 @@
 
 import EventLogic from "./events";
 import UserLogic from "./users";
+import AdminLogic from "./admins";
 
 const BuisnessLogic = {
   Events: EventLogic,
   Users: UserLogic,
+  Admins: AdminLogic,
 };
 
 export default BuisnessLogic;

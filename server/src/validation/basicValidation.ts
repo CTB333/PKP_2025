@@ -8,6 +8,7 @@ export const RULES = {
   required: "required",
   present: "present",
   string: "string",
+  boolean: "boolean",
   integer: "integer",
   numeric: "numeric",
   url: "url", // Validate that an attribute has a valid URL format

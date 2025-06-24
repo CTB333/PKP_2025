@@ -1,5 +1,7 @@
+import { raw } from "body-parser";
 import AdminDB from "../../db/adminDb";
 import { IAdmin } from "../../interfaces/admin";
+import BuisnessLogic from "../../logic";
 import Log from "../../utils/Log";
 import TryCatch from "../../utils/TryCatch";
 import AdminValidation from "../../validation/adminValidation";
@@ -17,13 +19,7 @@ const getAdmins = async (
     async ({ session, abort }) =>
       await TryCatch(
         async () => {
-          const { all, adminIds } = AdminValidation.getAdmins(rawData);
-
-          const admins = (await AdminDB.findAll(session))
-            .map((admin) => admin.toAdmin())
-            .filter((admin) => (all ? true : adminIds.includes(admin.adminId)));
-
-          Log.purple(Log.json(admins));
+          const admins: IAdmin[] = await BuisnessLogic.Admins.getAdmins(rawData, session);
 
           onSuccess({
             admins,

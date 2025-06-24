@@ -357,6 +357,20 @@ const address = (data: any): IAddress => {
 
 // Event Interface
 
+const eventId = (data: any) => {
+  const rules = {
+    eventId: RULES.multiple(RULES.required, RULES.string),
+  };
+  validatorThrowErrors(
+    new Validator(data, rules, {
+      required: "Missing :attribute",
+    })
+  );
+  return {
+    eventId: data.eventId as string,
+  };
+};
+
 const eventIds = (data: any) => {
   const rules = {
     eventIds: RULES.multiple(RULES.required, RULES.array),
@@ -364,17 +378,41 @@ const eventIds = (data: any) => {
   };
   const attributeName = {
     eventIds: "event ids",
-    "eventIds.*": "event ids",
   };
   validatorThrowErrors(
     new Validator(data, rules, {
       required: "Missing :attribute",
       array: "Missing :atttribute",
-      string: "Incorrect type",
     }),
     attributeName
   );
   return data.eventIds as string[];
+};
+
+const getEventValidation = (data: any) => {
+  const rules: { [key: string]: string } = {
+    all: RULES.multiple(RULES.required, RULES.boolean),
+  };
+  const eventIdsData = eventIds(data);
+
+  let location = undefined;
+
+  if (data?.location) {
+    const latlng = hasLatLng(data.location);
+    rules["location.radius"] = RULES.multiple();
+    location = {
+      ...latlng,
+      radius: data.location.radius as number,
+    };
+  }
+
+  validatorThrowErrors(new Validator(data, rules));
+
+  return {
+    all: data.all as boolean,
+    eventIds: eventIdsData,
+    location,
+  };
 };
 
 (() => {
