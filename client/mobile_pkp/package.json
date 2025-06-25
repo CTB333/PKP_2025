@@ -3,15 +3,20 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "android": "adb reverse tcp:3051 tcp:3051 && react-native run-android",
-    "ios": "sleep 1 && react-native run-ios --simulator=\"iPhone 13\"",
+    "android": "run-script-os",
+    "android:debian": "react-native run-android && adb reverse tcp:3051 tcp:3051",
+    "android:win32": "timeout 2 ; npx react-native run-android ; adb reverse tcp:3051 tcp:3051",
+    "ios": "sleep 1 && npx react-native run-ios --simulator=\"iPhone 13\"",
     "lint": "eslint .",
-    "start": "react-native start --reset-cache",
+    "start": "npx react-native start --reset-cache",
     "test": "jest",
     "pod": "npm run pods",
     "pods": "cd ios && pod install && cd ..",
     "ios-clean": "cd ios && rm -r ./build && cd .. && npm run pod",
-    "pod-clean": "sudo rm -rf ~/Library/Caches/CocoaPods && sudo rm -rf ~/Library/Developer/Xcode/DerivedData/* && cd ios && sudo rm -rf build && sudo rm -rf Pods && pod deintegrate && pod setup && pod install && cd .."
+    "pod-clean": "sudo rm -rf ~/Library/Caches/CocoaPods && sudo rm -rf ~/Library/Developer/Xcode/DerivedData/* && cd ios && sudo rm -rf build && sudo rm -rf Pods && pod deintegrate && pod setup && pod install && cd ..",
+    "android-clean": "npx run-script-os",
+    "android-clean:linux:debian": "cd android && ./gradlew clean && cd ..",
+    "android-clean:win32": "cd android ; .\\gradlew clean ; cd .."
   },
   "dependencies": {
     "@gorhom/bottom-sheet": "^5.1.2",
@@ -96,6 +101,7 @@
     "patch-package": "^8.0.0",
     "prettier": "2.8.8",
     "react-test-renderer": "19.0.0",
+    "run-script-os": "^1.1.6",
     "txtgen": "^3.0.7",
     "typescript": "5.0.4"
   },
