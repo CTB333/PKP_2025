@@ -4,7 +4,7 @@
     {
       "type": "shell",
       "label": "Start Web UI",
-      "command": "cd /Users/ctb/Programming/PKP_2024/client/web && npm run start",
+      "command": "cd ./client/web && npm run start",
       "presentation": {
         "reveal": "always",
         "focus": true,
@@ -14,7 +14,17 @@
     {
       "type": "shell",
       "label": "Start Mobile UI Server",
-      "command": "cd /Users/ctb/Programming/PKP_2024/client/mobile_pkp && npm run start",
+      "command": "cd ./client/mobile_pkp && npm run start",
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "new"
+      }
+    },
+    {
+      "type": "shell",
+      "label": "Start Mobile UI Server (WINDOWS)",
+      "command": "cd ./client/mobile_pkp; npm run start",
       "presentation": {
         "reveal": "always",
         "focus": true,
@@ -24,7 +34,7 @@
     {
       "type": "shell",
       "label": "Start Iphone UI",
-      "command": "cd /Users/ctb/Programming/PKP_2024/client/mobile_pkp && npm run ios",
+      "command": "cd ./client/mobile_pkp && npm run ios",
       "presentation": {
         "reveal": "always",
         "focus": true,
@@ -34,12 +44,27 @@
     {
       "type": "shell",
       "label": "Start Android UI",
-      "command": "cd /Users/ctb/Programming/PKP_2024/client/mobile_pkp && npm run android"
+      "command": "cd ./client/mobile_pkp && npm run android"
+    },
+    {
+      "type": "shell",
+      "label": "Start Android UI (WINDOWS)",
+      "command": "cd ./client/mobile_pkp; npm run android-windows"
     },
     {
       "type": "shell",
       "label": "Start Express Server",
-      "command": "cd /Users/ctb/Programming/PKP_2024/server && npm run dev",
+      "command": "cd ./server && npm run dev",
+      "presentation": {
+        "reveal": "always",
+        "focus": false,
+        "panel": "new"
+      }
+    },
+    {
+      "type": "shell",
+      "label": "Start Express Server (WINDOWS)",
+      "command": "cd ./server; npm run dev",
       "presentation": {
         "reveal": "always",
         "focus": false,
@@ -49,7 +74,17 @@
     {
       "type": "shell",
       "label": "Listen for Stripe",
-      "command": "cd /Users/ctb/Programming/PKP_2024/server && npm run stripe",
+      "command": "cd ./server && npm run stripe",
+      "presentation": {
+        "reveal": "always",
+        "focus": false,
+        "panel": "new"
+      }
+    },
+    {
+      "type": "shell",
+      "label": "Listen for Stripe (WINDOWS)",
+      "command": "cd ./server; npm run stripe",
       "presentation": {
         "reveal": "always",
         "focus": false,
@@ -64,6 +99,15 @@
     },
     {
       "type": "shell",
+      "label": "Start Backend (Server & Stripe) (WINDOWS)",
+      "dependsOn": [
+        "Start Express Server (WINDOWS)",
+        "Listen for Stripe (WINDOWS)"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "type": "shell",
       "label": "Start Mobile UI (MAC)",
       "dependsOn": ["Start Mobile UI Server", "Start Iphone UI"],
       "problemMatcher": []
@@ -71,7 +115,10 @@
     {
       "type": "shell",
       "label": "Start Mobile UI (WINDOWS)",
-      "dependsOn": ["Start Mobile UI Server", "Start Android UI"],
+      "dependsOn": [
+        "Start Mobile UI Server (WINDOWS)",
+        "Start Android UI (WINDOWS)"
+      ],
       "problemMatcher": []
     },
     {
@@ -84,7 +131,7 @@
       "type": "shell",
       "label": "Product App (WINDOWS)",
       "dependsOn": [
-        "Start Backend (Server & Stripe)",
+        "Start Backend (Server & Stripe) (WINDOWS)",
         "Start Mobile UI (WINDOWS)"
       ],
       "problemMatcher": []
