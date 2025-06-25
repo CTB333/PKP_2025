@@ -7,7 +7,7 @@
     "build": "npx tsc",
     "start": "node dist/index.js",
     "test": "npx jest src/validation/tests/interfaceValidation.spec.ts",
-    "dev": "nodemon src/index.ts --ignore ./test/*",
+    "dev": "npx nodemon src/index.ts --ignore ./test/*",
     "client": "nodemon src/client.ts",
     "stripe": "stripe listen --forward-to localhost:3051/webhooks/stripe --skip-verify",
     "fake-data": "curl http://localhost:3051/test/data -o src/test/data/fake-data.json",
