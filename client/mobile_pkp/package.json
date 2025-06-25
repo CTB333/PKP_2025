@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "android": "adb reverse tcp:3051 tcp:3051 && react-native run-android",
+    "android-windows": "adb reverse tcp:3051 tcp:3051; react-native run-android",
     "ios": "sleep 1 && react-native run-ios --simulator=\"iPhone 13\"",
     "lint": "eslint .",
     "start": "react-native start --reset-cache",
