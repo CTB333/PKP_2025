@@ -5,6 +5,9 @@
       "type": "shell",
       "label": "Start Web UI",
       "command": "cd ./client/web && npm run start",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
       "presentation": {
         "reveal": "always",
         "focus": true,
@@ -15,6 +18,9 @@
       "type": "shell",
       "label": "Start Mobile UI Server",
       "command": "cd ./client/mobile_pkp && npm run start",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
       "presentation": {
         "reveal": "always",
         "focus": true,
@@ -25,6 +31,9 @@
       "type": "shell",
       "label": "Start Mobile UI Server (WINDOWS)",
       "command": "cd ./client/mobile_pkp; npm run start",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
       "presentation": {
         "reveal": "always",
         "focus": true,
@@ -35,6 +44,9 @@
       "type": "shell",
       "label": "Start Iphone UI",
       "command": "cd ./client/mobile_pkp && npm run ios",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
       "presentation": {
         "reveal": "always",
         "focus": true,
@@ -44,17 +56,36 @@
     {
       "type": "shell",
       "label": "Start Android UI",
-      "command": "cd ./client/mobile_pkp && npm run android"
+      "command": "cd ./client/mobile_pkp && npm run android",
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "new"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      }
     },
     {
       "type": "shell",
       "label": "Start Android UI (WINDOWS)",
-      "command": "cd ./client/mobile_pkp; npm run android-windows"
+      "command": "cd ./client/mobile_pkp; npm run android-windows",
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "new"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      }
     },
     {
       "type": "shell",
       "label": "Start Express Server",
       "command": "cd ./server && npm run dev",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
       "presentation": {
         "reveal": "always",
         "focus": false,
@@ -65,6 +96,9 @@
       "type": "shell",
       "label": "Start Express Server (WINDOWS)",
       "command": "cd ./server; npm run dev",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
       "presentation": {
         "reveal": "always",
         "focus": false,
@@ -75,6 +109,9 @@
       "type": "shell",
       "label": "Listen for Stripe",
       "command": "cd ./server && npm run stripe",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
       "presentation": {
         "reveal": "always",
         "focus": false,
@@ -85,6 +122,9 @@
       "type": "shell",
       "label": "Listen for Stripe (WINDOWS)",
       "command": "cd ./server; npm run stripe",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
       "presentation": {
         "reveal": "always",
         "focus": false,
