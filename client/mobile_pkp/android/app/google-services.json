@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "310191186118",
+    "project_id": "pkp-notifications",
+    "storage_bucket": "pkp-notifications.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:310191186118:android:250d4bca3c05bfc27b37c7",
+        "android_client_info": {
+          "package_name": "com.mobile_pkp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDWnpbRtUbz0DQI0BY9ByHVn2sDJn13eFY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
