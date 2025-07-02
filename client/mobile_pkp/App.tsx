@@ -5,6 +5,7 @@ import SocketProvider from './src/context/SocketProvider';
 
 import {LogBox} from 'react-native';
 import AllProviders from './src/context/AllProviders';
+import { useNotifications } from './src/utils/firebaseServices';
 
 const IGNORED_LOGS = [
   '[Reanimated] Tried to modify key `reduceMotion` of an object which has been already passed to a worklet. See',
@@ -30,6 +31,8 @@ if (__DEV__) {
 }
 
 const App = () => {
+  useNotifications();
+
   return (
     <SocketProvider>
       <AllProviders>

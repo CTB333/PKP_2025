@@ -2,6 +2,11 @@ apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
 
+
+
+apply plugin: 'com.android.application'
+
+
 /**
  * This is the configuration block to customize your React Native Android app.
  * By default you don't need to apply any configuration, just uncomment the lines you need.
@@ -107,10 +112,6 @@ android {
     }
 }
 
-plugins {
-  id 'com.android.application' version '7.3.0' apply false
-  id 'com.google.gms.google-services' version '4.4.2' apply false
-}
 
 dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
@@ -128,3 +129,6 @@ dependencies {
         implementation jscFlavor
     }
 }
+
+apply plugin: 'com.google.gms.google-services'
+
