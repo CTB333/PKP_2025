@@ -33,6 +33,7 @@ import { AdminType } from "./interfaces/admin";
 import Hash from "./utils/Hash";
 import ExpressAdminRoutes from "./routes/adminRoutes";
 import { createFakeData } from "./test/src/createData";
+import { ExpressNotificationRouter } from "./routes/notificationRoute";
 
 DotEnv.config();
 
@@ -88,6 +89,8 @@ app.use("/feedback", ExpressFeedbackRoutes);
 app.use("/waitlist", ExpressWaitlistRoutes);
 
 app.use("/admin", ExpressAdminRoutes);
+
+app.use("/notification", ExpressNotificationRouter);
 
 app.get("/test/data", async (req, res) => {
   try {
