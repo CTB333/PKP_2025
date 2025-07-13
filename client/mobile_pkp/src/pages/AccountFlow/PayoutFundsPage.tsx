@@ -111,8 +111,6 @@ const PayoutFundsPage = ({navigation, route}: PayoutFundsScreenProps) => {
         labels={graphState.graphLabels}
         data={graphState.graphData}
       />
-      {/* <Text variant="bodyLarge">{Log.json(graphState.graphData)}</Text>
-      <Text variant="bodyLarge">{Log.json(graphState.graphLabels)}</Text> */}
       <Spacing vertical={10} />
       <GraphButtons
         onLeft={graphState.canSub ? graphState.subPage : undefined}
@@ -122,7 +120,7 @@ const PayoutFundsPage = ({navigation, route}: PayoutFundsScreenProps) => {
       <Spacing vertical={10} />
 
       <OutlinedCard
-        title="View all payments"
+        title="Payments by Event"
         endIcon={'chevron-right'}
         onPress={toViewAllFunds}
       />
