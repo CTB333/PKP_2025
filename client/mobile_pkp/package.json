@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "android": "run-script-os",
-    "android:debian": "react-native run-android && adb reverse tcp:3051 tcp:3051",
-    "android:win32": "timeout 2 ; npx react-native run-android ; adb reverse tcp:3051 tcp:3051",
+    "android:macos": "npx react-native run-android && echo 'Adb and Android finished'",
+    "android:default": "npx react-native run-android; adb reverse tcp:3051 tcp:3051; echo 'Adb and Android finished'",
     "ios": "sleep 1 && npx react-native run-ios --simulator=\"iPhone 13\"",
     "lint": "eslint .",
     "start": "npx react-native start --reset-cache",
@@ -14,9 +14,13 @@
     "pods": "cd ios && pod install && cd ..",
     "ios-clean": "cd ios && rm -r ./build && cd .. && npm run pod",
     "pod-clean": "sudo rm -rf ~/Library/Caches/CocoaPods && sudo rm -rf ~/Library/Developer/Xcode/DerivedData/* && cd ios && sudo rm -rf build && sudo rm -rf Pods && pod deintegrate && pod setup && pod install && cd ..",
-    "android-clean": "npx run-script-os",
-    "android-clean:linux:debian": "cd android && ./gradlew clean && cd ..",
-    "android-clean:win32": "cd android ; .\\gradlew clean ; cd .."
+    "android-clean": "run-script-os",
+    "android-clean:macos": "cd android && ./gradlew clean && cd ..",
+    "android-clean:default": "cd android ; .\\gradlew clean ; cd ..",
+    "test-run": "run-script-os",
+    "test-run:macos": "echo 'This is running on a mac os'",
+    "test-run:win32": "echo 'This is running on a windows os'",
+    "test-run:default": "echo 'This is default run'"
   },
   "dependencies": {
     "@gorhom/bottom-sheet": "^5.1.2",
