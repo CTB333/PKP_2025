@@ -3,10 +3,9 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "android": "run-script-os",
-    "android:macos": "npx react-native run-android && echo 'Adb and Android finished'",
-    "android:default": "npx react-native run-android; adb reverse tcp:3051 tcp:3051; echo 'Adb and Android finished'",
-    "ios": "sleep 1 && npx react-native run-ios --simulator=\"iPhone 13\"",
+    "android": "npx react-native run-android",
+    "android-adb": "adb reverse tcp:3051 tcp:3051",
+    "ios": "npx react-native run-ios --simulator=\"iPhone 13\"",
     "lint": "eslint .",
     "start": "npx react-native start --reset-cache",
     "test": "jest",

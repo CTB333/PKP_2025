@@ -4,88 +4,127 @@
     {
       "type": "shell",
       "label": "Start Web UI",
-      "command": "cd /Users/ctb/Programming/PKP_2024/client/web && npm run start",
+      "command": "npm run start",
+      "options": {
+        "cwd": "${workspaceFolder}/client/web"
+      },
       "presentation": {
         "reveal": "always",
         "focus": true,
-        "panel": "new"
+        "panel": "new",
+        "close": true
       }
     },
     {
       "type": "shell",
       "label": "Start Mobile UI Server",
-      "command": "cd /Users/ctb/Programming/PKP_2024/client/mobile_pkp && npm run start",
+      "command": "npm run start",
+      "options": {
+        "cwd": "${workspaceFolder}/client/mobile_pkp"
+      },
       "presentation": {
         "reveal": "always",
-        "focus": true,
-        "panel": "new"
+        "focus": false,
+        "panel": "new",
+        "close": true
       }
     },
     {
       "type": "shell",
       "label": "Start Iphone UI",
-      "command": "cd /Users/ctb/Programming/PKP_2024/client/mobile_pkp && npm run ios",
+      "command": "npm run ios",
+      "options": {
+        "cwd": "${workspaceFolder}/client/mobile_pk"
+      },
       "presentation": {
         "reveal": "always",
         "focus": true,
-        "panel": "new"
+        "panel": "new",
+        "close": true
       }
     },
     {
       "type": "shell",
       "label": "Start Android UI",
-      "command": "cd /Users/ctb/Programming/PKP_2024/client/mobile_pkp && npm run android"
-    },
-    {
-      "type": "shell",
-      "label": "Start Express Server",
-      "command": "cd /Users/ctb/Programming/PKP_2024/server && npm run dev",
+      "command": "npm run android",
       "presentation": {
         "reveal": "always",
-        "focus": false,
-        "panel": "new"
+        "focus": true,
+        "panel": "new",
+        "close": true
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/client/mobile_pkp"
       }
     },
     {
       "type": "shell",
-      "label": "Listen for Stripe",
-      "command": "cd /Users/ctb/Programming/PKP_2024/server && npm run stripe",
+      "label": "Start Express Server",
+      "command": "npm run dev",
+      "options": {
+        "cwd": "${workspaceFolder}/server"
+      },
       "presentation": {
         "reveal": "always",
         "focus": false,
-        "panel": "new"
+        "panel": "new",
+        "close": true
+      }
+    },
+    {
+      "type": "shell",
+      "label": "Stripe Listener",
+      "command": "npm run stripe",
+      "options": {
+        "cwd": "${workspaceFolder}/server"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": false,
+        "panel": "new",
+        "close": true
       }
     },
     {
       "type": "shell",
       "label": "Start Backend (Server & Stripe)",
-      "dependsOn": ["Start Express Server", "Listen for Stripe"],
+      "dependsOn": ["Start Express Server", "Stripe Listener"],
       "problemMatcher": []
     },
     {
       "type": "shell",
-      "label": "Start Mobile UI (MAC)",
+      "label": "Start Mobile UI (Ios)",
       "dependsOn": ["Start Mobile UI Server", "Start Iphone UI"],
       "problemMatcher": []
     },
     {
       "type": "shell",
-      "label": "Start Mobile UI (WINDOWS)",
+      "label": "Start Mobile UI (Android)",
+      "command": "npm run android-adb",
+      "options": {
+        "cwd": "${workspaceFolder}/client/mobile_pkp"
+      },
+      "presentation": {
+        "reveal": "silent",
+        "focus": false,
+        "panel": "dedicated",
+        "close": true
+      },
       "dependsOn": ["Start Mobile UI Server", "Start Android UI"],
       "problemMatcher": []
     },
     {
       "type": "shell",
-      "label": "Product App (MAC)",
-      "dependsOn": ["Start Backend (Server & Stripe)", "Start Mobile UI (MAC)"],
+      "label": "Product App (Ios)",
+      "dependsOn": ["Start Backend (Server & Stripe)", "Start Mobile UI (Ios)"],
       "problemMatcher": []
     },
     {
       "type": "shell",
-      "label": "Product App (WINDOWS)",
+      "label": "Product App (Android)",
       "dependsOn": [
         "Start Backend (Server & Stripe)",
-        "Start Mobile UI (WINDOWS)"
+        "Start Mobile UI (Android)"
       ],
       "problemMatcher": []
     },
