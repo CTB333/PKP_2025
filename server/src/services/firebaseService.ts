@@ -1,6 +1,6 @@
 import { applicationDefault, cert, initializeApp } from "firebase-admin/app";
 import { getMessaging } from "firebase-admin/messaging";
-
+import { Message } from "firebase-admin/messaging";
 
 
 export const testFirebaseService = () => {
@@ -32,3 +32,22 @@ getMessaging().send(message)
     return error;
   });
 } ;
+
+
+export const initializeFirebase = () => {
+    initializeApp({
+        credential: applicationDefault(),
+    });
+    console.log("Firebase initialized");
+};
+
+export const sendOutsideNotificationToSingleDevice = async (message: Message) => {
+    try {
+        const response = await getMessaging().send(message);
+        console.log('Successfully sent message:', response);
+        return response;
+    } catch (error) {
+        console.error('Error sending message:', error);
+        throw error;
+    }
+}; 

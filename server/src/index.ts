@@ -104,6 +104,7 @@ app.get("/test/data", async (req, res) => {
 });
 
 app.get("/test", async (req, res) => {
+  console.log("Testing server");
   // try {
   //   const password = await Hash.encrypt("MacLeod3!!03");
   //   AdminDB.createAdmin({

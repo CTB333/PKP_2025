@@ -40,3 +40,4 @@ export type INotificationData = {
   userId?: string;
   reviewId?: string;
 };
+
