@@ -3,6 +3,62 @@
   "tasks": [
     {
       "type": "shell",
+      "label": "Install Server",
+      "command": "npm install",
+      "options": {
+        "cwd": "${workspaceFolder}/server"
+      },
+      "hide": true,
+      "presentation": {
+        "reveal": "silent",
+        "focus": false,
+        "panel": "shared",
+        "close": true
+      }
+    },
+    {
+      "type": "shell",
+      "label": "Install Mobile",
+      "command": "npm install",
+      "options": {
+        "cwd": "${workspaceFolder}/client/mobile_pkp"
+      },
+      "hide": true,
+      "presentation": {
+        "reveal": "silent",
+        "focus": false,
+        "panel": "shared",
+        "close": true
+      }
+    },
+    {
+      "type": "shell",
+      "label": "Install Web",
+      "command": "npm install",
+      "options": {
+        "cwd": "${workspaceFolder}/client/web"
+      },
+      "hide": true,
+      "presentation": {
+        "reveal": "silent",
+        "focus": false,
+        "panel": "shared",
+        "close": true
+      }
+    },
+    {
+      "type": "shell",
+      "label": "Install App",
+      "dependsOn": ["Install Server", "Install Mobile", "Install Web"],
+      "presentation": {
+        "reveal": "silent",
+        "focus": false,
+        "panel": "shared",
+        "close": true
+      }
+    },
+    {
+      "type": "shell",
       "label": "Start Web UI",
       "command": "npm run start",
       "options": {
@@ -32,7 +88,7 @@
     {
       "type": "shell",
       "label": "Start Iphone UI",
-      "command": "npm run ios",
+      "command": "npm run ios:sleep",
       "options": {
         "cwd": "${workspaceFolder}/client/mobile_pk"
       },
@@ -46,7 +102,7 @@
     {
       "type": "shell",
       "label": "Start Android UI",
-      "command": "npm run android",
+      "command": "npm run android:sleep",
       "presentation": {
         "reveal": "always",
         "focus": true,
@@ -100,16 +156,6 @@
     {
       "type": "shell",
       "label": "Start Mobile UI (Android)",
-      "command": "npm run android-adb",
-      "options": {
-        "cwd": "${workspaceFolder}/client/mobile_pkp"
-      },
-      "presentation": {
-        "reveal": "silent",
-        "focus": false,
-        "panel": "dedicated",
-        "close": true
-      },
       "dependsOn": ["Start Mobile UI Server", "Start Android UI"],
       "problemMatcher": []
     },
