@@ -59,6 +59,62 @@
     },
     {
       "type": "shell",
+      "label": "Fake Data 4",
+      "command": "npm run fake-file fake-file-4.json",
+      "options": {
+        "cwd": "${workspaceFolder}/server"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "new",
+        "close": true
+      }
+    },
+    {
+      "type": "shell",
+      "label": "Fake Data 3",
+      "command": "npm run fake-file fake-file-3.json",
+      "options": {
+        "cwd": "${workspaceFolder}/server"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "new",
+        "close": true
+      }
+    },
+    {
+      "type": "shell",
+      "label": "Fake Data 2",
+      "command": "npm run fake-file fake-file-2.json",
+      "options": {
+        "cwd": "${workspaceFolder}/server"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "new",
+        "close": true
+      }
+    },
+    {
+      "type": "shell",
+      "label": "Fake Data 1",
+      "command": "npm run fake-file fake-file-1.json",
+      "options": {
+        "cwd": "${workspaceFolder}/server"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "new",
+        "close": true
+      }
+    },
+    {
+      "type": "shell",
       "label": "Start Web UI",
       "command": "npm run start",
       "options": {
@@ -90,7 +146,7 @@
       "label": "Start Iphone UI",
       "command": "npm run ios:sleep",
       "options": {
-        "cwd": "${workspaceFolder}/client/mobile_pk"
+        "cwd": "${workspaceFolder}/client/mobile_pkp"
       },
       "presentation": {
         "reveal": "always",
