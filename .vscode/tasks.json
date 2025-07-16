@@ -4,7 +4,7 @@
     {
       "type": "shell",
       "label": "Install Server",
-      "command": "npm install",
+      "command": "npm install --legacy-peer-deps",
       "options": {
         "cwd": "${workspaceFolder}/server"
       },
@@ -19,7 +19,7 @@
     {
       "type": "shell",
       "label": "Install Mobile",
-      "command": "npm install",
+      "command": "npm install --legacy-peer-deps",
       "options": {
         "cwd": "${workspaceFolder}/client/mobile_pkp"
       },
@@ -34,7 +34,7 @@
     {
       "type": "shell",
       "label": "Install Web",
-      "command": "npm install",
+      "command": "npm install --legacy-peer-deps",
       "options": {
         "cwd": "${workspaceFolder}/client/web"
       },
