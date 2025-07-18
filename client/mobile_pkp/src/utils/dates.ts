@@ -1,3 +1,5 @@
+import {IEventDate} from '../interfaces/dates';
+
 export const ALLMONTHS = {
   jan: {
     value: 1,
@@ -198,4 +200,60 @@ export const setTo12HourTime = (
   newDate.setMilliseconds(0);
 
   return newDate;
+};
+
+export const isDateBetween = (
+  check: Omit<IEventDate, 'dateId'>,
+  other: Omit<IEventDate, 'dateId'>,
+) => check.start < other.end && check.end > other.start;
+
+export const getConflictingDates = (dates: IEventDate[]) => {
+  type IConflictDatesResult = IEventDate & {
+    hasOverlap: boolean;
+    conflicts: Set<string>;
+  };
+
+  const sorted = [...dates].sort((a, b) => a.start - b.start);
+
+  const result: Map<string, IConflictDatesResult> = new Map();
+  const active: IConflictDatesResult[] = [];
+
+  for (const current of sorted) {
+    while (active.length > 0 && active[0].end <= current.start) {
+      active.shift();
+    }
+
+    const hasOverlap = active.length > 0;
+
+    const newListing = {
+      ...current,
+      hasOverlap,
+      conflicts: new Set<string>(),
+    };
+
+    for (let currentActive of active) {
+      const overlapsCurrent = isDateBetween(current, currentActive);
+
+      if (overlapsCurrent) {
+        newListing.conflicts.add(currentActive.dateId);
+
+        const activeResult = result.get(currentActive.dateId);
+        if (activeResult) {
+          activeResult.conflicts.add(newListing.dateId);
+          activeResult.hasOverlap = true;
+        }
+      }
+    }
+
+    let i = active.length - 1;
+    while (i >= 0 && active[i].end > current.end) i--;
+    active.splice(i + 1, 0, newListing);
+
+    result.set(newListing.dateId, newListing);
+  }
+
+  return Array.from(result.values()).map(val => ({
+    ...val,
+    conflicts: Array.from(val.conflicts),
+  }));
 };

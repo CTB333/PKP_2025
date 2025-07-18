@@ -68,7 +68,7 @@
         "reveal": "always",
         "focus": true,
         "panel": "new",
-        "close": true
+        "close": false
       }
     },
     {
@@ -82,7 +82,7 @@
         "reveal": "always",
         "focus": true,
         "panel": "new",
-        "close": true
+        "close": false
       }
     },
     {
@@ -96,7 +96,7 @@
         "reveal": "always",
         "focus": true,
         "panel": "new",
-        "close": true
+        "close": false
       }
     },
     {
@@ -110,7 +110,7 @@
         "reveal": "always",
         "focus": true,
         "panel": "new",
-        "close": true
+        "close": false
       }
     },
     {

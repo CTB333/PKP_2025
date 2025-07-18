@@ -2,7 +2,7 @@
   "users": [
     {
       "userId": "UT-1",
-      "events": ["ET-1", "ET-2", "ET-3"],
+      "events": ["ET-1", "ET-2", "ET-3", "ET-3"],
       "services": [],
       "notifications": [],
       "payouts": []
@@ -22,31 +22,25 @@
       "dates": [
         {
           "dateId": "DT-1",
-          "adjustBy": -4
+          "adjustBy": -1
         },
         {
           "dateId": "DT-2",
-          "adjustBy": -3
+          "adjustBy": 0
         },
         {
           "dateId": "DT-3",
-          "adjustBy": -2
+          "adjustBy": 1
         },
         {
           "dateId": "DT-4",
-          "adjustBy": -1
+          "adjustBy": 2
         }
       ],
       "address": 1,
       "vendors": [
         {
           "serviceId": "ST-1",
-          "dates": ["DT-1", "DT-2", "DT-3", "DT-4"],
-          "status": "Accepted",
-          "payment": "Full"
-        },
-        {
-          "serviceId": "ST-2",
           "dates": ["DT-1", "DT-2", "DT-3", "DT-4"],
           "status": "Accepted",
           "payment": "Full"
@@ -66,25 +60,13 @@
         {
           "dateId": "DT-1",
           "adjustBy": 1
-        },
-        {
-          "dateId": "DT-2",
-          "adjustBy": 2
-        },
-        {
-          "dateId": "DT-3",
-          "adjustBy": 3
-        },
-        {
-          "dateId": "DT-4",
-          "adjustBy": 4
         }
       ],
       "address": 1,
       "vendors": [
         {
           "serviceId": "ST-1",
-          "dates": ["DT-1", "DT-2"],
+          "dates": ["DT-1"],
           "status": "Accepted",
           "payment": "Full"
         }
@@ -102,27 +84,22 @@
       "dates": [
         {
           "dateId": "DT-1",
-          "adjustBy": -1
+          "adjustBy": 5
         },
         {
           "dateId": "DT-2",
-          "adjustBy": 0
-        },
-        {
-          "dateId": "DT-3",
-          "adjustBy": 1
+          "adjustBy": 6
         }
       ],
       "address": 1,
       "vendors": [
         {
           "serviceId": "ST-1",
-          "dates": ["DT-1", "DT-2"],
-          "status": "Accepted",
-          "payment": "Full"
+          "dates": ["DT-1"],
+          "status": "Waiting"
         }
       ],
-      "vendorCharge": 25,
+      "vendorCharge": 30,
       "vendorDepositCharge": 10,
       "vendorAppOpenUntil": {
         "dateId": "DT-1",
@@ -135,11 +112,6 @@
       "serviceId": "ST-1",
       "organizerId": "UT-2",
       "events": ["ET-1", "ET-2", "ET-3"]
-    },
-    {
-      "serviceId": "ST-2",
-      "organizerId": "UT-2",
-      "events": ["ET-1"]
     }
   ],
   "payments": [],
