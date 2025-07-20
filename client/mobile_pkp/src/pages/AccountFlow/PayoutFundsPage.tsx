@@ -15,6 +15,9 @@ import GraphButtons from '../../components/graphs/GraphButtons';
 import FundTitle from '../../components/FundTitle';
 import {PageNames} from '../../navigation/PageNames';
 import PageScrollFAB from '../../components/buttons/PageScrollFAB';
+import {StackedBarGraph} from '../../components/graphs/StackedBarGraph';
+import {hexOpacity} from '../../utils/colors';
+import Log from '../../utils/log';
 
 const PayoutFundsPage = ({navigation, route}: PayoutFundsScreenProps) => {
   const theme = useTheme();
@@ -42,7 +45,7 @@ const PayoutFundsPage = ({navigation, route}: PayoutFundsScreenProps) => {
 
   useHeader({
     pageName: PageNames.PayoutFunds,
-    title: 'Payout Funds',
+    title: 'My Funds',
     leftIcons: [
       {
         icon: 'arrow-left',
@@ -97,7 +100,17 @@ const PayoutFundsPage = ({navigation, route}: PayoutFundsScreenProps) => {
         <Spacing vertical={10} />
       </>
 
-      <BarGraph data={graphState.graphData} />
+      <StackedBarGraph
+        title="Funds"
+        dataUpdating={graphState.graphLoading}
+        barColors={[
+          hexOpacity(theme.colors.secondary, 0.5),
+          hexOpacity(theme.colors.primary, 1),
+        ]}
+        legend={['Withdrawn', 'Available']}
+        labels={graphState.graphLabels}
+        data={graphState.graphData}
+      />
       <Spacing vertical={10} />
       <GraphButtons
         onLeft={graphState.canSub ? graphState.subPage : undefined}
@@ -107,7 +120,7 @@ const PayoutFundsPage = ({navigation, route}: PayoutFundsScreenProps) => {
       <Spacing vertical={10} />
 
       <OutlinedCard
-        title="View all payments"
+        title="Payments by Event"
         endIcon={'chevron-right'}
         onPress={toViewAllFunds}
       />

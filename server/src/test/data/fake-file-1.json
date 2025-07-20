@@ -110,5 +110,12 @@
   "payments": [],
   "payouts": [],
   "reviews": [],
-  "notifications": []
+  "notifications": [
+    {
+      "toUserId": "UT-4",
+      "type": "User",
+      "action": "PayoutSignUp",
+      "title": "Finish setting up your account by registering to accept payments"
+    }
+  ]
 }

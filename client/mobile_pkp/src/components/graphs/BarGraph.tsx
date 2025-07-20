@@ -4,6 +4,7 @@ import {BarChart} from 'react-native-chart-kit';
 import {Surface, useTheme} from 'react-native-paper';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import STYLES, {ScreenWidth} from '../../styles';
+import {useCommonGraphProps} from '../../hooks/components/useCommonGraphProps';
 
 export type GraphData = {
   label: string;
@@ -15,12 +16,15 @@ type BarGraphProps = {
 };
 
 const BarGraph = ({data}: BarGraphProps) => {
-  const [maxVal, setMaxVal] = useState(0);
   const theme = useTheme();
-  const {left, right} = useSafeAreaInsets();
+  const {dims, commonChartConfig} = useCommonGraphProps();
+
+  const [maxVal, setMaxVal] = useState(0);
+
   data.forEach(val => {
     if (val.value > maxVal) setMaxVal(val.value);
   });
+
   return (
     <Surface style={{borderRadius: theme.roundness}} elevation={2}>
       <BarChart
@@ -32,28 +36,15 @@ const BarGraph = ({data}: BarGraphProps) => {
             },
           ],
         }}
-        width={ScreenWidth - (left + right + 22 * 2)}
-        height={220}
+        width={dims.width}
+        height={dims.height}
         yAxisLabel="$"
         yAxisSuffix=""
         yAxisInterval={25}
         chartConfig={{
-          backgroundColor: theme.colors.background,
-          backgroundGradientFrom: theme.colors.background,
-          backgroundGradientTo: theme.colors.background,
+          ...commonChartConfig,
 
-          fillShadowGradient: theme.colors.primary,
-          fillShadowGradientFrom: theme.colors.primary,
-          fillShadowGradientTo: theme.colors.primary,
-          fillShadowGradientOpacity: 1,
-          fillShadowGradientFromOpacity: 1,
-          fillShadowGradientToOpacity: 0.25,
-
-          barPercentage: 1,
           decimalPlaces: maxVal >= 1000 ? 0 : 2,
-
-          color: (opacity = 1) => theme.colors.secondary,
-          labelColor: (opacity = 1) => theme.colors.secondary,
         }}
         style={{
           ...STYLES.border,

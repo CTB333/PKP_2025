@@ -2,6 +2,7 @@ import { MongoDoc, Session } from "../interfaces/mongo";
 import { IPayment, PaymentStatus } from "../interfaces/payment";
 import { Payment, PaymentModel } from "../models/paymentModel";
 import StripeService from "../services/stripeService";
+import { PaymentIntentMetaData } from "../services/types/stripeServiceTypes";
 import Log from "../utils/Log";
 import PaymentCalculator from "../utils/paymentCalculator";
 import UniqueId from "../utils/UniqueId";
@@ -110,6 +111,14 @@ const createPayment = async (
   const feeInfo = getFees(price);
   const { processingFee, applicationFee, total, originalPrice } = feeInfo;
 
+  const metaData: PaymentIntentMetaData = {
+    eventId,
+    paymentId,
+    serviceId,
+    type: paymentType,
+    userId: buyerId,
+  };
+
   const { paymentIntentId, clientSecret } =
     await StripeService.createPaymentIntent({
       customerId,
@@ -121,13 +130,7 @@ const createPayment = async (
         processing: processingFee,
         total: total,
       },
-      metaData: {
-        eventId,
-        paymentId,
-        serviceId,
-        type: paymentType,
-        userId: buyerId,
-      },
+      metaData,
     });
 
   const paymentModel: IPayment = {

@@ -16,7 +16,7 @@ import {PageNames} from '../../navigation/PageNames';
 const PastPaymentsPage = ({navigation}: PastPaymentsPageScreenProps) => {
   useHeader({
     pageName: PageNames.PastPayments,
-    title: `Past Payments`,
+    title: `My Reciepts`,
     leftIcons: [
       {
         icon: 'arrow-left',

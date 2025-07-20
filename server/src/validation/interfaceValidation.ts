@@ -306,6 +306,7 @@ const createAddress = (data: any) => {
   validatorThrowErrors(
     new Validator(data, rules, {
       required: "Missing address :attribute",
+      string: "Expected :attribute to be a string",
     }),
     attributeNames
   );
@@ -356,25 +357,70 @@ const address = (data: any): IAddress => {
 
 // Event Interface
 
+const eventId = (data: any) => {
+  const rules = {
+    eventId: RULES.multiple(RULES.required, RULES.string),
+  };
+  validatorThrowErrors(
+    new Validator(data, rules, {
+      required: "Missing :attribute",
+    })
+  );
+  return {
+    eventId: data.eventId as string,
+  };
+};
+
 const eventIds = (data: any) => {
   const rules = {
     eventIds: RULES.multiple(RULES.required, RULES.array),
     "eventIds.*": RULES.string,
   };
   const attributeName = {
-    eventIds: "event ids",
-    "eventIds.*": "event ids",
+    eventIds: "eventIds",
   };
   validatorThrowErrors(
     new Validator(data, rules, {
-      required: "Missing :attribute",
-      array: "Missing :atttribute",
-      string: "Incorrect type",
+      required: "Missing argument: :attribute",
+      array: "Invalid argument type: :attribute",
     }),
     attributeName
   );
   return data.eventIds as string[];
 };
+
+const getEventValidation = (data: any) => {
+  const rules: { [key: string]: string } = {
+    all: RULES.multiple(RULES.required, RULES.boolean),
+  };
+  const eventIdsData = eventIds(data);
+
+  let location = undefined;
+
+  if (data?.location) {
+    const latlng = hasLatLng(data.location);
+    rules["location.radius"] = RULES.multiple(RULES.numeric, RULES.required);
+    location = {
+      ...latlng,
+      radius: data.location.radius as number,
+    };
+  }
+
+  validatorThrowErrors(
+    new Validator(data, rules, {
+      required: "Missing argument: :attribute",
+      "numeric.location.radius": "Incorrect radius type",
+      boolean: "Invalid argument type: :attribute",
+    })
+  );
+
+  return {
+    all: data.all as boolean,
+    eventIds: eventIdsData,
+    location,
+  };
+};
+
 (() => {
   const data = {
     eventIds: [2],
@@ -397,3 +443,15 @@ const eventIds = (data: any) => {
     Log.yellow(err.message);
   }
 })();
+
+const InterfaceValidation = {
+  Address: {
+    createAddress,
+    hasLatLng,
+  },
+  Event: {
+    getEventValidation,
+  },
+};
+
+export default InterfaceValidation;

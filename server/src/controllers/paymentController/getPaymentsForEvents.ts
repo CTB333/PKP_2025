@@ -15,6 +15,7 @@ import { OnError } from "../types";
 type OnSuccess = (params: {
   availablePayments: IPayment[];
   pendingPayments: IPayment[];
+  collectedPayments: IPayment[];
   available: number;
   pending: number;
 }) => void;
@@ -50,7 +51,7 @@ const getPaymentsForEvents = (
                       ? true // Vendor was accepted and paid entrance fee
                       : false // Vendor was accepted but did not pay entrance
                     : true // No need for payment to be attatched to vendor
-                  : false //Vendor was not accepted into event
+                  : false // Vendor was not accepted into event
             );
             const fullyPaidVendorPaymentIds = [
               ...new Set(
@@ -90,12 +91,15 @@ const getPaymentsForEvents = (
               ? true
               : false
           ); // Payments from events that have NOT ended
+          const collectedPayments = payments.filter(
+            (payment) => payment.collected
+          );
 
           const availablePaymentsAmount = availablePayments
-            .map((payment) => payment.total)
+            .map((payment) => payment.price)
             .reduce((total, prev) => (total += prev), 0);
           const pendingPaymentsAmount = pendingPayments
-            .map((payment) => payment.total)
+            .map((payment) => payment.price)
             .reduce((total, prev) => (total += prev), 0);
 
           const totalBalance = balances.available + balances.pending;
@@ -118,7 +122,11 @@ const getPaymentsForEvents = (
               ? balances.pending
               : pendingPaymentsAmount;
 
-          Log.purple(`${available} - ${pending.toFixed(2)}`);
+          Log.purple(`Available to Payout - Waiting to Payout`, false);
+          Log.space(`${available} - ${pending.toFixed(2)}`);
+
+          Log.purple(`Stripe Available - Calculated Available`, false);
+          Log.log(`${balances.available} - ${availablePaymentsAmount}`);
 
           if (totalBalance !== totalPayments) {
             Log.red(
@@ -135,6 +143,7 @@ const getPaymentsForEvents = (
           onSuccess({
             availablePayments,
             pendingPayments,
+            collectedPayments,
             available: parseFloat(available.toFixed(2)),
             pending: parseFloat(pending.toFixed(2)),
           });

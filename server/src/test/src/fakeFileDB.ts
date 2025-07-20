@@ -35,6 +35,7 @@ import {
   FakeFileStripeSetup,
   IFakeFileEvent,
   IFakeFileNotification,
+  IFakeFilePayout,
   IFakeFileReview,
   IFakeFileService,
   IFakeFileUser,
@@ -64,8 +65,6 @@ import ReviewModel, {
   ReviewService,
   ReviewUser,
 } from "../../models/reviewModel";
-import EventValidation from "../../validation/eventValidation";
-import ServiceValidation from "../../validation/serviceValidation";
 import {
   INotification,
   NotificationAction,
@@ -73,6 +72,10 @@ import {
 } from "../../interfaces/notifications";
 import UniqueId from "../../utils/UniqueId";
 import { Price } from "../../models/priceModel";
+import Delay from "./helpers/delay";
+import ListUtils from "../../utils/ListUtils";
+import { Payout } from "../../models/payoutModel";
+import { exit } from "process";
 
 const DOCUMENTS: {
   users: IUser[];
@@ -104,19 +107,20 @@ const PASSWORD = "Test";
 
 const expectedArgs = () => {
   const args = getArgs();
-  if (!args.fileName)
+  const fileNameArg = args["file-name"] || args["fileName"] || args["_"][0];
+  if (!fileNameArg)
     throw new Error(
-      `Incorrect arguments supplied:\nExpected: '--fileName <String>'\nRecieved: ${Log.json(
+      `Incorrect arguments supplied:\nExpected: '--file-name <String>'\nRecieved: ${Log.json(
         args
       )}`
     );
-  if (!(args.fileName as string).includes(".json"))
+  if (!(fileNameArg as string).includes(".json"))
     throw new Error(
       `Incorrect arguments supplied:\nExpected: json file\nRecieved: ${Log.json(
         args
       )}`
     );
-  return { fileName: args.fileName as string };
+  return { fileName: fileNameArg as string };
 };
 
 const expectedJsonFile = (data: any) => {
@@ -333,6 +337,8 @@ const createEventVendors = async (
           paymentMethod.paymentMethodId
         );
 
+        await Delay.milliseconds(500); // To give time for the stripe webhook event to access the DB w/o race conditions
+
         depositId = payment.paymentId;
         payments.push(payment.payment);
 
@@ -372,6 +378,8 @@ const createEventVendors = async (
           paymentMethod.paymentMethodId
         );
 
+        await Delay.milliseconds(500); // To give time for the stripe webhook event to access the DB w/o race conditions
+
         paymentId = payment.paymentId;
         payments.push(payment.payment);
 
@@ -401,7 +409,8 @@ const createEventVendors = async (
     };
 
     vendors.push(vendor);
-    Log.log(``);
+
+    Delay.milliseconds(500); // To give time for the stripe webhook event to access the DB w/o race conditions
   }
 
   return [vendors, payments];
@@ -464,7 +473,18 @@ const createEvent = async (
     organizerId: eventModel.organizerId,
     address: addresses[eventModel.address],
     dates,
-    vendors: [],
+    vendors: eventModel.vendors.map((vendor) => ({
+      type: EnlistableType.ServiceApplication,
+      applicantId:
+        DOCUMENTS.services.find(
+          (service) => service.serviceId === vendor.serviceId
+        )?.organizerId ?? "",
+      dates: vendor.dates,
+      serviceId: vendor.serviceId,
+      status: vendor.status,
+      depositId: "",
+      paymentId: "",
+    })),
     vendorAppOpenUntil: vendorAppOpenUntil.getTime(),
     pricing: [
       Price.createFeePrice(
@@ -483,15 +503,16 @@ const createEvent = async (
     lastUpdated: new Date().getTime(),
   };
 
+  const event = new Event(eventInterface);
+  await EventModel.create(event);
+
   const [vendors, payments] = await createEventVendors(
     eventModel,
     eventInterface
   );
-  eventInterface.vendors = vendors;
+  event.vendors = vendors;
 
-  const event = new Event(eventInterface);
-
-  await EventModel.create(event);
+  await EventModel.updateOne({ eventId: event.eventId }, event);
 
   return [event, payments];
 };
@@ -594,6 +615,80 @@ const createNotifications = async (
   return notifications;
 };
 
+const createPayout = async (payoutModel: IFakeFilePayout) => {
+  const toUserIndex = DOCUMENTS.users.findIndex(
+    (user) => user.userId === payoutModel.toUser
+  );
+
+  if (toUserIndex === -1)
+    throw new Error(
+      `Could not find user from payout model: ${payoutModel.toUser}`
+    );
+
+  const toUser = DOCUMENTS.users[toUserIndex];
+
+  const forEvents = DOCUMENTS.events.filter((event) =>
+    payoutModel.forEventIds.includes(event.eventId)
+  );
+
+  const allEventPaymentIds = ListUtils.uniqueArray(
+    forEvents
+      .flatMap((event) =>
+        event.vendors.flatMap((eventVendor) => [
+          eventVendor.depositId,
+          eventVendor.paymentId,
+        ])
+      )
+      .filter((id) => id !== undefined)
+  );
+  const allEventPayments = DOCUMENTS.payments.filter((payment) =>
+    allEventPaymentIds.includes(payment.paymentId)
+  );
+
+  const payoutAmount = allEventPayments.reduce(
+    (prevVal, item) => prevVal + item.price,
+    0
+  );
+
+  const payoutId = await StripeService.createPayout({
+    connectId: toUser.payoutInfo.connectId,
+    payoutAmount,
+  });
+
+  await Promise.all(
+    allEventPayments.map(
+      async (payment) =>
+        await PaymentDB.paymentCollected(payment.paymentId, payoutId)
+    )
+  );
+
+  const payout = new Payout({
+    amount: payoutAmount,
+    payoutId,
+    bankAccount: toUser.bankAccount,
+    createdOn: new Date().getTime(),
+    userId: toUser.userId,
+    paymentIds: allEventPaymentIds,
+  });
+  const newUser = await UserDB.addPayout(toUser.userId, payout);
+
+  DOCUMENTS.users[toUserIndex] = newUser.toUser();
+
+  return payout;
+};
+
+const createPayouts = async (payoutModels: IFakeFilePayout[]) => {
+  const payouts: IPayout[] = [];
+
+  for await (let payoutModel of payoutModels) {
+    const payout = await createPayout(payoutModel);
+
+    payouts.push(payout);
+  }
+
+  return payouts;
+};
+
 const createData = async () => {
   Log.blue(`Creating users ${DATA.file.users.length} ...`, false);
   const createdUsers = await createUsers(DATA.file.users);
@@ -631,7 +726,9 @@ const createData = async () => {
   );
   Log.blue(`Created ${createdNotifications.length} notifications`);
 
-  // TODO add support for payouts
+  Log.blue(`Creating payouts ${DATA.file.payouts.length}...`);
+  const createdPayouts = await createPayouts(DATA.file.payouts);
+  Log.blue(`Created ${createdPayouts.length} payouts`);
 };
 
 const runner = () =>
@@ -642,6 +739,9 @@ const runner = () =>
       await dropDB();
 
       const args = expectedArgs();
+
+      Log.blue(`Running file: ${args.fileName}`);
+
       const jsonData = expectedJsonFile(
         getJsonFile(createPaths(ROOT_DIR, "src/test/data", args.fileName))
       );
@@ -656,6 +756,12 @@ const runner = () =>
     }
   );
 
-runner().then(() => {
-  Log.green(`Runner Completed`);
-});
+runner()
+  .then(() => {
+    Log.green(`Runner Completed`);
+    exit();
+  })
+  .catch((err) => {
+    Log.red(`Runner completed with error:`, false);
+    Log.log(err);
+  });

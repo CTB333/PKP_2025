@@ -17,6 +17,9 @@ const paymentIntentSuccess = async (paymentIntent: Stripe.PaymentIntent) =>
         async () => {
           const metaData = paymentIntent.metadata as PaymentIntentMetaData;
 
+          Log.green(`Payment Intent Success:`, false);
+          Log.space(Log.json(paymentIntent));
+
           await PaymentDB.updatePaymentStatus(
             metaData.paymentId,
             PaymentStatus.Paid,
@@ -51,7 +54,7 @@ const paymentIntentSuccess = async (paymentIntent: Stripe.PaymentIntent) =>
 
           setTimeout(() => {
             ServerEmitter.emitRefundPayment(metaData); // Refund payment as charge has completed at this point
-          }, 750);
+          }, 250);
         }
       )
   );
