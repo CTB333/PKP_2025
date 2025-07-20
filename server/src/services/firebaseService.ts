@@ -1,12 +1,11 @@
-import { applicationDefault, cert, initializeApp } from "firebase-admin/app";
+import { applicationDefault, cert, initializeApp, ServiceAccount } from "firebase-admin/app";
 import { getMessaging } from "firebase-admin/messaging";
-import { Message } from "firebase-admin/messaging";
+import {Message} from "firebase-admin/messaging";
+import serviceAccountJson from "../../../.secrets/serviceAccountKey.json";
 
+const serviceAccount = serviceAccountJson as ServiceAccount;
 
 export const testFirebaseService = () => {
-    initializeApp({
-     credential: applicationDefault(),
-});
 
 // This registration token comes from the client FCM SDKs.
 const registrationToken = 'ehlTny-STaCqlBVnL6JJ2h:APA91bGIbeqxbvXU1PggTbjMurp8ZIJeXDIAVr_swEd9W4DWaHU4QlBuZABMMltQ6PLnFcHjmoGzKtLBpvt_tuIRW88jaLzP4djNzrZc3jWeSLF2rXwK6lA';
@@ -22,12 +21,12 @@ const message = {
 // Send a message to the device corresponding to the provided
 // registration token.
 getMessaging().send(message)
-  .then((response) => {
+  .then((response: any) => {
     // Response is a message ID string.
     console.log('Successfully sent message:', response);
     return response;
   })
-  .catch((error) => {
+  .catch((error: any) => {
     console.log('Error sending message:', error);
     return error;
   });
@@ -36,8 +35,7 @@ getMessaging().send(message)
 
 export const initializeFirebase = () => {
     initializeApp({
-        credential: applicationDefault(),
-    });
+credential: cert(serviceAccount),    });
     console.log("Firebase initialized");
 };
 

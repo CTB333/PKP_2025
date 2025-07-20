@@ -34,12 +34,14 @@ import Hash from "./utils/Hash";
 import ExpressAdminRoutes from "./routes/adminRoutes";
 import { createFakeData } from "./test/src/createData";
 import { ExpressNotificationRouter } from "./routes/notificationRoute";
+import { initializeFirebase } from "./services/firebaseService";
 
 DotEnv.config();
 
 const app = Express();
 const server = createServer(app);
 const port = process.env.PORT;
+initializeFirebase();
 const io = new Server(server, {
   cors: {
     // origin: [
