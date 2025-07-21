@@ -75,6 +75,7 @@ import { Price } from "../../models/priceModel";
 import Delay from "./helpers/delay";
 import ListUtils from "../../utils/ListUtils";
 import { Payout } from "../../models/payoutModel";
+import { exit } from "process";
 
 const DOCUMENTS: {
   users: IUser[];
@@ -106,7 +107,7 @@ const PASSWORD = "Test";
 
 const expectedArgs = () => {
   const args = getArgs();
-  const fileNameArg = args["file-name"] || args["fileName"];
+  const fileNameArg = args["file-name"] || args["fileName"] || args["_"][0];
   if (!fileNameArg)
     throw new Error(
       `Incorrect arguments supplied:\nExpected: '--file-name <String>'\nRecieved: ${Log.json(
@@ -738,6 +739,9 @@ const runner = () =>
       await dropDB();
 
       const args = expectedArgs();
+
+      Log.blue(`Running file: ${args.fileName}`);
+
       const jsonData = expectedJsonFile(
         getJsonFile(createPaths(ROOT_DIR, "src/test/data", args.fileName))
       );
@@ -752,6 +756,12 @@ const runner = () =>
     }
   );
 
-runner().then(() => {
-  Log.green(`Runner Completed`);
-});
+runner()
+  .then(() => {
+    Log.green(`Runner Completed`);
+    exit();
+  })
+  .catch((err) => {
+    Log.red(`Runner completed with error:`, false);
+    Log.log(err);
+  });

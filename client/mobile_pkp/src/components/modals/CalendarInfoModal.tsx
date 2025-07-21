@@ -77,16 +77,7 @@ const CalendarInfoModal = ({isVisible, onDismiss}: CalendarInfoModalProps) => {
             bgColor: hexOpacity(COLORS.primary, 0.75),
             color: theme.colors.background,
           }}
-          regularText="Your service has been accepted into an event"
-        />
-        <Spacing vertical={15} />
-        <CalendarInfoRow
-          circleProps={{
-            date: today,
-            bgColor: hexOpacity(COLORS.secondary, 0.75),
-            color: theme.colors.background,
-          }}
-          regularText="Your service has applied to an event"
+          regularText="Your service has been accepted into an event on this day"
         />
         <Spacing vertical={15} />
         <CalendarInfoRow
@@ -95,7 +86,25 @@ const CalendarInfoModal = ({isVisible, onDismiss}: CalendarInfoModalProps) => {
             bgColor: hexOpacity(COLORS.tertiary, 0.75),
             color: theme.colors.background,
           }}
-          regularText="Possible confilict between multiple events"
+          regularText="There's a confilict between applied events on this day"
+        />
+        <Spacing vertical={15} />
+        <CalendarInfoRow
+          circleProps={{
+            date: today,
+            bgColor: hexOpacity(COLORS.secondary, 0.75),
+            color: theme.colors.background,
+          }}
+          regularText="Your service has applied to an event on this day"
+        />
+        <Spacing vertical={15} />
+        <CalendarInfoRow
+          circleProps={{
+            date: today,
+            bgColor: hexOpacity(COLORS.secondary, 0.45),
+            color: theme.colors.background,
+          }}
+          regularText="This day has passed"
         />
       </ModalTemplate>
     </Portal>

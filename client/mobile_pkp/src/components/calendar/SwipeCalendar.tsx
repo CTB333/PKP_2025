@@ -8,6 +8,7 @@ import SwipeCalendarProvider, {
 } from './SwipeCalendarProvider';
 import SwipeCalendarDay from './SwipeCalendarDay';
 import SwipeCalendarHeader from './SwipeCalendarHeader';
+import {useTheme} from 'react-native-paper';
 
 type SwipeCalendarProps = {
   markedDates: SwipeCalendarDate[];
@@ -20,9 +21,12 @@ const SwipeCalendar = ({
   onHighlightPress = () => {},
   onInfoPress = () => {},
 }: SwipeCalendarProps) => {
+  const theme = useTheme();
+
   const calendarRef = useRef<CalendarImperativeApi>(null);
   const monthAnimCallbackNode = useSharedValue(0);
 
+  const [today] = useState(new Date());
   const [currentDate, setCurrentDate] = useState(new Date());
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
 
@@ -48,7 +52,14 @@ const SwipeCalendar = ({
       onInfoPress={onInfoPress}>
       <Calendar
         pageInterval="month"
-        theme={{todayIndicatorDotColor: 'blue', inactiveOpacity: 0.5}}
+        theme={{
+          todayIndicatorDotColor: 'black',
+
+          // todayIsAMarkedDate
+          // ? 'black'
+          // : theme.colors.primary,
+          inactiveOpacity: 0.5,
+        }}
         ref={calendarRef}
         currentDate={currentDate}
         onDateSelect={onDateSelect}

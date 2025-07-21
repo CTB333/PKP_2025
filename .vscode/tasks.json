@@ -3,138 +3,183 @@
   "tasks": [
     {
       "type": "shell",
-      "label": "Start Web UI",
-      "command": "cd ./client/web && npm run start",
+      "label": "Install Server",
+      "command": "npm install --legacy-peer-deps",
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${workspaceFolder}/server"
+      },
+      "hide": true,
+      "presentation": {
+        "reveal": "silent",
+        "focus": false,
+        "panel": "shared",
+        "close": true
+      }
+    },
+    {
+      "type": "shell",
+      "label": "Install Mobile",
+      "command": "npm install --legacy-peer-deps",
+      "options": {
+        "cwd": "${workspaceFolder}/client/mobile_pkp"
+      },
+      "hide": true,
+      "presentation": {
+        "reveal": "silent",
+        "focus": false,
+        "panel": "shared",
+        "close": true
+      }
+    },
+    {
+      "type": "shell",
+      "label": "Install Web",
+      "command": "npm install --legacy-peer-deps",
+      "options": {
+        "cwd": "${workspaceFolder}/client/web"
+      },
+      "hide": true,
+      "presentation": {
+        "reveal": "silent",
+        "focus": false,
+        "panel": "shared",
+        "close": true
+      }
+    },
+    {
+      "type": "shell",
+      "label": "Install App",
+      "dependsOn": ["Install Server", "Install Mobile", "Install Web"],
+      "presentation": {
+        "reveal": "silent",
+        "focus": false,
+        "panel": "shared",
+        "close": true
+      }
+    },
+    {
+      "type": "shell",
+      "label": "Fake Data 4",
+      "command": "npm run fake-file fake-file-4.json",
+      "options": {
+        "cwd": "${workspaceFolder}/server"
       },
       "presentation": {
         "reveal": "always",
         "focus": true,
-        "panel": "new"
+        "panel": "new",
+        "close": false
+      }
+    },
+    {
+      "type": "shell",
+      "label": "Fake Data 3",
+      "command": "npm run fake-file fake-file-3.json",
+      "options": {
+        "cwd": "${workspaceFolder}/server"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "new",
+        "close": false
+      }
+    },
+    {
+      "type": "shell",
+      "label": "Fake Data 2",
+      "command": "npm run fake-file fake-file-2.json",
+      "options": {
+        "cwd": "${workspaceFolder}/server"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "new",
+        "close": false
+      }
+    },
+    {
+      "type": "shell",
+      "label": "Fake Data 1",
+      "command": "npm run fake-file fake-file-1.json",
+      "options": {
+        "cwd": "${workspaceFolder}/server"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "new",
+        "close": false
+      }
+    },
+    {
+      "type": "shell",
+      "label": "Start Web UI",
+      "command": "npm run start",
+      "options": {
+        "cwd": "${workspaceFolder}/client/web"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "new",
+        "close": true
       }
     },
     {
       "type": "shell",
       "label": "Start Mobile UI Server",
-      "command": "cd ./client/mobile_pkp && npm run start",
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
+      "command": "cd /Users/ctb/Programming/PKP_2024/client/mobile_pkp && npm run start",
       "presentation": {
         "reveal": "always",
-        "focus": true,
-        "panel": "new"
-      }
-    },
-    {
-      "type": "shell",
-      "label": "Start Mobile UI Server (WINDOWS)",
-      "command": "cd ./client/mobile_pkp; npm run start",
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "presentation": {
-        "reveal": "always",
-        "focus": true,
-        "panel": "new"
+        "focus": false,
+        "panel": "new",
+        "close": true
       }
     },
     {
       "type": "shell",
       "label": "Start Iphone UI",
-      "command": "cd ./client/mobile_pkp && npm run ios",
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
+      "command": "cd /Users/ctb/Programming/PKP_2024/client/mobile_pkp && npm run ios",
       "presentation": {
         "reveal": "always",
         "focus": true,
-        "panel": "new"
+        "panel": "new",
+        "close": true
       }
     },
     {
       "type": "shell",
       "label": "Start Android UI",
-      "command": "cd ./client/mobile_pkp && npm run android",
-      "presentation": {
-        "reveal": "always",
-        "focus": true,
-        "panel": "new"
-      },
-      "options": {
-        "cwd": "${workspaceFolder}"
-      }
-    },
-    {
-      "type": "shell",
-      "label": "Start Android UI (WINDOWS)",
-      "command": "cd ./client/mobile_pkp; npm run android-windows",
-      "presentation": {
-        "reveal": "always",
-        "focus": true,
-        "panel": "new"
-      },
-      "options": {
-        "cwd": "${workspaceFolder}"
-      }
+      "command": "cd /Users/ctb/Programming/PKP_2024/client/mobile_pkp && npm run android"
     },
     {
       "type": "shell",
       "label": "Start Express Server",
-      "command": "cd ./server && npm run dev",
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
+      "command": "cd /Users/ctb/Programming/PKP_2024/server && npm run dev",
       "presentation": {
         "reveal": "always",
         "focus": false,
-        "panel": "new"
-      }
-    },
-    {
-      "type": "shell",
-      "label": "Start Express Server (WINDOWS)",
-      "command": "cd ./server; npm run dev",
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "presentation": {
-        "reveal": "always",
-        "focus": false,
-        "panel": "new"
+        "panel": "new",
+        "close": true
       }
     },
     {
       "type": "shell",
       "label": "Listen for Stripe",
-      "command": "cd ./server && npm run stripe",
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
+      "command": "cd /Users/ctb/Programming/PKP_2024/server && npm run stripe",
       "presentation": {
         "reveal": "always",
         "focus": false,
-        "panel": "new"
-      }
-    },
-    {
-      "type": "shell",
-      "label": "Listen for Stripe (WINDOWS)",
-      "command": "cd ./server; npm run stripe",
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "presentation": {
-        "reveal": "always",
-        "focus": false,
-        "panel": "new"
+        "panel": "new",
+        "close": true
       }
     },
     {
       "type": "shell",
       "label": "Start Backend (Server & Stripe)",
-      "dependsOn": ["Start Express Server", "Listen for Stripe"],
+      "dependsOn": ["Start Express Server", "Stripe Listener"],
       "problemMatcher": []
     },
     {
@@ -148,30 +193,27 @@
     },
     {
       "type": "shell",
-      "label": "Start Mobile UI (MAC)",
+      "label": "Start Mobile UI (Ios)",
       "dependsOn": ["Start Mobile UI Server", "Start Iphone UI"],
       "problemMatcher": []
     },
     {
       "type": "shell",
       "label": "Start Mobile UI (WINDOWS)",
-      "dependsOn": [
-        "Start Mobile UI Server (WINDOWS)",
-        "Start Android UI (WINDOWS)"
-      ],
+      "dependsOn": ["Start Mobile UI Server", "Start Android UI"],
       "problemMatcher": []
     },
     {
       "type": "shell",
-      "label": "Product App (MAC)",
-      "dependsOn": ["Start Backend (Server & Stripe)", "Start Mobile UI (MAC)"],
+      "label": "Product App (Ios)",
+      "dependsOn": ["Start Backend (Server & Stripe)", "Start Mobile UI (Ios)"],
       "problemMatcher": []
     },
     {
       "type": "shell",
-      "label": "Product App (WINDOWS)",
+      "label": "Product App (Android)",
       "dependsOn": [
-        "Start Backend (Server & Stripe) (WINDOWS)",
+        "Start Backend (Server & Stripe)",
         "Start Mobile UI (WINDOWS)"
       ],
       "problemMatcher": []

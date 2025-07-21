@@ -14,7 +14,7 @@ import {PageNames} from '../../navigation/PageNames';
 const ViewAllFundsPage = ({navigation}: ViewAllFundsScreenProps) => {
   useHeader({
     pageName: PageNames.ViewAllFunds,
-    title: 'All Payments',
+    title: 'Payments by Event',
     leftIcons: [
       {
         icon: 'arrow-left',

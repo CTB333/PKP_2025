@@ -38,7 +38,11 @@ const CheckboxInput = ({
     <TouchableOpacity
       onPress={disabled ? undefined : onPress}
       activeOpacity={onPress && !disabled ? CONSTANTS.activeOpacity : 1}
-      style={[STYLES.row, STYLES.center, {justifyContent: 'space-between'}]}>
+      style={[
+        STYLES.row,
+        STYLES.center,
+        {justifyContent: 'space-between', width: '100%'},
+      ]}>
       <Text style={{color, fontWeight}} variant={textSize}>
         {label}
       </Text>
