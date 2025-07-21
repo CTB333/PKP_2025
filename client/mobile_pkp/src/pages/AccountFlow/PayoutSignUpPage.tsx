@@ -192,8 +192,16 @@ const PayoutSignUpPage = ({navigation, route}: PayoutSignUpScreenProps) => {
         </>
       )}
 
+      <Spacing vertical={10} />
+
       {/* Accept TOS */}
       <View style={[STYLES.center]}>
+        <CheckboxInput
+          checked={acceptTos}
+          onPress={toggleTos}
+          label="I accept Pokopala's terms of service"
+        />
+        <Spacing vertical={5} />
         <Text variant="bodyMedium">
           View Pokopala's{' '}
           <Text
@@ -203,12 +211,6 @@ const PayoutSignUpPage = ({navigation, route}: PayoutSignUpScreenProps) => {
             terms of service
           </Text>
         </Text>
-        <Spacing vertical={5} />
-        <CheckboxInput
-          checked={acceptTos}
-          onPress={toggleTos}
-          label="I accept Pokopala's terms of service"
-        />
       </View>
     </PageScroll>
   );

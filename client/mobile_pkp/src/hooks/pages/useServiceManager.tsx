@@ -17,7 +17,10 @@ import {useLoading} from '../utils/useLoading';
 import useTimeoutEffect from '../utils/useTimeoutEffect';
 import {getConflictingDates} from '../../utils/dates';
 import moment from 'moment';
-import {IEnlistableService} from '../../interfaces/enlistable';
+import {
+  EnlistableStatus,
+  IEnlistableService,
+} from '../../interfaces/enlistable';
 
 type UseServiceManager = {
   serviceId: string;
@@ -111,7 +114,7 @@ const useServiceManager = ({serviceId, onRemove}: UseServiceManager) => {
   const transformEventsToSwipeDates = useCallback(() => {
     setEventDatesLoading(true);
 
-    // Get the services from the event ([id, service])[]
+    // Get the services from the event ([eventId, service])[]
     const serviceListedOnEvents = events.map(
       (event): [string, IEnlistableService] => [
         event.eventId,
@@ -122,7 +125,7 @@ const useServiceManager = ({serviceId, onRemove}: UseServiceManager) => {
     // Where the id for each index is `{eventId}+{dateId}`
     const vendorAttendingDatesForEvent = serviceListedOnEvents.flatMap(
       vendorEventArray =>
-        (vendorEventArray[1].dates ?? []).map(
+        (vendorEventArray[1]?.dates ?? []).map(
           dateId => `${vendorEventArray[0]}+${dateId}`,
         ),
     );
@@ -138,7 +141,7 @@ const useServiceManager = ({serviceId, onRemove}: UseServiceManager) => {
       )
       // Remove dates that the vendor has not applied to
       .filter(date => vendorAttendingDatesForEvent.includes(date.dateId));
-      // Calculate conflicts
+    // Calculate conflicts
     const conflictingEventDates = getConflictingDates(allEventDates);
     // Split start & end dates from combined items into individual items
     const conflictingDates = conflictingEventDates.flatMap(date => [
@@ -175,6 +178,8 @@ const useServiceManager = ({serviceId, onRemove}: UseServiceManager) => {
       const date = moment(key, 'MM/DD/YYYY').toDate();
 
       const conflictDateIds = Array.from(dict.get(key)!);
+
+      // Map the dateIds into a unique array of eventIds
       const conflictEventsForKey = Array.from(
         new Set(
           conflictDateIds.map(finalId => {
@@ -183,6 +188,17 @@ const useServiceManager = ({serviceId, onRemove}: UseServiceManager) => {
           }),
         ),
       );
+      const conflictEventVendors = conflictEventsForKey.map(
+        eventId =>
+          serviceListedOnEvents.find(
+            eventVendorArray => eventVendorArray[0] === eventId,
+          )!,
+      );
+      const hasAnyAcceptedVendors = conflictEventVendors.reduce(
+        (prev, curr) => curr[1].status === EnlistableStatus.Accepted || prev,
+        false,
+      );
+
       const conflictDatesById = conflictDateIds.map(finalId => {
         const idSplit = finalId.split('+');
         return conflictingDates[parseInt(idSplit[idSplit.length - 1], 10)];
@@ -191,24 +207,36 @@ const useServiceManager = ({serviceId, onRemove}: UseServiceManager) => {
         (preVal, curr) => preVal || curr.conflicting,
         false,
       );
-      const dateHasAnyAcceptedApplications = conflictDateIds.forEach()
 
       const isEndingDay = false;
 
-      return {
+      let color = COLORS.secondary;
+      let opacity = 0.75;
+
+      const swipeDateValue: SwipeCalendarDate = {
         dataId: key,
         date: date,
         highlightIds: conflictEventsForKey,
-        color: hexOpacity(
-          date.getTime() < new Date().getTime()
-            ? COLORS.secondary
-            : hasConflict
-            ? COLORS.tertiary
-            : COLORS.primary,
-          date.getTime() < new Date().getTime() ? 0.45 : 0.75,
-        ),
+        color: 'green',
         isEnd: isEndingDay,
       };
+
+      if (hasConflict) {
+        color = COLORS.tertiary;
+      }
+
+      if (!hasConflict && hasAnyAcceptedVendors) {
+        color = COLORS.primary;
+      }
+
+      if (date.getTime() < new Date().getTime()) {
+        color = COLORS.secondary;
+        opacity = 0.45;
+      }
+
+      swipeDateValue.color = hexOpacity(color, opacity);
+
+      return swipeDateValue;
     });
 
     setEventDates(swipeDates);
