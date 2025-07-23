@@ -1,3 +1,7 @@
+/**
+ * @deprecated 
+ */
+
 import { Message } from "firebase-admin/messaging";
 import { OnError } from "../types";
 import { sendOutsideNotificationToSingleDevice } from "../../services/firebaseService";

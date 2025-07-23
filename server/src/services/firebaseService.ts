@@ -5,8 +5,9 @@ import {
   ServiceAccount,
 } from "firebase-admin/app";
 import { getMessaging } from "firebase-admin/messaging";
-import { Message } from "firebase-admin/messaging";
+import { Message, MulticastMessage } from "firebase-admin/messaging";
 import serviceAccountJson from "../../../.secrets/serviceAccountKey.json";
+import { messaging } from "firebase-admin";
 
 const serviceAccount = serviceAccountJson as ServiceAccount;
 
@@ -42,11 +43,42 @@ export const initializeFirebase = () => {
   console.log("Firebase initialized");
 };
 
+
+
+/**
+ * @deprecated 
+ */
 export const sendOutsideNotificationToSingleDevice = async (
   message: Message
 ) => {
   try {
     const response: string = await getMessaging().send(message);
+    console.log("Successfully sent message:", response);
+    return response;
+  } catch (error) {
+    console.error("Error sending message:", error);
+    throw error;
+  }
+};
+
+export const sendPushNotificationtoSingleDevice = async (
+  message: Message
+) => {
+  try {
+    const response: string = await getMessaging().send(message);
+    console.log("Successfully sent message:", response);
+    return response;
+  } catch (error) {
+    console.error("Error sending message:", error);
+    throw error;
+  }
+};
+
+export const sendPushNotificationtoMultipleDevices = async (
+  message: MulticastMessage
+) => {
+  try {
+    const response = await messaging().sendEachForMulticast(message);
     console.log("Successfully sent message:", response);
     return response;
   } catch (error) {
