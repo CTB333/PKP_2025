@@ -44,6 +44,7 @@ const initVendorPayment = (
                 paymentMethodId, // Only when using an existing card will this be used
                 paymentType: PaymentType.VendorFee,
                 eventId,
+                serviceId,
               },
               session
             );

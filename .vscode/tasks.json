@@ -59,6 +59,20 @@
     },
     {
       "type": "shell",
+      "label": "Fake Data 5",
+      "command": "npm run fake-file fake-file-5.json",
+      "options": {
+        "cwd": "${workspaceFolder}/server"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "new",
+        "close": false
+      }
+    },
+    {
+      "type": "shell",
       "label": "Fake Data 4",
       "command": "npm run fake-file fake-file-4.json",
       "options": {
