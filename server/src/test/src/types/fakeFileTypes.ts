@@ -48,7 +48,7 @@ export type IFakeFileEvent = {
     serviceId: string;
     dates: string[];
     status: EnlistableStatus;
-    payment: string;
+    payment: FakeFileEventVendorPayment;
   }[];
   vendorCharge: number;
   vendorDepositCharge: number;
