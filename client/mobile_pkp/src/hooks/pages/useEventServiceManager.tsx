@@ -22,6 +22,7 @@ import {IEvent} from '../../interfaces/event';
 import {useModalState} from '../utils/useModalState';
 import useViewNotifications from '../api/useViewNotifications';
 import {NotificationAction} from '../../interfaces/notifications';
+import useTimeoutEffect from '../utils/useTimeoutEffect';
 
 type UseEventServiceManagerProps =
   EventServiceManagerScreenProps['route']['params'] & {
@@ -136,6 +137,9 @@ const useEventServiceManager = ({
   const [paymentId, setPaymentId] = useState<string | undefined>();
 
   const eventDates = event?.dates ?? [];
+  const applicationDates = eventDates.filter(
+    date => eventService?.dates.includes(date.dateId) ?? false,
+  );
 
   const eventHasChangedNotifications = user.notifications.filter(
     notif =>
@@ -177,6 +181,18 @@ const useEventServiceManager = ({
 
     openEventEdited();
   }, [eventHasChangedNotifications.length]);
+
+  useTimeoutEffect(
+    () => {
+      if (pageLoading) return;
+
+      if (eventService && event) return;
+
+      goBack();
+    },
+    [pageLoading],
+    250,
+  );
 
   const closeEventEdited = async () => {
     if (eventHasChangedNotifications.length === 0) return;
@@ -233,7 +249,7 @@ const useEventServiceManager = ({
       return;
     }
 
-    await confirmPaymentMethod(
+    const paymentSuccess = await confirmPaymentMethod(
       eventDepositPaymentInfo.paymentId,
       usingMethod.paymentMethodId,
       err => {
@@ -243,7 +259,8 @@ const useEventServiceManager = ({
     );
 
     endPaymentLoad();
-    closeCheckout();
+
+    if (paymentSuccess) closeCheckout();
   };
 
   const removeEventService = async () => {
@@ -287,6 +304,7 @@ const useEventServiceManager = ({
     accordionOpen,
     removeLoad,
     eventDates,
+    applicationDates,
     eventAttended,
 
     showEventEdited,

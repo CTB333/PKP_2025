@@ -223,10 +223,11 @@ export const useServiceApplication = ({
     return true;
   };
 
-  const createApplication = async (validationPaymentId?: string) => {
+  const createApplication = async (validationPaymentIdParam?: string) => {
     if (!isValid()) return;
 
-    if (validationPaymentId && validationPaymentId !== paymentId) return;
+    if (validationPaymentIdParam && validationPaymentIdParam !== paymentId)
+      return;
 
     setApplicationLoading(true);
 
@@ -282,11 +283,11 @@ export const useServiceApplication = ({
       return;
     }
 
-    const success = await openPaymentSheet(eventDepositPaymentInfo);
+    const paymentSuccess = await openPaymentSheet(eventDepositPaymentInfo);
 
     endPaymentLoad();
 
-    if (success) closeCheckout();
+    if (paymentSuccess) closeCheckout();
   };
 
   const submitMethod = async () => {

@@ -61,7 +61,8 @@ const CreateEventApplicationPage = ({
     prevApplicant,
     navigate: () => {
       closeAllModals();
-      navigation.navigate('EventDetails', {eventId});
+      if (isRemoving) navigation.goBack();
+      navigation.goBack();
     },
   });
 

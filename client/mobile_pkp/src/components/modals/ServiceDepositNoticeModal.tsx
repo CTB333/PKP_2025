@@ -21,7 +21,10 @@ const ServiceDepositNoticeModal = ({
   const theme = useTheme();
   return (
     <Portal>
-      <ModalTemplate isVisible={isVisible} onDismiss={onDismiss}>
+      <ModalTemplate
+        isVisible={isVisible}
+        onDismiss={onDismiss}
+        onCancel={onDismiss}>
         <ModalHeader title="Application Rules" />
 
         <Text variant="titleSmall">
@@ -50,12 +53,6 @@ const ServiceDepositNoticeModal = ({
         </Text>
         <Spacing vertical={10} />
         <Button text="Continue" onPress={onContinue} />
-        <Spacing vertical={10} />
-        <Button
-          type={ButtonType.Secondary}
-          text="I want to miss this opprotunity"
-          onPress={onDismiss}
-        />
       </ModalTemplate>
     </Portal>
   );
