@@ -14,6 +14,7 @@ import {IPayment} from '../../interfaces/payment';
 import useTimeoutEffect from '../utils/useTimeoutEffect';
 import useGetEventPayments from '../api/useGetEventPayments';
 import useErrorSnack from '../snackbar/useErrorSnack';
+import Log from '../../utils/log';
 
 type UseEventManagerGraphProps = {
   event?: IEvent;
@@ -163,11 +164,11 @@ const useEventManagerGraph = ({event}: UseEventManagerGraphProps) => {
           ? Math.floor(allData.length / 4)
           : 0;
 
-      setMaxPages(
-        allData.length % 4 === 0 && newMaxPages > 0
-          ? newMaxPages - 1
-          : newMaxPages,
-      );
+      if (allData.length % 4 === 0 && newMaxPages > 0) newMaxPages -= 1;
+
+      Log.space(`Max pages: ${newMaxPages}`);
+
+      setMaxPages(newMaxPages);
       setPage(0);
     },
     [isBarChart, xAxisType],
