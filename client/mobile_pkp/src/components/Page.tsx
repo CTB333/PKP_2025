@@ -4,6 +4,7 @@ import {useTheme} from 'react-native-paper';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import STYLES from '../styles';
 import SnackBar from './SnackBar';
+import {Platform} from 'react-native';
 
 type PageProps = {
   padding?: boolean;
@@ -33,6 +34,12 @@ const Page = ({padding = true, children, outside}: PageProps) => {
             flex: 1,
             padding: padding ? 20 : undefined,
             paddingBottom: padding ? insets.bottom + 20 : insets.bottom,
+            ...Platform.select({
+              android: {
+                paddingHorizontal: padding ? 35 : undefined,
+              },
+              default: {},
+            }),
           },
         ]}>
         {children}
