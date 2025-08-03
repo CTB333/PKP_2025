@@ -63,7 +63,7 @@ const SortingMenu = ({
                     : theme.colors.background
                 }
                 icon={isOpen ? 'close' : icon ?? 'filter-variant'}
-                size={iconSize ?? CONSTANTS.iconSize * 1.15}
+                size={iconSize ?? CONSTANTS.icons.size.normal * 1.15}
                 iconColor={
                   pressed ? theme.colors.primary : theme.colors.secondary
                 }

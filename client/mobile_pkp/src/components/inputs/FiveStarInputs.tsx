@@ -13,7 +13,7 @@ type FiveStarInputsProps = {
 
 const FiveStarInputs = ({
   value,
-  size = CONSTANTS.iconSize * 2,
+  size = CONSTANTS.icons.size.normal * 2,
   setValue,
 }: FiveStarInputsProps) => {
   const readOnly = setValue === undefined;

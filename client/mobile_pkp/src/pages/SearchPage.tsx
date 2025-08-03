@@ -59,7 +59,7 @@ const SearchPage = ({navigation, route}: SearchScreenProps) => {
         title={viewing}
         titleSize="titleSmall"
         icon={'menu'}
-        iconSize={CONSTANTS.iconSize * 1.5}
+        iconSize={CONSTANTS.icons.size.normal * 1.5}
         selected={viewing}
         items={[
           {

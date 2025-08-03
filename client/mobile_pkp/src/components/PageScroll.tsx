@@ -55,6 +55,9 @@ const PageScroll = ({
             ...Platform.select({
               android: {
                 paddingHorizontal: padding ? 35 : undefined,
+                paddingBottom: padding
+                  ? insets.bottom + 200
+                  : insets.bottom + 40,
               },
               default: {},
             }),

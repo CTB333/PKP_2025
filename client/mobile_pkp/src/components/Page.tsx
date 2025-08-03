@@ -37,6 +37,9 @@ const Page = ({padding = true, children, outside}: PageProps) => {
             ...Platform.select({
               android: {
                 paddingHorizontal: padding ? 35 : undefined,
+                paddingBottom: padding
+                  ? insets.bottom + 40
+                  : insets.bottom + 20,
               },
               default: {},
             }),

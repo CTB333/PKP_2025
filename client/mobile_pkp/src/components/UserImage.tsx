@@ -39,7 +39,7 @@ const UserImage = ({
       style={[STYLES.center]}>
       {label && (
         <Avatar.Text
-          size={CONSTANTS.iconSize * 8}
+          size={CONSTANTS.icons.size.normal * 8}
           label={label.toUpperCase()}
         />
       )}
@@ -76,7 +76,7 @@ const UserImage = ({
       <View style={[STYLES.row, STYLES.center, {justifyContent: 'flex-start'}]}>
         {label && (
           <Avatar.Text
-            size={CONSTANTS.iconSize * 3}
+            size={CONSTANTS.icons.size.normal * 3}
             label={label.toUpperCase()}
           />
         )}

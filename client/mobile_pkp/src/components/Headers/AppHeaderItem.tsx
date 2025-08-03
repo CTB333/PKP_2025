@@ -1,10 +1,11 @@
 import React from 'react';
 import {HeaderIcon} from '../../stores/useHeaderStore';
-import {View} from 'react-native';
+import {Platform, View} from 'react-native';
 import {Badge, Menu, Appbar, useTheme} from 'react-native-paper';
 import STYLES from '../../styles';
 import useIsOpenArray from '../../hooks/utils/useIsOpenArray';
 import Animated from 'react-native-reanimated';
+import CONSTANTS from '../../constants/Constants';
 
 type AppHeaderItemProps = {
   value: HeaderIcon;
@@ -44,10 +45,10 @@ const AppHeaderItem = ({value}: AppHeaderItemProps) => {
               },
             ]}>
             <Appbar.Action
-              // style={[{ transform:  }]}
               color={value.color}
               loading={value.loading}
               icon={value.icon}
+              size={CONSTANTS.icons.size.normal}
               onPress={onPress}
             />
           </Animated.View>

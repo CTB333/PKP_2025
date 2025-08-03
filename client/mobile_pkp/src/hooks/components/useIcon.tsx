@@ -10,7 +10,7 @@ const PADDING = 8;
 
 const useIcon = (props: IconProps) => {
   const {isV3, colors} = useTheme();
-  const size = props.size ?? CONSTANTS.iconSize * 1.15;
+  const size = props.size ?? CONSTANTS.icons.size.normal * 1.15;
   const buttonSize = isV3 ? size + 2 * PADDING : size * 1.5;
 
   const {icon, type} = props;

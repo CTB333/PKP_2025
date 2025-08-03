@@ -40,7 +40,7 @@ const IconButton = ({
   const theme = useTheme();
   const {isV3} = theme;
 
-  const usingSize = size ?? CONSTANTS.iconSize * 1.15;
+  const usingSize = size ?? CONSTANTS.icons.size.normal * 1.15;
 
   const buttonSize = isV3 ? usingSize + 2 * PADDING : usingSize * 1.5;
 

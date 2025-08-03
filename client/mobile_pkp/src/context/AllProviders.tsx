@@ -12,18 +12,7 @@ import {StripeProvider} from '@stripe/stripe-react-native';
 import SearchLocationProvider from './SearchLocationProvider';
 import MaterialDesignIcons from '@react-native-vector-icons/material-design-icons';
 import {MaterialDesignIconsNames} from '../components/buttons/IconTypes';
-
-const theme: MD3Theme = {
-  ...DefaultTheme,
-  roundness: 5,
-  colors: {
-    ...DefaultTheme.colors,
-    primary: COLORS.primary,
-    secondary: COLORS.secondary,
-    tertiary: COLORS.tertiary,
-    surfaceDisabled: COLORS.disabled,
-  },
-};
+import {AppTheme} from '../constants/PaperTheme';
 
 type AllProvidersProps = {
   children: ReactNode;
@@ -44,7 +33,7 @@ const AllProviders = ({children}: AllProvidersProps) => {
             <NavigationContainer>
               <HeaderProvider>
                 <PaperProvider
-                  theme={theme}
+                  theme={AppTheme}
                   settings={{
                     icon: props => (
                       <MaterialDesignIcons

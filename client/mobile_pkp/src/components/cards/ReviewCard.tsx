@@ -40,7 +40,7 @@ const ReviewCard = ({
         <View
           style={[STYLES.row, STYLES.center, {justifyContent: 'flex-start'}]}>
           <Avatar.Text
-            size={CONSTANTS.iconSize * 3}
+            size={CONSTANTS.icons.size.normal * 3}
             label={userInitials(author)}
           />
           <Spacing horizontal={15} />
@@ -49,7 +49,10 @@ const ReviewCard = ({
               {author.userName}
             </Text>
             <Spacing vertical={5} />
-            <FiveStarInputs size={CONSTANTS.iconSize * 1.5} value={rating} />
+            <FiveStarInputs
+              size={CONSTANTS.icons.size.normal * 1.5}
+              value={rating}
+            />
           </View>
         </View>
         <Spacing vertical={10} />

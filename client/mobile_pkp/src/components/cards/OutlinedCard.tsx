@@ -141,14 +141,14 @@ const OutlinedCard = ({
                       <View style={[STYLES.absoluteFill, STYLES.center]}>
                         <ActivityIndicator
                           color={loadingColor ?? theme.colors.primary}
-                          size={CONSTANTS.iconSize * 1.15}
+                          size={CONSTANTS.icons.size.normal * 1.15}
                         />
                       </View>
                     </View>
                   ) : (
                     <ActivityIndicator
                       color={loadingColor ?? theme.colors.primary}
-                      size={CONSTANTS.iconSize * 1.15}
+                      size={CONSTANTS.icons.size.normal * 1.15}
                     />
                   )
                 ) : (

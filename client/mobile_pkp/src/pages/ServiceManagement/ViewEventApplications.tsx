@@ -38,7 +38,7 @@ const ViewEventApplications = ({
       <SortingMenu
         title="Filter"
         titleSize="titleSmall"
-        iconSize={CONSTANTS.iconSize * 1.5}
+        iconSize={CONSTANTS.icons.size.normal * 1.5}
         selected={viewing}
         items={[
           {

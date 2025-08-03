@@ -16,7 +16,7 @@ type StarInputProps = {
 const StarInput = ({
   readOnly,
   isHalf,
-  size = CONSTANTS.iconSize * 2,
+  size = CONSTANTS.icons.size.normal * 2,
   onHalfPress,
   onPress,
 }: StarInputProps) => {

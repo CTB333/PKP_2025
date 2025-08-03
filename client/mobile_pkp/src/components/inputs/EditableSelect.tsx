@@ -87,7 +87,7 @@ const EditableSelect = ({
               <View style={[STYLES.center]}>
                 <IconButton
                   onPress={unFocus}
-                  size={CONSTANTS.iconSize * 1.25}
+                  size={CONSTANTS.icons.size.normal * 1.25}
                   icon={'close'}
                 />
               </View>

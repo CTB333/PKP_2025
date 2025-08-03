@@ -64,7 +64,7 @@ const PaymentMethodCard = ({
                 <Icon
                   color={color}
                   source={'credit-card'}
-                  size={CONSTANTS.iconSize * 2}
+                  size={CONSTANTS.icons.size.normal * 2}
                 />
               </View>
               <View style={[STYLES.flex1, {paddingHorizontal: 10}]}>

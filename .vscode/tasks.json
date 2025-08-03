@@ -171,7 +171,7 @@
     },
     {
       "type": "shell",
-      "label": "Start Iphone UI",
+      "label": "Start Iphone Emulator",
       "command": "npm run ios:sleep",
       "options": {
         "cwd": "${workspaceFolder}/client/mobile_pkp"
@@ -185,7 +185,7 @@
     },
     {
       "type": "shell",
-      "label": "Start Android UI",
+      "label": "Start Android Emulator",
       "command": "npm run android:sleep",
       "presentation": {
         "reveal": "always",
@@ -234,13 +234,13 @@
     {
       "type": "shell",
       "label": "Start Mobile UI (Ios)",
-      "dependsOn": ["Start Mobile UI Server", "Start Iphone UI"],
+      "dependsOn": ["Start Mobile UI Server", "Start Iphone Emulator"],
       "problemMatcher": []
     },
     {
       "type": "shell",
       "label": "Start Mobile UI (Android)",
-      "dependsOn": ["Start Mobile UI Server", "Start Android UI"],
+      "dependsOn": ["Start Mobile UI Server", "Start Android Emulator"],
       "problemMatcher": []
     },
     {
