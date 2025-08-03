@@ -32,7 +32,7 @@ const EventServiceManagerPage = ({
     pageLoading,
     accordionOpen,
     removeLoad,
-    eventDates,
+    applicationDates,
     eventAttended,
 
     showEventEdited,
@@ -59,22 +59,11 @@ const EventServiceManagerPage = ({
       },
     ],
     rightIcons: [],
-    title: `Manage Event Service`,
+    title: `Manage event service`,
     deps: [event?.title],
   });
 
-  if (pageLoading) return <PageLoading />;
-
-  if (!eventService || !event) {
-    return (
-      <PageLoading
-        goBack={() => {
-          closeAllModals();
-          navigation.goBack();
-        }}
-      />
-    );
-  }
+  if (pageLoading || !eventService || !event) return <PageLoading />;
 
   const toService = () => {
     closeAllModals();
@@ -96,32 +85,46 @@ const EventServiceManagerPage = ({
 
   return (
     <PageScroll>
-      {eventDates.map((date, index) => (
-        <EventDate
-          key={date.dateId}
-          isActive={eventService.dates.includes(date.dateId)}
-          label={`Day ${index + 1}`}
-          date={date}
-        />
-      ))}
-      <Spacing vertical={5} />
+      <Accordion
+        initialIsOpen
+        header={isOpen => (
+          <Accordion.Header
+            title="Applied to dates"
+            variant={Accordion.HeaderVariant.Underline}
+            isOpen={isOpen}
+          />
+        )}
+        content={
+          <>
+            {applicationDates.map((date, index) => (
+              <EventDate
+                key={date.dateId}
+                label={`Day ${index + 1}${
+                  eventService.dates.includes(date.dateId)
+                    ? ` - ${
+                        eventService.status === EnlistableStatus.Accepted
+                          ? 'Accepted'
+                          : 'Applied'
+                      }`
+                    : ''
+                }`}
+                date={date}
+              />
+            ))}
+          </>
+        }
+      />
+
+      <Spacing vertical={10} />
 
       <Accordion
         control={{open: accordionOpen, toggle: toggleAccordion}}
         header={isOpen => (
-          <View
-            style={[
-              STYLES.row,
-              STYLES.center,
-              STYLES.space,
-              STYLES.borderBottom,
-              {marginBottom: isOpen ? 15 : 0},
-            ]}>
-            <Text variant="titleLarge" style={[STYLES.bold]}>
-              Event Service Checklist
-            </Text>
-            <IconButton icon={isOpen ? 'chevron-up' : 'chevron-down'} />
-          </View>
+          <Accordion.Header
+            title="Event service checklist"
+            variant={Accordion.HeaderVariant.Underline}
+            isOpen={isOpen}
+          />
         )}
         content={
           <View>
@@ -178,7 +181,7 @@ const EventServiceManagerPage = ({
           </View>
         }
       />
-      <Spacing vertical={accordionOpen ? 15 : 30} />
+      <Spacing vertical={30} />
 
       <OutlinedCard
         title="Update Application"

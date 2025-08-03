@@ -125,7 +125,7 @@ const EventManagerPage = ({navigation, route}: EventManagerScreenProps) => {
       <Spacing vertical={10} />
 
       <OutlinedCard
-        title={'Manage Event Services'}
+        title={'View applicants'}
         titleBold
         endIcon={'chevron-right'}
         onPress={toViewApplicants}

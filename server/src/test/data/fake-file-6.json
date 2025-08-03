@@ -1,0 +1,144 @@
+{
+  "users": [
+    {
+      "userId": "UT-1",
+      "events": ["ET-1", "ET-2"],
+      "services": [],
+      "notifications": [],
+      "payouts": []
+    },
+    {
+      "userId": "UT-2",
+      "events": [],
+      "services": ["ST-1"],
+      "notifications": [],
+      "payouts": []
+    },
+    {
+      "userId": "UT-3",
+      "events": [],
+      "services": ["ST-2"],
+      "notifications": [],
+      "payouts": []
+    },
+    {
+      "userId": "UT-4",
+      "events": [],
+      "services": ["ST-3"],
+      "notifications": [],
+      "payouts": []
+    },
+    {
+      "userId": "UT-5",
+      "events": [],
+      "services": ["ST-4"],
+      "notifications": [],
+      "payouts": []
+    }
+  ],
+  "events": [
+    {
+      "eventId": "ET-1",
+      "organizerId": "UT-1",
+      "dates": [
+        {
+          "dateId": "DT-1",
+          "adjustBy": 5
+        },
+        {
+          "dateId": "DT-2",
+          "adjustBy": 6
+        },
+        {
+          "dateId": "DT-3",
+          "adjustBy": 7
+        }
+      ],
+      "address": 1,
+      "vendors": [
+        {
+          "serviceId": "ST-1",
+          "dates": ["DT-1", "DT-2"],
+          "status": "Accepted",
+          "payment": "Full"
+        },
+        {
+          "serviceId": "ST-2",
+          "dates": ["DT-1", "DT-2"],
+          "status": "Accepted",
+          "payment": "Partial"
+        },
+        {
+          "serviceId": "ST-3",
+          "dates": ["DT-1", "DT-2"],
+          "status": "Waiting",
+          "payment": "Partial"
+        },
+        {
+          "serviceId": "ST-4",
+          "dates": ["DT-1", "DT-2"],
+          "status": "Rejected",
+          "payment": "Partial"
+        }
+      ],
+      "vendorCharge": 20,
+      "vendorDepositCharge": 10,
+      "vendorAppOpenUntil": {
+        "dateId": "DT-1",
+        "adjustBy": -1
+      }
+    },
+    {
+      "eventId": "ET-2",
+      "organizerId": "UT-1",
+      "dates": [
+        {
+          "dateId": "DT-1",
+          "adjustBy": 10
+        },
+        {
+          "dateId": "DT-2",
+          "adjustBy": 11
+        },
+        {
+          "dateId": "DT-3",
+          "adjustBy": 12
+        }
+      ],
+      "address": 1,
+      "vendors": [],
+      "vendorCharge": 20,
+      "vendorDepositCharge": 10,
+      "vendorAppOpenUntil": {
+        "dateId": "DT-1",
+        "adjustBy": -1
+      }
+    }
+  ],
+  "services": [
+    {
+      "serviceId": "ST-1",
+      "organizerId": "UT-2",
+      "events": ["ET-1"]
+    },
+    {
+      "serviceId": "ST-2",
+      "organizerId": "UT-3",
+      "events": ["ET-1"]
+    },
+    {
+      "serviceId": "ST-3",
+      "organizerId": "UT-4",
+      "events": ["ET-1"]
+    },
+    {
+      "serviceId": "ST-4",
+      "organizerId": "UT-2",
+      "events": []
+    }
+  ],
+  "payments": [],
+  "payouts": [],
+  "reviews": [],
+  "notifications": []
+}

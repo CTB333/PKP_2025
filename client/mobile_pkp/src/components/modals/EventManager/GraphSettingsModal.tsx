@@ -61,10 +61,10 @@ const GraphSettingsModal = ({
         {xAxisType === XAxisType.Daily && (
           <>
             <Select
-              value={week.toString()}
-              setValue={v => setWeek(parseInt(v, 10))}
+              value={(week + 1).toString()}
+              setValue={v => setWeek(parseInt(v, 10) - 1)}
               data={WeekLabels.map(
-                (v, i): SelectData => ({value: i.toString(), label: v}),
+                (v, i): SelectData => ({value: (i + 1).toString(), label: v}),
               )}
               label="Month Week"
             />

@@ -23,6 +23,7 @@ import useEffectAfterInitial from '../utils/useEffectAfterInitial';
 import useEffectOnce from '../utils/useEffectOnce';
 import {useUserLocationStore} from '../../stores/useUserLocationStore';
 import {useSearchLocationContext} from '../../context/SearchLocationProvider';
+import Log from '../../utils/log';
 
 type UseGetEvents = {
   eventIds?: string[];
@@ -77,19 +78,26 @@ const useGetEvents = ({
   });
 
   const getEvents = async () => {
-    if (eventIds.length == 0 && all == false) return;
+    if (eventIds.length === 0 && all === false) return;
 
     setError(``);
     setLoading(true);
 
-    let location = undefined;
+    let location:
+      | {
+          lat: number;
+          lng: number;
+          radius: number;
+        }
+      | undefined;
 
-    if (byLocation && userLocation)
+    if (byLocation && userLocation) {
       location = {
         lat: userLocation.lat,
         lng: userLocation.lng,
         radius,
       };
+    }
 
     const data = {
       all,
