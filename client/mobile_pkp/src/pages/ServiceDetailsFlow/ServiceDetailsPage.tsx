@@ -12,7 +12,7 @@ import Spacing from '../../components/Spacing';
 import PageScrollFAB from '../../components/buttons/PageScrollFAB';
 import FormHeader from '../../components/FormHeader';
 import EventDate from '../../components/cards/EventDate';
-import toString from '../../utils/toString';
+import toString, {cutString} from '../../utils/toString';
 import {EnlistableStatus} from '../../interfaces/enlistable';
 import ReviewList from '../../components/ReviewList';
 import {ReviewType} from '../../interfaces/review';
@@ -44,7 +44,7 @@ const ServiceDetailsPage = ({navigation, route}: ServiceDetailsScreenProps) => {
 
     isAcceptedAndFullyPaid,
     eventService,
-    subtitle,
+    enlistedStatus,
 
     showAcceptService,
     showRejectService,
@@ -62,9 +62,9 @@ const ServiceDetailsPage = ({navigation, route}: ServiceDetailsScreenProps) => {
     pageName: PageNames.ServiceDetails,
     leftIcons: [{icon: 'arrow-left', onPress: () => navigation.goBack()}],
     rightIcons: [],
-    title: service?.title ? service.title : '...',
-    subTitle: subtitle,
-    deps: [toString(service), subtitle],
+    title: `Offer Details`,
+    subTitle: cutString(service?.title ?? '...', 40),
+    deps: [service?.title],
   });
 
   if (loading || !service || !organizer)

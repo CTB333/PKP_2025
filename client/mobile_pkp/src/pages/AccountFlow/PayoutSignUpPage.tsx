@@ -50,6 +50,11 @@ const PayoutSignUpPage = ({navigation, route}: PayoutSignUpScreenProps) => {
     getStructureOptions,
 
     submit,
+
+    isTesting,
+    setIsTesting,
+    test_createFakeData,
+    clearState,
   } = usePayoutSignUpPage({navigation, params: route.params});
 
   useHeader({
@@ -61,7 +66,13 @@ const PayoutSignUpPage = ({navigation, route}: PayoutSignUpScreenProps) => {
         onPress: () => navigation.goBack(),
       },
     ],
-    rightIcons: [],
+    rightIcons: [
+      {
+        icon: 'test-tube',
+        onPress: () => (isTesting ? clearState() : test_createFakeData()),
+      },
+    ],
+    deps: [isTesting],
   });
 
   const toTOS = () => navigation.navigate(`TOS`);

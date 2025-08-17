@@ -28,24 +28,20 @@ const usePayoutSignUpPage = ({navigation, params}: UsePayoutSignUpPage) => {
   );
   const [structure, setStructure] = useState<PayoutInfoStructure | ''>('');
 
-  const [taxId, setTaxId] = useState(
-    // ''
-    // EIN
-    '000000000',
-    // SSN
-    // '0000'
-  );
+  const [taxId, setTaxId] = useState('');
   const [showTaxId, setShowTaxId] = useState(false);
 
-  const [routingNumber, setRoutingNumber] = useState('110000000');
-  const [accountNumber, setAccountNumber] = useState('000123456789');
+  const [routingNumber, setRoutingNumber] = useState('');
+  const [accountNumber, setAccountNumber] = useState('');
 
-  const [companyName, setCompanyName] = useState(randomName());
+  const [companyName, setCompanyName] = useState('');
 
   const [hasUrl, setHasUrl] = useState(false);
   const [companyUrl, setCompanyUrl] = useState('');
 
   const [acceptTos, setAcceptTos] = useState(false);
+
+  const [isTesting, setIsTesting] = useState(false);
 
   const {loading, setLoading, error, setError, clear} = useLoadingError();
   useErrorSnackBar({error, clear});
@@ -62,6 +58,7 @@ const usePayoutSignUpPage = ({navigation, params}: UsePayoutSignUpPage) => {
   }, [buisnessType]);
 
   useEffect(() => {
+    if (!isTesting) return () => {};
     setTaxId(
       buisnessType === PayoutInfoBuisnessType.Individual ||
         ALL_INDIVIDUAL_COMPANY_STRUCTURE.includes(structure)
@@ -69,7 +66,35 @@ const usePayoutSignUpPage = ({navigation, params}: UsePayoutSignUpPage) => {
         : '000000000',
     );
     setShowTaxId(false);
-  }, [structure]);
+  }, [structure, isTesting]);
+
+  const test_createFakeData = () => {
+    setRoutingNumber('110000000');
+    setAccountNumber('000123456789');
+    setCompanyName(randomName());
+    setTaxId(
+      buisnessType === PayoutInfoBuisnessType.Individual ||
+        ALL_INDIVIDUAL_COMPANY_STRUCTURE.includes(structure)
+        ? '0000'
+        : '000000000',
+    );
+
+    setIsTesting(true);
+  };
+
+  const clearState = () => {
+    setBuisnessType(PayoutInfoBuisnessType.Individual);
+    setStructure('');
+    setRoutingNumber('');
+    setAccountNumber('');
+    setCompanyName('');
+    setTaxId('');
+    setAcceptTos(false);
+    setHasUrl(false);
+    setCompanyUrl('');
+
+    setIsTesting(false);
+  };
 
   const toggleHasUrl = () => setHasUrl(prev => !prev);
 
@@ -204,6 +229,11 @@ const usePayoutSignUpPage = ({navigation, params}: UsePayoutSignUpPage) => {
     getStructureOptions,
 
     submit,
+
+    isTesting,
+    setIsTesting,
+    test_createFakeData,
+    clearState,
   };
 };
 

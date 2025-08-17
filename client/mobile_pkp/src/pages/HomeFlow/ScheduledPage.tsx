@@ -51,10 +51,13 @@ const ScheduledPage = ({navigation}: ScheduledScreenProps) => {
         : null,
       {icon: 'calendar', onPress: () => dateRangeHook.openModal()},
     ],
-    title: 'Events',
-    subTitle: userLocation
-      ? `${userLocation.city}, ${userLocation.state}`
-      : undefined,
+    title: `${showing === ShowingEvents.My ? 'My ' : ''}Events`,
+    subTitle:
+      showing === ShowingEvents.My
+        ? undefined
+        : userLocation
+        ? `${userLocation.city}, ${userLocation.state}`
+        : undefined,
     onSubTitle: openSearchLocationModal,
     rightIcons: [
       allNotifications.length > 0

@@ -12,6 +12,8 @@
     "android:clean:default": "cd android ; .\\gradlew clean ; cd ..",
     "ios": "npx react-native run-ios --simulator=\"iPhone 13\"",
     "ios:sleep": "run-s sleep ios",
+    "ios2": "npx react-native run-ios --simulator=\"iPhone 13 Pro Max\"",
+    "ios2:sleep": "run-s sleep ios2",
     "ios:clean": "cd ios && rm -r ./build && cd .. && npm run pod",
     "lint": "eslint .",
     "start": "npx react-native start --reset-cache",

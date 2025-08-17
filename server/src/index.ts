@@ -89,17 +89,6 @@ app.use("/waitlist", ExpressWaitlistRoutes);
 
 app.use("/admin", ExpressAdminRoutes);
 
-app.get("/test/data", async (req, res) => {
-  try {
-    const data = await createFakeData();
-    return res.send(JSON.stringify(data, null, 2));
-  } catch (err: any) {
-    Log.red(`Error:`, false);
-    Log.yellow(err.message);
-  }
-  res.send({});
-});
-
 app.get("/test", async (req, res) => {
   // try {
   //   const password = await Hash.encrypt("MacLeod3!!03");

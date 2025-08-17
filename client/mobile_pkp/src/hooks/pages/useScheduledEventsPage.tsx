@@ -23,12 +23,13 @@ const useScheduledEventsPage = () => {
 
   useGetUserLocation();
 
+  const [showing, setShowing] = useState<ShowingEvents>(ShowingEvents.All);
+
   const getEventsHook = useGetEvents({
     fireOnNavigate: true,
-    byLocation: true,
+    byLocation: showing !== ShowingEvents.My,
+    eventIds: showing === ShowingEvents.My ? user.events : undefined,
   });
-
-  const [showing, setShowing] = useState<ShowingEvents>(ShowingEvents.All);
 
   const events = getEventsHook.events.filter(event =>
     showing === ShowingEvents.All

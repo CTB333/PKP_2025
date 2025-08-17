@@ -171,8 +171,22 @@
     },
     {
       "type": "shell",
-      "label": "Start Iphone UI",
+      "label": "Start ios UI",
       "command": "npm run ios:sleep",
+      "options": {
+        "cwd": "${workspaceFolder}/client/mobile_pkp"
+      },
+      "presentation": {
+        "reveal": "always",
+        "focus": true,
+        "panel": "new",
+        "close": true
+      }
+    },
+    {
+      "type": "shell",
+      "label": "Start ios 2 UI",
+      "command": "npm run ios2:sleep",
       "options": {
         "cwd": "${workspaceFolder}/client/mobile_pkp"
       },
@@ -234,7 +248,7 @@
     {
       "type": "shell",
       "label": "Start Mobile UI (Ios)",
-      "dependsOn": ["Start Mobile UI Server", "Start Iphone UI"],
+      "dependsOn": ["Start Mobile UI Server", "Start ios UI"],
       "problemMatcher": []
     },
     {

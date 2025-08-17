@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 export const useHomePage = () => {
-  const [step, setStep] = useState(2);
+  const [step, setStep] = useState(0);
 
   const nextStep = () => {
     if (step === 2) return;

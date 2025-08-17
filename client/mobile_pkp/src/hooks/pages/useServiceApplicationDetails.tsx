@@ -40,14 +40,14 @@ const useServiceApplicationDetails = ({
     eventService.depositId !== undefined &&
     eventService.paymentId !== undefined; // Could cause problems if event does not accept payments
 
-  const subtitleHeading = eventService
+  const enlistedStatus = eventService
     ? eventService.status === EnlistableStatus.Accepted
       ? `Accepted into`
       : eventService.status === EnlistableStatus.Waiting
       ? `Applied to`
       : `Rejected from`
     : ``;
-  const subtitle = event ? `${subtitleHeading} ${event.title}` : undefined;
+  // const subtitle = event ? `${enlistedStatus} ${event.title}` : undefined;
 
   const {
     loading: updateLoading,
@@ -195,7 +195,7 @@ const useServiceApplicationDetails = ({
     updateLoading,
     eventService,
     applicationDates,
-    subtitle,
+    enlistedStatus,
     updateServiceApplication,
   };
 };

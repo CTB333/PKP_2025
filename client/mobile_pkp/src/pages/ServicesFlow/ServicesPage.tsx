@@ -9,8 +9,10 @@ import {LoadingCards} from '../../components/cards/LoadingCards';
 import Spacing from '../../components/Spacing';
 import {NotificationType} from '../../interfaces/notifications';
 import {PageNames} from '../../navigation/PageNames';
+import {useUserStore} from '../../stores/useUserStore';
 
 const ServicesPage = ({navigation}: ServicesScreenProps) => {
+  const user = useUserStore(state => state.user);
   const {
     services,
     notificationCount,
@@ -59,7 +61,7 @@ const ServicesPage = ({navigation}: ServicesScreenProps) => {
         onPress: () => navigation.navigate('CreateService'),
       },
     ],
-    title: 'Offers',
+    title: `${showing === ShowingServices.My ? 'My ' : ''}Offers`,
     deps: [showing, notificationCount, navigation.isFocused()],
   });
 

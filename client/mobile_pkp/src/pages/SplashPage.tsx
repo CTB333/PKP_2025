@@ -1,9 +1,10 @@
-import {View} from 'react-native';
+import {Image, View} from 'react-native';
 import React, {useEffect} from 'react';
 import {SplashScreenProps} from '../navigation/TypesScreens';
 import useAutoLogin from '../hooks/api/useAutoLogin';
 import STYLES from '../styles';
 import {Text, useTheme} from 'react-native-paper';
+import {Logo} from '../images';
 
 const SplashPage = ({navigation}: SplashScreenProps) => {
   const {user, loading} = useAutoLogin({navigate: () => toApp()});
@@ -35,11 +36,14 @@ const SplashPage = ({navigation}: SplashScreenProps) => {
         STYLES.center,
         {backgroundColor: theme.colors.primary},
       ]}>
-      <Text
-        variant="displayLarge"
-        style={[{fontWeight: 'bold', color: theme.colors.background}]}>
-        Pokopala
-      </Text>
+      <View style={[STYLES.center]}>
+        <Image source={Logo} style={[{width: 200, height: 200}]} />
+        <Text
+          variant="displayLarge"
+          style={[{fontWeight: 'bold', color: theme.colors.background}]}>
+          Pokopala
+        </Text>
+      </View>
     </View>
   );
 };

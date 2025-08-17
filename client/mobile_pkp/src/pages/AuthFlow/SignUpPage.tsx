@@ -10,6 +10,8 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import PageScroll from '../../components/PageScroll';
 import useSignUp from '../../hooks/pages/useSignUp';
 import DateInput from '../../components/inputs/DateInput';
+import useHeader from '../../hooks/components/useHeader';
+import {PageNames} from '../../navigation/PageNames';
 
 const SignUpPage = ({navigation}: SignUpScreenProps) => {
   const {bottom, left, right} = useSafeAreaInsets();
@@ -32,6 +34,10 @@ const SignUpPage = ({navigation}: SignUpScreenProps) => {
     setRePassword,
     dob,
     setDob,
+
+    isTestData,
+    test_createFakeData,
+    clearState,
   } = state;
 
   const {signUp, loading, error} = useSignUp(
@@ -55,6 +61,19 @@ const SignUpPage = ({navigation}: SignUpScreenProps) => {
       });
     },
   );
+
+  useHeader({
+    pageName: PageNames.SignUp,
+    title: 'Sign Up',
+    subTitle: '',
+    rightIcons: [
+      {
+        icon: 'test-tube',
+        onPress: isTestData ? clearState : test_createFakeData,
+      },
+    ],
+    deps: [isTestData],
+  });
 
   const toLogin = () =>
     navigation.reset({

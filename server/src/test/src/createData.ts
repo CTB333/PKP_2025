@@ -28,8 +28,13 @@ import { IPayment, PaymentType } from "../../interfaces/payment";
 import { IEventDate } from "../../interfaces/dates";
 import { getAddressCoords, VALID_ADDRESSES } from "./helpers/addresses";
 import { Price } from "../../models/priceModel";
+import { EventFaker, ServiceFaker } from "./helpers/eventFaker";
+import { exit } from "process";
 
 const PASSWORD = "Test";
+
+const USED_FAKE_EVENT_INDEXES: number[] = [];
+const USED_FAKE_SERVICES_INDEXES: number[] = [];
 
 const getRandomIndexInArray = <T>(arr: T[]) =>
   arr[Rand.between(0, arr.length - 1)];
@@ -40,6 +45,18 @@ const getRandomIndexInArrayNotLast = <T>(arr: T[], last: number[]) =>
 const createUniqueStringArray = (len: number, cb: () => string) => [
   ...new Set(Array(len).fill(1).map(cb)),
 ];
+
+const getNewFakeIndex = (arr: number[], max: number) => {
+  let index = Rand.between(0, max - 1);
+  if (arr.length === max)
+    throw Error("Error: getNewFakeIndex used all fake data available");
+
+  while (arr.includes(index)) index = Rand.between(0, max - 1);
+
+  arr.push(index);
+
+  return index;
+};
 
 const createUsers = async (num: number) => {
   const users: IUser[] = [];
@@ -53,7 +70,7 @@ const createUsers = async (num: number) => {
       userName: faker.internet.username(),
       firstName: faker.person.firstName(),
       lastName: faker.person.lastName(),
-      email: faker.internet.email(),
+      email: `UT-${i + 1}@gmail.com`,
       phone: faker.phone.number({ style: "international" }),
       dob: faker.date.birthdate().getTime(),
       password: password,
@@ -193,16 +210,6 @@ const createEvents = async (
   const events: IEvent[] = [];
   const users = allUsers.filter((user) => !excludeUsers.includes(user.userId));
 
-  // const address: IAddress = {
-  //   street: faker.location.streetAddress(),
-  //   city: faker.location.city(),
-  //   postal: faker.location.zipCode(),
-  //   state: faker.location.state(),
-  //   country: faker.location.countryCode(),
-  //   lat: faker.location.latitude(),
-  //   lng: faker.location.longitude(),
-  // };
-
   const lastUserIndex = [-1];
 
   for (let i = 0; i < num; i++) {
@@ -211,8 +218,6 @@ const createEvents = async (
       await getAddressCoords(getRandomIndexInArray(VALID_ADDRESSES))
     )[0];
     Log.log(`Creating Event ${i + 1}/${num}...`);
-    Log.log(`Event`);
-    Log.log(Log.indent(Log.json(address)));
     // Log.log(`\tLast user index: ${lastUserIndex}`);
 
     let vendorCharge = 0;
@@ -226,20 +231,22 @@ const createEvents = async (
 
     const eventDates = createEventDates();
 
+    const eventFakerIndex = getNewFakeIndex(
+      USED_FAKE_EVENT_INDEXES,
+      EventFaker.names.length
+    );
+
     const event: IEvent = {
       eventId: UniqueId(),
-      title: faker.music.songName(),
-      desc: faker.lorem.paragraphs(2),
+      title: EventFaker.names[eventFakerIndex],
+      desc: EventFaker.descs[eventFakerIndex],
       dates: eventDates,
       organizerId: user.userId,
       image: faker.image.urlPicsumPhotos({ blur: 0, width: 300, height: 400 }),
       address,
       vendors: [],
-      vendorDesc: faker.lorem.paragraphs(2),
-      vendorCategories: createUniqueStringArray(
-        Rand.between(0, AllServiceTypes.length - 1),
-        () => getRandomIndexInArray(AllServiceTypes)
-      ),
+      vendorDesc: EventFaker.vendorDesc[eventFakerIndex],
+      vendorCategories: EventFaker.categories[eventFakerIndex],
       vendorAppOpenUntil: moment(new Date(eventDates[0].start))
         .subtract(1, "hour")
         .toDate()
@@ -263,6 +270,10 @@ const createEvents = async (
         ).toLocaleString()}`
       )
     );
+
+    Log.blue(Log.indent(`Faker Index: ${eventFakerIndex}`));
+    Log.blue(Log.indent(`Event ${event.title}:`));
+    Log.log(Log.indent(Log.json(event)));
 
     const createdEvent = await EventDB.createEvent(event);
     await UserDB.organizeEvent(createdEvent.eventId, user.userId);
@@ -293,6 +304,11 @@ const createServices = async (
   for (let i = 0; i < num; i++) {
     const user = getRandomIndexInArrayNotLast(users, lastUserIndex);
 
+    const serviceFakerIndex = getNewFakeIndex(
+      USED_FAKE_SERVICES_INDEXES,
+      ServiceFaker.names.length
+    );
+
     Log.log(`Creating Service ${i + 1}/${num}...`);
     // Log.log(`\tLast user index: ${lastUserIndex}`);
 
@@ -302,12 +318,9 @@ const createServices = async (
 
     let service: IService = {
       serviceId: UniqueId(),
-      title: faker.music.songName(),
-      desc: faker.lorem.paragraphs(2),
-      categories: createUniqueStringArray(
-        Rand.between(0, AllServiceTypes.length - 1),
-        () => getRandomIndexInArray(AllServiceTypes)
-      ),
+      title: ServiceFaker.names[serviceFakerIndex],
+      desc: ServiceFaker.descs[serviceFakerIndex],
+      categories: ServiceFaker.categories[serviceFakerIndex],
       uri: faker.image.urlPicsumPhotos({ blur: 0, width: 300, height: 400 }),
       organizerId: user.userId,
       events: [],
@@ -557,18 +570,18 @@ export const createFakeData = async () => {
     await mongoose.connection.db.dropDatabase();
     await createAdmin();
 
-    const users = await createUsers(6);
+    const users = await createUsers(10);
 
     Log.green(`Created ${users.length} users`, true);
     // Log.space(Log.json(users));
 
-    const events = await createEvents(8, users, [], 6);
+    const events = await createEvents(15, users, [], 12);
 
     Log.green(`Created ${events.length} events`, true);
     // Log.space(Log.json(events));
 
     const services = await createServices(
-      4,
+      15,
       users,
       events.map((event) => event.organizerId)
     );
@@ -598,16 +611,20 @@ export const createFakeData = async () => {
 DotEnv.config();
 
 const db = `mongodb+srv://Colin:Colin@pkpdev.hnxac.mongodb.net/${"testing"}?retryWrites=true&w=majority`;
-// mongoose
-//   .connect(db, {
-//     // keepAlive: true,
-//     connectTimeoutMS: 10000,
-//     socketTimeoutMS: 45000,
-//     family: 4, // Use IPv4, skip trying IPv6
-//     autoIndex: true,
-//   })
-//   .then(async () => {
-//     // await createFakeData();
-//   });
+mongoose
+  .connect(db, {
+    // keepAlive: true,
+    connectTimeoutMS: 10000,
+    socketTimeoutMS: 45000,
+    family: 4, // Use IPv4, skip trying IPv6
+    autoIndex: true,
+  })
+  .then(async () => {
+    try {
+      await createFakeData();
+    } catch (e) {}
+    Log.green(`Fake Data Completed`);
+    exit();
+  });
 
 export default {};

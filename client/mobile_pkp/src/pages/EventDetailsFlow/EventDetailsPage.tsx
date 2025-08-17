@@ -9,7 +9,7 @@ import {Chip, FAB, Text, useTheme} from 'react-native-paper';
 import Spacing from '../../components/Spacing';
 import FormHeader from '../../components/FormHeader';
 import EventDate from '../../components/cards/EventDate';
-import {addressToString} from '../../utils/toString';
+import {addressToString, cutString} from '../../utils/toString';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import useEventDetails from '../../hooks/pages/useEventDetails';
 import EventLoading from '../../components/EventLoading';
@@ -54,7 +54,8 @@ const EventDetailsPage = ({route, navigation}: EventDetailsScreenProps) => {
       },
     ],
     rightIcons: [],
-    title: event?.title ?? '...',
+    title: 'Event Details',
+    subTitle: cutString(event?.title ?? '...', 40),
     deps: [event?.title],
   });
 

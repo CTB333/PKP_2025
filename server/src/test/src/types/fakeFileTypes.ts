@@ -13,6 +13,7 @@ export type JSONFileType = {
   payouts: IFakeFilePayout[];
   reviews: IFakeFileReview[];
   notifications: IFakeFileNotification[];
+  preserveDatabase?: boolean;
 };
 
 export enum FakeFileStripeSetup {
