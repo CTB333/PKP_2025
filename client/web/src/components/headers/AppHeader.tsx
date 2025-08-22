@@ -53,7 +53,7 @@ export const AppHeader = ({ hidden }: AppHeaderProps) => {
             Pokopala
           </Typography>
         </Stack>
-        <Stack direction={"row"} spacing={2}>
+        <Stack display={"none"} direction={"row"} spacing={2}>
           <Typography
             onClick={() => toHomePage(0)}
             className={clsx("cursor-pointer", isEnabled(0) && "font-bold")}

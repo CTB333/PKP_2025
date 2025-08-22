@@ -8,8 +8,8 @@ type WelcomStepProps = {
 
 export const WelcomStep = ({ onPress }: WelcomStepProps) => {
   return (
-    <Stack direction={{ lg: "row", xs: "column-reverse" }}>
-      <Stack width={{ lg: "50%" }} justifyContent={"center"}>
+    <Stack direction={{ md: "row", xs: "column-reverse" }}>
+      <Stack width={{ md: "50%" }} justifyContent={"center"}>
         <Stack alignItems={"center"}>
           <Stack alignItems={"center"}>
             <Typography variant="h4" className="font-normal">
@@ -43,7 +43,7 @@ export const WelcomStep = ({ onPress }: WelcomStepProps) => {
       </Stack>
 
       <Stack
-        width={{ lg: "50%" }}
+        width={{ md: "50%" }}
         alignItems={"center"}
         justifyContent={"center"}
       >
