@@ -4,7 +4,7 @@ import { Stack } from "@mui/material";
 
 export const WelcomeImage = () => {
   return (
-    <Stack maxWidth={{ lg: "unset", xs: 400 }}>
+    <Stack maxWidth={{ lg: "475px", xs: 400 }}>
       <img
         style={{ width: "100%", height: "100%" }}
         src={IphoneImage}
