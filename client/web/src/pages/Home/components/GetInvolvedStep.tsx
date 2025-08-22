@@ -1,22 +1,14 @@
 import { Stack } from "@mui/material";
-import React from "react";
-import { useIsOpen } from "../../../hooks";
-import { GetInvolvedContent, GetInvolvedForm } from ".";
+import { GetInvolvedContent } from ".";
 
 type GetInvolvedStepProps = {
-  onReset: () => void;
+  onNext: () => void;
 };
 
-export const GetInvolvedStep = ({ onReset }: GetInvolvedStepProps) => {
-  const [showForm, setShowForm] = useIsOpen();
-
+export const GetInvolvedStep = ({ onNext }: GetInvolvedStepProps) => {
   return (
     <Stack flex={1} justifyContent={"center"} sx={{ height: "100%" }}>
-      {!showForm ? (
-        <GetInvolvedContent onPress={setShowForm.toggle} />
-      ) : (
-        <GetInvolvedForm onReset={onReset} />
-      )}
+      <GetInvolvedContent onPress={onNext} />
     </Stack>
   );
 };

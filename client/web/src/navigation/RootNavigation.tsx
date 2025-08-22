@@ -17,8 +17,9 @@ import {
   UserPage,
   PaymentPage,
   PayoutPage,
+  FeedbackPage,
 } from "../pages";
-import { DataProvider } from "../providers";
+import { DataProvider, FeedbackProvider } from "../providers";
 import { CONSTANTS } from "../constants";
 
 const RootNavigation = () => {
@@ -28,6 +29,14 @@ const RootNavigation = () => {
         <Route path="/" element={<RootLayout />}>
           <Route index path="/" element={<Navigate to={"/home"} />} />
           <Route path="/home" element={<HomePage />} />
+          <Route
+            path="/feedback"
+            element={
+              <FeedbackProvider>
+                <FeedbackPage />
+              </FeedbackProvider>
+            }
+          />
 
           {CONSTANTS.env !== "PRODUCTION" && (
             <Route

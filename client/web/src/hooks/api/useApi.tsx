@@ -7,10 +7,30 @@ import {
   IUser,
 } from "../../interfaces";
 import { IAdmin } from "../../interfaces/admin";
+import { IWaitlist, IWaitlistQuestion } from "../../interfaces/waitlist";
 import { useFetch, FetchCB, FetchResponse } from "./useFetch";
 
 export const useApi = () => {
   const { get, post } = useFetch();
+
+  const postGetInvolvedV2 = (
+    data: {
+      oldFormId?: string;
+      waitlist?: {
+        waitlistId: string;
+        name: string;
+        email: string;
+        sendEmail: boolean;
+        showOrganizerForm: boolean;
+        showVendorForm: boolean;
+        vendorQuestions: IWaitlistQuestion[];
+        organizerQuestions: IWaitlistQuestion[];
+      };
+    },
+    cb: (response: FetchResponse<{ waitlist: IWaitlist }>) => void
+  ) => {
+    post(`/waitlist/create`, data, cb);
+  };
 
   const postGetInvolved = (
     data: { name: string; email: string; idea: string; sendEmail: boolean },
@@ -65,6 +85,7 @@ export const useApi = () => {
   };
 
   return {
+    postGetInvolvedV2,
     postGetInvolved,
     postAdminAuth,
     postGetAllEvents,

@@ -1,4 +1,5 @@
 export * from "./Home/HomePage";
+export * from "./Feedback/FeedbackPage";
 export * from "./Event/EventPage";
 export * from "./RootLayout";
 export * from "./admin";

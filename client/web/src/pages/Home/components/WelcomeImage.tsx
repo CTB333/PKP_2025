@@ -1,5 +1,5 @@
 import React from "react";
-import IphoneImage from "../../../assets/IphoneImage.png";
+import { IphoneImage } from "../../../assets";
 import { Stack } from "@mui/material";
 
 export const WelcomeImage = () => {

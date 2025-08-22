@@ -1,5 +1,26 @@
-import { getModelForClass, modelOptions, prop } from "@typegoose/typegoose";
-import { IWaitlist } from "../interfaces/waitlist";
+import {
+  getModelForClass,
+  modelOptions,
+  prop,
+  PropType,
+} from "@typegoose/typegoose";
+import { IWaitlist, IWaitlistQuestion } from "../interfaces/waitlist";
+
+export class WaitlistQuestion implements IWaitlistQuestion {
+  @prop({ type: String })
+  question: string;
+  @prop({ type: String })
+  answer: string;
+
+  constructor(props: IWaitlistQuestion) {
+    this.question = props.question;
+    this.answer = props.answer;
+  }
+
+  toWaitlistQuestion() {
+    return new WaitlistQuestion(this);
+  }
+}
 
 @modelOptions({
   schemaOptions: {
@@ -13,17 +34,32 @@ export class Waitlist implements IWaitlist {
   name: string;
   @prop({ type: String, required: true })
   email: string;
-  @prop({ type: String, required: true })
-  idea: string;
   @prop({ type: Boolean, required: true })
   sendEmail: boolean;
+  @prop({ type: Boolean, required: true })
+  showOrganizerForm: boolean;
+  @prop({ type: Boolean, required: true })
+  showVendorForm: boolean;
+  @prop(
+    { type: () => [WaitlistQuestion], default: [], required: true, _id: false },
+    PropType.ARRAY
+  )
+  vendorQuestions: IWaitlistQuestion[];
+  @prop(
+    { type: () => [WaitlistQuestion], default: [], required: true, _id: false },
+    PropType.ARRAY
+  )
+  organizerQuestions: IWaitlistQuestion[];
 
   constructor(props: IWaitlist) {
     this.waitlistId = props.waitlistId;
     this.name = props.name;
     this.email = props.email;
-    this.idea = props.idea;
     this.sendEmail = props.sendEmail;
+    this.showOrganizerForm = props.showOrganizerForm;
+    this.showVendorForm = props.showVendorForm;
+    this.vendorQuestions = props.vendorQuestions;
+    this.organizerQuestions = props.organizerQuestions;
   }
 
   toWaitlist() {

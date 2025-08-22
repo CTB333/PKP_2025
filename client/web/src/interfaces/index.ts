@@ -12,3 +12,4 @@ export * from "./serviceTypes";
 export * from "./stripeServiceTypes";
 export * from "./user";
 export * from "./reviews";
+export * from "./waitlist";

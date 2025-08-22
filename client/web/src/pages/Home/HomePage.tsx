@@ -12,7 +12,7 @@ import { Page } from "../components";
 
 export const HomePage = () => {
   const theme = useTheme();
-  const { step, nextStep, firstStep, setStep } = useHomePage();
+  const { step, nextStep, setStep, toFeedback } = useHomePage();
 
   return (
     <HomeProvider>
@@ -38,7 +38,7 @@ export const HomePage = () => {
 
             {step === 1 && <StoryAndFeaturesStep onPress={nextStep} />}
 
-            {step === 2 && <GetInvolvedStep onReset={firstStep} />}
+            {step === 2 && <GetInvolvedStep onNext={toFeedback} />}
           </Container>
         </Stack>
       </Page>

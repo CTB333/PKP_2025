@@ -12,10 +12,10 @@ export const WelcomStep = ({ onPress }: WelcomStepProps) => {
       <Stack width={{ lg: "50%" }} justifyContent={"center"}>
         <Stack alignItems={"center"}>
           <Stack alignItems={"center"}>
-            <Typography variant="h3" className="font-normal">
+            <Typography variant="h4" className="font-normal">
               Welcome
             </Typography>
-            <Typography variant="h4">to</Typography>
+            <Typography variant="h6">to</Typography>
             <Typography variant="h2" className="font-bold">
               POKOPALA
             </Typography>
