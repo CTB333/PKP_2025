@@ -4,9 +4,9 @@ import { LogoImage } from "../../assets";
 
 const Logo = () => {
   return (
-    <Stack maxWidth={{ lg: 50 }}>
+    <Stack width={"50px"} height={"50px"}>
       <img
-        style={{ width: "100%", height: "100%", maxWidth: 75, maxHeight: 75 }}
+        style={{ width: "100%", height: "100%" }}
         src={LogoImage}
         alt="Pokopala-Logo"
       />
