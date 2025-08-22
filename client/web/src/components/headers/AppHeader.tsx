@@ -44,7 +44,7 @@ export const AppHeader = ({ hidden }: AppHeaderProps) => {
           alignItems={"center"}
           spacing={2}
         >
-          <Logo />
+          {!hidden && <Logo />}
           <Typography
             sx={{ opacity: hidden ? 0 : 1 }}
             className="font-bold"
