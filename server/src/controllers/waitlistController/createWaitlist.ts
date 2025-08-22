@@ -22,42 +22,32 @@ const createWaitlist = async (
       await TryCatch(
         async () => {
           if (rawData?.oldFormId) {
-            Log.green(`Using old form id`);
             const waitlist = await WaitlistDB.findByIdError(rawData.oldFormId);
 
             onSuccess({ waitlist: waitlist.toWaitlist() });
             return;
           }
 
-          Log.green(`Using regular path`);
           const data = WaitlistValidation.createWaitlist(rawData);
 
           let waitlist: MongoDoc<Waitlist>;
 
           if (data.waitlistId) {
             try {
-              Log.green(`Attempt update waitlist by ID`);
               waitlist = await WaitlistDB.updateById(
                 data.waitlistId,
                 data as IWaitlist,
                 session
               );
             } catch (err) {
-              Log.yellow(`Waitlist not found by id`);
               data.waitlistId = undefined;
             }
           }
 
           if (!data.waitlistId) {
             try {
-              Log.green(`Attempting to find waitlist by email`);
               waitlist = await WaitlistDB.findByEmailError(data.email, session);
-              Log.green(`Waitlist found`);
-              Log.log(Log.json(waitlist));
             } catch (err) {
-              Log.green(`Waitlist not found by email`);
-
-              Log.green(`Creating waitlist`);
               waitlist = await WaitlistDB.createWaitlist(
                 { ...data, waitlistId: UniqueId() },
                 session
