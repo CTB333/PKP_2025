@@ -122,7 +122,6 @@ const validateBody = (body: any) => {
   const waitlistRules = {
     name: `required|string|min:2`,
     email: `required|string|email`,
-    idea: `present|string|min:0`,
     sendEmail: `required|boolean`,
     showOrganizerForm: `required|boolean`,
     showVendorForm: `required|boolean`,
